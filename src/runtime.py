@@ -49,6 +49,7 @@ def docker_run(script, mounts, timeout, network=False, env=None):
     cmd += ["prepare" if network else "sandbox", "bash", "-c", script]
     # The LLM key must never reach Docker or the code under test.
     host_env = {k: v for k, v in os.environ.items() if not k.startswith("LLM_")}
+    host_env.update(HOST_UID=str(os.getuid()), HOST_GID=str(os.getgid()))
     with _active_lock:
         _active.add(name)
     try:

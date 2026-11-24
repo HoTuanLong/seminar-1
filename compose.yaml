@@ -2,6 +2,11 @@ x-common: &common
   image: apr-benchmark:latest
   platform: linux/amd64
   working_dir: /work
+  # host uid/gid (set by runtime.docker_run): without CAP_DAC_OVERRIDE, root cannot write
+  # host-owned workspaces on Linux, and root-owned outputs could not be cleaned up by the host
+  user: "${HOST_UID:-0}:${HOST_GID:-0}"
+  environment:
+    HOME: /tmp
 
 services:
   # trusted setup, network allowed
@@ -11,6 +16,8 @@ services:
     volumes:
       - ./benchmarks:/benchmarks
       - ./cache:/cache
+      # shared pip wheel cache (HOME=/tmp): old pinned packages are built once, not per bug
+      - ./cache/pip:/tmp/.cache/pip
 
   # untrusted patched code, isolated
   sandbox:

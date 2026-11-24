@@ -20,7 +20,7 @@ clone() {
 }
 
 echo "== Benchmark repositories"
-mkdir -p benchmarks cache work results
+mkdir -p benchmarks cache/pip work results  # create as the host user before Docker mounts cache/pip
 clone QuixBugs https://github.com/jkoppel/QuixBugs "$QUIXBUGS_COMMIT"
 clone BugsInPy https://github.com/soarsmu/BugsInPy "$BUGSINPY_COMMIT"
 clone defects4j https://github.com/rjust/defects4j "$DEFECTS4J_COMMIT"
