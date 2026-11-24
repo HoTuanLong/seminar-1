@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -32,7 +33,8 @@ def load_env(path):
 def config_from_env(model=None):
     cfg = {"base_url": os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
            "model": model or os.environ.get("LLM_MODEL", ""),
-           "temperature": float(os.environ.get("LLM_TEMPERATURE", "0"))}
+           "temperature": float(os.environ.get("LLM_TEMPERATURE", "0")),
+           "auth_scheme": os.environ.get("LLM_AUTH_SCHEME", "Bearer")}
     if os.environ.get("LLM_MAX_TOKENS"):
         cfg["max_tokens"] = int(os.environ["LLM_MAX_TOKENS"])
     return cfg
@@ -46,9 +48,12 @@ class Client:
         body = {"model": self.cfg["model"], "messages": messages, "temperature": self.cfg["temperature"]}
         if "max_tokens" in self.cfg:
             body["max_tokens"] = self.cfg["max_tokens"]
+        scheme = self.cfg.get("auth_scheme", "Bearer")
+        # Basic: LLM_API_KEY holds "user:password" (e.g. an authenticating gateway proxy)
+        token = base64.b64encode(self._key.encode()).decode() if scheme.lower() == "basic" else self._key
         request = urllib.request.Request(
             self.cfg["base_url"] + "/chat/completions", data=json.dumps(body).encode(),
-            headers={"Authorization": f"Bearer {self._key}", "Content-Type": "application/json"})
+            headers={"Authorization": f"{scheme} {token}", "Content-Type": "application/json"})
         last_error = ""
         for attempt in range(MAX_RETRIES):
             start = time.time()
@@ -89,7 +94,9 @@ def build_messages(task, sources, failure, previous=None):
         parts.append(f"\n### Result of the previous patch: {previous['status']}\n```\n{previous['feedback']}\n```")
         parts.append("Write a new patch against the ORIGINAL code shown above (not on top of the previous patch).")
     parts.append("\nAnswer with one unified diff in a ```diff code block. Use paths relative to the project root "
-                 "with a/ and b/ prefixes (--- a/path, +++ b/path), and copy unchanged context lines exactly.")
+                 "with a/ and b/ prefixes (--- a/path, +++ b/path), and copy unchanged context lines exactly. "
+                 "Every hunk header must give line numbers, e.g. @@ -12,7 +12,8 @@ (a bare @@ is invalid). "
+                 "Use the standard `git apply` format only: no '*** Begin Patch' / '*** End Patch' or other wrappers.")
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": "\n".join(parts)}]
 
 
@@ -100,5 +107,7 @@ def extract_patch(text):
     else:
         start = re.search(r"^(diff --git |--- a/)", text, re.M)
         patch = text[start.start():] if start else ""
-    patch = patch.strip("\n")
+    # drop apply_patch-style wrapper lines some models add around a unified diff; they carry no changes
+    patch = "\n".join(line for line in patch.split("\n")
+                      if line.strip() not in ("*** Begin Patch", "*** End Patch")).strip("\n")
     return patch + "\n" if patch else ""

@@ -64,6 +64,7 @@ def test_extract_patch():
     assert llm.extract_patch(f"Here:\n```diff\n{GOOD}```\nDone") == GOOD
     assert llm.extract_patch("Sure.\n" + GOOD) == GOOD
     assert llm.extract_patch("I cannot fix this.") == ""
+    assert llm.extract_patch(f"```diff\n*** Begin Patch\n{GOOD}*** End Patch\n```") == GOOD
 
 
 def test_same_files_ignores_whitespace(tmp_path):
