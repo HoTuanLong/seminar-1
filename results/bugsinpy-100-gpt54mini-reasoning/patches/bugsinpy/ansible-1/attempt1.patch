@@ -1,0 +1,17 @@
+diff --git a/lib/ansible/galaxy/collection.py b/lib/ansible/galaxy/collection.py
+index 2fd0c1b..d2d0a4d 100644
+--- a/lib/ansible/galaxy/collection.py
++++ b/lib/ansible/galaxy/collection.py
+@@ -437,7 +437,10 @@ class CollectionRequirement:
+     @staticmethod
+     def from_name(collection, apis, requirement, force, parent=None, allow_pre_release=False):
+         namespace, name = collection.split('.', 1)
+         galaxy_meta = None
++
++        if not isinstance(apis, (list, tuple, set, frozenset)):
++            apis = [apis]
+ 
+         for api in apis:
+             try:
+                 if not (requirement == '*' or requirement.startswith('<') or requirement.startswith('>') or
+                         requirement.startswith('!=')):

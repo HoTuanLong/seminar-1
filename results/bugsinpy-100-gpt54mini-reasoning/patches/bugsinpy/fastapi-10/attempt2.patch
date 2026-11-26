@@ -1,0 +1,20 @@
+--- a/fastapi/routing.py
++++ b/fastapi/routing.py
+@@ -44,6 +44,7 @@
+     if field:
+         errors = []
+         value, errors_ = field.validate(response, {}, loc=("response",))
+         if isinstance(errors_, ErrorWrapper):
+             errors.append(errors_)
+         elif isinstance(errors_, list):
+             errors.extend(errors_)
+         if errors:
+             raise ValidationError(errors)
++        if skip_defaults and isinstance(response, BaseModel):
++            response = response
++            value = response
+         return jsonable_encoder(
+             value,
+             include=include,
+             exclude=exclude,
+             by_alias=by_alias,

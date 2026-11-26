@@ -1,0 +1,12 @@
+ Container apr-d8996f59ee0b Creating 
+ Container apr-d8996f59ee0b Created 
+@@RUN pytest test/units/playbook/test_collectionsearch.py::test_collection_static_warning
+============================= test session starts ==============================
+platform linux -- Python 3.6.9, pytest-3.10.1, py-1.11.0, pluggy-1.0.0
+rootdir: /work/ansible, inifile:
+collected 1 item
+
+test/units/playbook/test_collectionsearch.py .                           [100%]
+
+=========================== 1 passed in 1.42 seconds ===========================
+@@PASS

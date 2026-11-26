@@ -1,0 +1,34 @@
+--- a/tqdm/_tqdm.py
++++ b/tqdm/_tqdm.py
+@@ -161,6 +161,7 @@
+             if bar_format:
+                 # Custom bar formatting
+                 # Populate a dict with all available progress indicators
++                l_bar = (prefix if prefix else '') + '{0:3.0f}%|'.format(percentage)
+                 bar_args = {'n': n,
+                             'n_fmt': n_fmt,
+                             'total': total,
+@@ -168,15 +169,21 @@
+                             'percentage': percentage,
+                             'rate': rate if inv_rate is None else inv_rate,
+                             'rate_noinv': rate,
+@@ -186,14 +193,20 @@
+                 if '{bar}' in bar_format:
+                     # Format left/right sides of the bar, and format the bar
+                     # later in the remaining space (avoid breaking display)
+-                    l_bar_user, r_bar_user = bar_format.split('{bar}')
+-                    l_bar, r_bar = l_bar.format(**bar_args), r_bar.format(**bar_args)
++                    l_bar_user, r_bar_user = bar_format.split('{bar}')
++                    l_bar = l_bar_user.format(**bar_args)
++                    r_bar = r_bar_user.format(**bar_args)
++                    if ncols == 0:
++                        # No bar space available, just join the custom
++                        # prefix/suffix while removing the bar separator.
++                        return l_bar[:-1] + r_bar[1:] if l_bar and r_bar \
++                            and l_bar[-1] == r_bar[0] else l_bar + r_bar
+                 else:
+                     # Else no progress bar, we can just format and return
+                     return bar_format.format(**bar_args)
+ 
+             # Formatting progress bar
+             # space available for bar's display

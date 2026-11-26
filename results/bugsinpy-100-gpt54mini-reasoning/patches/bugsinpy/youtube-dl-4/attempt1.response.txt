@@ -1,0 +1,35 @@
+```diff
+--- a/youtube_dl/jsinterp.py
++++ b/youtube_dl/jsinterp.py
+@@ -200,11 +200,14 @@
+                 return obj[argvals[0]:]
+             if member == 'splice':
+                 assert isinstance(obj, list)
+                 index, howMany = argvals
+                 res = []
+@@ -203,13 +206,16 @@
+                 return res
+ 
+             return obj[member](argvals)
+ 
+         m = re.match(
+-            r'^(?P<func>%s)\((?P<args>[a-zA-Z0-9_$,]+)\)$' % _NAME_RE, expr)
++            r'^(?P<func>%s)\((?P<args>[^()]*)\)$' % _NAME_RE, expr)
+         if m:
+             fname = m.group('func')
+-            argvals = tuple([
+-                int(v) if v.isdigit() else local_vars[v]
+-                for v in m.group('args').split(',')])
++            arg_str = m.group('args')
++            if arg_str == '':
++                argvals = tuple()
++            else:
++                argvals = tuple([
++                    int(v) if v.isdigit() else local_vars[v]
++                    for v in arg_str.split(',')])
+             if fname not in self._functions:
+                 self._functions[fname] = self.extract_function(fname)
+             return self._functions[fname](argvals)
+ 
+         raise ExtractorError('Unsupported JS expression %r' % expr)
+```

@@ -1,0 +1,14 @@
+```diff
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -409,7 +409,9 @@
+         if timetuple:
+             upload_date = datetime.datetime(*timetuple[:6]).strftime('%Y%m%d')
+-    return compat_str(upload_date)
++    if upload_date is None:
++        return None
++    return compat_str(upload_date)
+ 
+ 
+ def determine_ext(url, default_ext='unknown_video'):
+```

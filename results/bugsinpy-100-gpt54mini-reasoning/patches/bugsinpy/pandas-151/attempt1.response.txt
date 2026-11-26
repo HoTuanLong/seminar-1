@@ -1,0 +1,15 @@
+```diff
+diff --git a/pandas/core/arrays/numpy_.py b/pandas/core/arrays/numpy_.py
+index 6c7c4d1..7e2c3b8 100644
+--- a/pandas/core/arrays/numpy_.py
++++ b/pandas/core/arrays/numpy_.py
+@@ -235,7 +235,7 @@ class PandasArray(ExtensionArray, ExtensionOpsMixin, NDArrayOperatorsMixin):
+             value = np.asarray(value)
+ 
+         values = self._ndarray
+-        t = np.result_type(value, values)
++        t = np.result_type(np.asarray(value), values)
+         if t != self._ndarray.dtype:
+             values = values.astype(t, casting="safe")
+             values[key] = value
+```

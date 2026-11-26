@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: keras/engine/network.py:812
+error: keras/engine/network.py: patch does not apply

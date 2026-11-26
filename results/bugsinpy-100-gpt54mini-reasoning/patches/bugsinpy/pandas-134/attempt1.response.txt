@@ -1,0 +1,20 @@
+```diff
+--- a/pandas/tseries/holiday.py
++++ b/pandas/tseries/holiday.py
+@@ -265,7 +265,7 @@
+ 
+ class AbstractHolidayCalendar(metaclass=HolidayCalendarMetaClass):
+     """
+     Abstract interface to create holidays following certain rules.
+     """
+ 
+     rules = []  # type: List[Holiday]
+     start_date = Timestamp(datetime(1970, 1, 1))
+-    end_date = Timestamp(datetime(2030, 12, 31))
++    end_date = Timestamp(datetime(2200, 12, 31))
+     _cache = None
+ 
+     def __init__(self, name=None, rules=None):
+         """
+         Initializes holiday object with a given set a rules.  Normally
+```

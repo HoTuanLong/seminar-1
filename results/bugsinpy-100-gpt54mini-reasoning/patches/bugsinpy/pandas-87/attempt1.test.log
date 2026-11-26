@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: pandas/core/reshape/pivot.py:80
+error: pandas/core/reshape/pivot.py: patch does not apply

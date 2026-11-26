@@ -1,0 +1,37 @@
+--- a/keras/engine/network.py
++++ b/keras/engine/network.py
+@@ -760,7 +760,6 @@
+     layers_depths = {}  # dict {layer: depth value}
+     layer_indices = {}  # dict {layer: index in traversal}
+     nodes_in_decreasing_depth = []
+-
+     def build_map(tensor,
+                   finished_nodes,
+                   nodes_in_progress,
+@@ -786,10 +785,6 @@
+         # Update network_nodes.
+         network_nodes.add(node_key)
+ 
+-        # Store the traversal order for layer sorting.
+-        if layer not in layer_indices:
+-            layer_indices[layer] = len(layer_indices)
+-
+         nodes_in_progress.add(node)
+ 
+         # Propagate to all previous tensors connected to this node.
+@@ -811,6 +806,14 @@
+         depth = max(depth, previous_depth)
+         layers_depths[node.outbound_layer] = depth
+         nodes_depths[node] = depth
++
++    # Build a deterministic topological traversal order for layers.
++    # nodes_in_decreasing_depth is ordered from inputs to outputs, so the
++    # first time we encounter a layer here corresponds to its earliest
++    # topological appearance in the graph.
++    for node in nodes_in_decreasing_depth:
++        layer = node.outbound_layer
++        if layer not in layer_indices:
++            layer_indices[layer] = len(layer_indices)
+ 
+         # Update the depth of inbound nodes.
+         # The "depth" of a node is the max of the depths

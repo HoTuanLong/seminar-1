@@ -1,0 +1,66 @@
+```diff
+--- a/fastapi/routing.py
++++ b/fastapi/routing.py
+@@ -27,6 +27,35 @@
+ from starlette.status import WS_1008_POLICY_VIOLATION
+ from starlette.types import ASGIApp
+ from starlette.websockets import WebSocket
++
++
++def _prepare_response_content(
++    content: Any,
++    *,
++    include: Set[str] = None,
++    exclude: Set[str] = set(),
++    by_alias: bool = True,
++    skip_defaults: bool = False,
++) -> Any:
++    if isinstance(content, BaseModel):
++        return content.dict(
++            include=include,
++            exclude=exclude,
++            by_alias=by_alias,
++            skip_defaults=skip_defaults,
++        )
++    elif isinstance(content, dict):
++        return {
++            key: _prepare_response_content(
++                value,
++                by_alias=by_alias,
++                skip_defaults=skip_defaults,
++            )
++            for key, value in content.items()
++        }
++    elif isinstance(content, (list, tuple, set)):
++        return type(content)(
++            _prepare_response_content(
++                item,
++                by_alias=by_alias,
++                skip_defaults=skip_defaults,
++            )
++            for item in content
++        )
++    return content
+ 
+ 
+ def serialize_response(
+@@ -46,12 +75,17 @@
+             errors.append(errors_)
+         elif isinstance(errors_, list):
+             errors.extend(errors_)
+         if errors:
+             raise ValidationError(errors)
++        value = _prepare_response_content(
++            value,
++            include=include,
++            exclude=exclude,
++            by_alias=by_alias,
++            skip_defaults=skip_defaults,
++        )
+         return jsonable_encoder(
+             value,
+             include=include,
+             exclude=exclude,
+             by_alias=by_alias,
+*** End Patch
+```

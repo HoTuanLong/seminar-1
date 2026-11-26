@@ -1,0 +1,15 @@
+```diff
+--- a/scrapy/utils/response.py
++++ b/scrapy/utils/response.py
+@@ -51,8 +51,9 @@ def response_status_message(status):
+     >>> response_status_message(404)
+     '404 Not Found'
+     """
+-    return '%s %s' % (status, to_native_str(http.RESPONSES.get(int(status))))
++    message = http.RESPONSES.get(int(status), b'Unknown Status')
++    return '%s %s' % (status, to_native_str(message))
+ 
+ 
+ def response_httprepr(response):
+     """Return raw HTTP representation (as bytes) of the given response. This
+```

@@ -1,0 +1,24 @@
+```diff
+diff --git a/lib/ansible/utils/version.py b/lib/ansible/utils/version.py
+index 7f2f7f0..4d4d3b2 100644
+--- a/lib/ansible/utils/version.py
++++ b/lib/ansible/utils/version.py
+@@ -64,7 +64,7 @@ class _Alpha:
+         raise ValueError
+ 
+     def __gt__(self, other):
+-        return not self.__lt__(other)
++        return not (self.__lt__(other) or self.__eq__(other))
+ 
+     def __le__(self, other):
+         return self.__lt__(other) or self.__eq__(other)
+@@ -103,7 +103,7 @@ class _Numeric:
+         raise ValueError
+ 
+     def __gt__(self, other):
+-        return not self.__lt__(other)
++        return not (self.__lt__(other) or self.__eq__(other))
+ 
+     def __le__(self, other):
+         return self.__lt__(other) or self.__eq__(other)
+```

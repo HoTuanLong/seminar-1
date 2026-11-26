@@ -1,0 +1,21 @@
+```diff
+diff --git a/scrapy/downloadermiddlewares/redirect.py b/scrapy/downloadermiddlewares/redirect.py
+index 7f3d2f3..7e72f6f 100644
+--- a/scrapy/downloadermiddlewares/redirect.py
++++ b/scrapy/downloadermiddlewares/redirect.py
+@@ -49,9 +49,11 @@ class RedirectMiddleware(BaseRedirectMiddleware):
+         allowed_status = (301, 302, 303, 307, 308)
+         if 'Location' not in response.headers or response.status not in allowed_status:
+             return response
+-
+-        location = safe_url_string(response.headers['location'])
+-
++        location = response.headers['location']
++        if not isinstance(location, str):
++            location = location.decode('latin1')
+         redirected_url = urljoin(request.url, location)
+ 
+         if response.status in (301, 307, 308) or request.method == 'HEAD':
+             redirected = request.replace(url=redirected_url)
+             return self._redirect(redirected, request, spider, response.status)
+```

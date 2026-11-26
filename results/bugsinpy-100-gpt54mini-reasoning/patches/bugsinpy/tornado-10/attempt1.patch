@@ -1,0 +1,13 @@
+diff --git a/tornado/web.py b/tornado/web.py
+index 1b1c2a3..f7a3f5d 100644
+--- a/tornado/web.py
++++ b/tornado/web.py
+@@ -884,7 +884,8 @@ class RequestHandler(object):
+             reverse_url=self.reverse_url
+         )
+-        namespace.update(self.ui)
++        if self.ui is not None:
++            namespace.update(self.ui)
+         return namespace
+ 
+     def create_template_loader(self, template_path):

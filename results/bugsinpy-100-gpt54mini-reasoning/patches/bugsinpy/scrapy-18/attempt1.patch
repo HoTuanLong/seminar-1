@@ -1,0 +1,28 @@
+--- a/scrapy/responsetypes.py
++++ b/scrapy/responsetypes.py
+@@ -1,6 +1,6 @@
+ """
+ This module implements a class which returns the appropriate Response class
+ based on different criteria.
+ """
+ from __future__ import absolute_import
+ from mimetypes import MimeTypes
+@@ -57,12 +57,17 @@
+         mimetype = to_native_str(content_type).split(';')[0].strip().lower()
+         return self.from_mimetype(mimetype)
+ 
+     def from_content_disposition(self, content_disposition):
+         try:
+-            filename = to_native_str(content_disposition).split(';')[1].split('=')[1]
++            if isinstance(content_disposition, six.binary_type):
++                # HTTP headers are byte strings and should be interpreted as
++                # latin-1 to preserve the original byte values.
++                content_disposition = content_disposition.decode('latin1')
++            else:
++                content_disposition = to_native_str(content_disposition)
++            filename = content_disposition.split(';')[1].split('=')[1]
+             filename = filename.strip('"\'')
+             return self.from_filename(filename)
+         except IndexError:
+             return Response
+ 

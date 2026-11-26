@@ -1,0 +1,12 @@
+--- a/lib/ansible/module_utils/common/validation.py
++++ b/lib/ansible/module_utils/common/validation.py
+@@ -167,7 +167,7 @@ def check_required_arguments(argument_spec, module_parameters):
+         if required and k not in module_parameters:
+             missing.append(k)
+ 
+     if missing:
+-        msg = "missing required arguments: %s" % ", ".join(missing)
++        msg = "missing required arguments: %s" % ", ".join(sorted(missing))
+         raise TypeError(to_native(msg))
+ 
+     return missing

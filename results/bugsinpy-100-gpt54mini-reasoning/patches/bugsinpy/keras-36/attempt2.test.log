@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: keras/backend/tensorflow_backend.py:1727
+error: keras/backend/tensorflow_backend.py: patch does not apply

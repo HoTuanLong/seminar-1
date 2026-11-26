@@ -1,0 +1,8 @@
+ Container apr-48c93bd6754e Creating 
+ Container apr-48c93bd6754e Created 
+@@RUN python -m unittest -q tests.test_crawler.CrawlerRunnerTestCase.test_spidermanager_deprecation
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+@@PASS

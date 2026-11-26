@@ -1,0 +1,13 @@
+diff --git a/youtube_dl/utils.py b/youtube_dl/utils.py
+index 2f4d1be..fe2f3c7 100644
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -2623,6 +2623,8 @@ def dfxp2srt(dfxp_data):
+         'textDecoration'
+     ]
+ 
++    if not isinstance(dfxp_data, compat_str):
++        dfxp_data = dfxp_data.decode('utf-8')
+     _x = functools.partial(xpath_with_ns, ns_map={
+         'ttml': 'http://www.w3.org/ns/ttml',
+         'tts': 'http://www.w3.org/ns/ttml#styling',

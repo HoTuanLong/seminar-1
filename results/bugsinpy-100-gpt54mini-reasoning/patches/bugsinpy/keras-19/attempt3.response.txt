@@ -1,0 +1,32 @@
+```diff
+diff --git a/keras/backend/cntk_backend.py b/keras/backend/cntk_backend.py
+index 7d1f3ad..c5f1c1a 100644
+--- a/keras/backend/cntk_backend.py
++++ b/keras/backend/cntk_backend.py
+@@ -1274,14 +1274,16 @@ def rnn(step_function, inputs, initial_states,
+ 
+             if getattr(new_output, '_uses_learning_phase', False):
+                 global uses_learning_phase
+                 uses_learning_phase = True
+ 
+-            placeholder_map = {
+-                p: o.output for o, p in zip(new_states, place_holders)
+-            }
+-            new_output = new_output.replace_placeholders(placeholder_map)
+             if m is not None:
+                 new_states = [C.element_select(m, n, s) for n, s in zip(new_states, past_values)]
+             n_s = []
+             for o, p in zip(new_states, place_holders):
+                 n_s.append(o.replace_placeholders({p: o.output}))
+-            return new_output, n_s
++            if len(n_s) > 0:
++                placeholder_map = {
++                    p: s.output for p, s in zip(place_holders, n_s)
++                }
++                new_output = new_output.replace_placeholders(placeholder_map)
++            return new_output, n_s
+ 
+         final_output, final_states = _recurrence(rnn_inputs, states, mask)
+         last_output = C.sequence.last(final_output)
+         last_states = [C.sequence.last(s) for s in final_states]
+```

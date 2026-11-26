@@ -1,0 +1,28 @@
+--- a/lib/ansible/galaxy/collection.py
++++ b/lib/ansible/galaxy/collection.py
+@@ -439,6 +439,10 @@ class CollectionRequirement:
+     def from_name(collection, apis, requirement, force, parent=None, allow_pre_release=False):
+         namespace, name = collection.split('.', 1)
+         galaxy_meta = None
++
++        if not isinstance(apis, (list, tuple, set, frozenset)):
++            apis = [apis]
++
+ 
+         for api in apis:
+             try:
+                 if not (requirement == '*' or requirement.startswith('<') or requirement.startswith('>') or
+@@ -663,6 +667,12 @@ def verify_collections(collections, search_paths, apis, validate_certs, ignore_
+                     if local_collection is None:
+                         raise AnsibleError(message='Collection %s is not installed in any of the collection paths.' % collection_name)
+ 
++                    if local_collection.latest_version == '*':
++                        raise AnsibleError(
++                            'Collection %s does not appear to have a MANIFEST.json. '
++                            'A MANIFEST.json is expected if the collection has been built and installed via ansible-galaxy.'
++                            % collection_name
++                        )
+                     # Download collection on a galaxy server for comparison
+                     try:
+                         remote_collection = CollectionRequirement.from_name(collection_name, apis, collection_version, False, parent=None,
+                                                                             allow_pre_release=allow_pre_release)

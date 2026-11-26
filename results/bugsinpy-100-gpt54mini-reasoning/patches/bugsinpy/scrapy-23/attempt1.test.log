@@ -1,0 +1,14 @@
+ Container apr-bc6ac6520a98 Creating 
+ Container apr-bc6ac6520a98 Created 
+@@RUN python -m unittest -q tests.test_downloadermiddleware_httpproxy.TestDefaultHeadersMiddleware.test_proxy_auth
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+OK
+@@PASS
+@@RUN python -m unittest -q tests.test_downloadermiddleware_httpproxy.TestDefaultHeadersMiddleware.test_proxy_auth_empty_passwd
+----------------------------------------------------------------------
+Ran 1 test in 0.052s
+
+OK
+@@PASS

@@ -1,0 +1,22 @@
+diff --git a/keras/wrappers/scikit_learn.py b/keras/wrappers/scikit_learn.py
+index 0e8a7f3..6e5e8f2 100644
+--- a/keras/wrappers/scikit_learn.py
++++ b/keras/wrappers/scikit_learn.py
+@@ -240,8 +240,14 @@ class KerasRegressor(BaseWrapper):
+         # Returns
+             preds: array-like, shape `(n_samples,)`
+                 Predictions.
+         """
+         kwargs = self.filter_sk_params(Sequential.predict, kwargs)
+-        return np.squeeze(self.model.predict(x, **kwargs))
++        preds = self.model.predict(x, **kwargs)
++        preds = np.asarray(preds)
++        if preds.ndim == 0:
++            return np.array([preds])
++        if preds.ndim == 2 and preds.shape[1] == 1:
++            return preds[:, 0]
++        return preds
+ 
+     def score(self, x, y, **kwargs):
+         """Returns the mean loss on the given test data and labels.
+ 

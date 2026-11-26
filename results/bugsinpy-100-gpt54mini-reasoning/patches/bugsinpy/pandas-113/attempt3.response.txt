@@ -1,0 +1,15 @@
+```diff
+--- a/pandas/core/arrays/integer.py
++++ b/pandas/core/arrays/integer.py
+@@ -284,9 +284,9 @@ class IntegerArray(ExtensionArray, ExtensionOpsMixin):
+ 
+         result = getattr(ufunc, method)(*inputs2, **kwargs)
+         if isinstance(result, tuple):
+-            tuple(reconstruct(x) for x in result)
++            return tuple(reconstruct(x) for x in result)
+         else:
+             return reconstruct(result)
+ 
+     def __iter__(self):
+         for i in range(len(self)):
+```

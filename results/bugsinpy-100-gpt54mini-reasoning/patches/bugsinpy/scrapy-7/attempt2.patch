@@ -1,0 +1,16 @@
+--- a/scrapy/http/request/form.py
++++ b/scrapy/http/request/form.py
+@@ -50,8 +50,11 @@ class FormRequest(Request):
+ 
+ 
+ def _get_form_url(form, url):
+     if url is None:
+-        return urljoin(form.base_url, form.action)
++        # Use the raw action attribute to avoid lxml's normalized/quoted
++        # property value, which would preserve leading/trailing whitespace as
++        # %20 in the final URL.
++        url = form.get('action', '')
++    url = url.strip() if url is not None else url
+     return urljoin(form.base_url, url)
+ 
+ 

@@ -1,0 +1,60 @@
+```diff
+--- a/blib2to3/pgen2/driver.py
++++ b/blib2to3/pgen2/driver.py
+@@ -30,6 +30,19 @@ __all__ = ["Driver", "load_grammar"]
+ from . import grammar, parse, token, tokenize, pgen
+ 
+ 
++def _indentation_column(whitespace):
++    """Return the visual indentation column for a whitespace prefix."""
++    column = 0
++    for char in whitespace:
++        if char == " ":
++            column += 1
++        elif char == "\t":
++            column += 8 - (column % 8)
++        else:
++            break
++    return column
++
++
+ class Driver(object):
+ 
+     def __init__(self, grammar, convert=None, logger=None):
+@@ -41,7 +54,7 @@ class Driver(object):
+         # XXX Move the prefix computation into a wrapper around tokenize.
+         p = parse.Parser(self.grammar, self.convert)
+         p.setup()
+-        lineno = 1
++        lineno = 1
+         column = 0
+         indent_columns = []
+         type = value = start = end = line_text = None
+@@ -66,7 +79,7 @@ class Driver(object):
+             if debug:
+                 self.logger.debug("%s %r (prefix=%r)",
+                                   token.tok_name[type], value, prefix)
+             if type == token.INDENT:
+-                indent_columns.append(len(value))
++                indent_columns.append(_indentation_column(value))
+                 _prefix = prefix + value
+                 prefix = ""
+                 value = ""
+@@ -94,7 +107,7 @@ class Driver(object):
+                 if current_line.strip() and current_column < column:
+                     res = ''.join(lines)
+                     return res, prefix[len(res):]
+ 
+                     lines.append(current_line)
+                     current_line = ""
+                     current_column = 0
+                     wait_for_nl = False
+             elif char == ' ':
+                 current_column += 1
+             elif char == '\t':
+-                current_column += 4
++                current_column += 8 - (current_column % 8)
+             elif char == '\n':
+                 # unexpected empty line
+                 current_column = 0
+```

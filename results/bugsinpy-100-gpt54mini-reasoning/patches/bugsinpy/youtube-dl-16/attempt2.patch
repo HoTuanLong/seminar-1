@@ -1,0 +1,41 @@
+diff --git a/youtube_dl/utils.py b/youtube_dl/utils.py
+index 2f4d1be..2d8b3d6 100644
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -2620,6 +2620,8 @@ def dfxp2srt(dfxp_data):
+         'fontStyle',
+         'fontWeight',
+         'textDecoration'
+     ]
++    if not isinstance(dfxp_data, compat_str):
++        dfxp_data = dfxp_data
+ 
+     _x = functools.partial(xpath_with_ns, ns_map={
+         'ttml': 'http://www.w3.org/ns/ttml',
+         'tts': 'http://www.w3.org/ns/ttml#styling',
+@@ -2669,11 +2671,16 @@ def dfxp2srt(dfxp_data):
+             return self._out.strip()
+ 
+     def parse_node(node):
+         target = TTMLPElementParser()
+         parser = xml.etree.ElementTree.XMLParser(target=target)
+         parser.feed(xml.etree.ElementTree.tostring(node))
+         return parser.close()
+ 
+     for k, v in LEGACY_NAMESPACES:
+         for ns in v:
+-            dfxp_data = dfxp_data.replace(ns, k)
++            if isinstance(dfxp_data, compat_str):
++                dfxp_data = dfxp_data.replace(ns, k)
++            else:
++                dfxp_data = dfxp_data.replace(
++                    ns.encode('utf-8'), k.encode('utf-8'))
+ 
+-    dfxp = compat_etree_fromstring(dfxp_data.encode('utf-8'))
++    dfxp = compat_etree_fromstring(
++        dfxp_data.encode('utf-8') if isinstance(dfxp_data, compat_str) else dfxp_data)
+     out = []
+     paras = dfxp.findall(_x('.//ttml:p')) or dfxp.findall('.//p')
+ 
+     if not paras:
+         raise ValueError('Invalid dfxp/TTML subtitle')

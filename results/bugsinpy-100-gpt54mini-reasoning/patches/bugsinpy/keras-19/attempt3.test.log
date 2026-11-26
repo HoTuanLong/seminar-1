@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: keras/backend/cntk_backend.py:1274
+error: keras/backend/cntk_backend.py: patch does not apply

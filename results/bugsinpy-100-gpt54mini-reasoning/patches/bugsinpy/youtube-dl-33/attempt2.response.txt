@@ -1,0 +1,47 @@
+```diff
+diff --git a/youtube_dl/utils.py b/youtube_dl/utils.py
+index 3c3a5b4..f7a3d5e 100644
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -926,20 +926,31 @@ def parse_iso8601(date_str, delimiter='T'):
+     """ Return a UNIX timestamp from the given date """
+ 
+     if date_str is None:
+         return None
+ 
++    date_str = date_str.strip()
+     m = re.search(
+         r'Z$| ?(?P<sign>\+|-)(?P<hours>[0-9]{2}):?(?P<minutes>[0-9]{2})$',
+         date_str)
+     if not m:
+         timezone = datetime.timedelta()
+     else:
+         date_str = date_str[:-len(m.group(0))]
+         if not m.group('sign'):
+             timezone = datetime.timedelta()
+         else:
+             sign = 1 if m.group('sign') == '+' else -1
+             timezone = datetime.timedelta(
+                 hours=sign * int(m.group('hours')),
+                 minutes=sign * int(m.group('minutes')))
+-    date_format =  '%Y-%m-%d{0}%H:%M:%S'.format(delimiter)
+-    dt = datetime.datetime.strptime(date_str, date_format) - timezone
+-    return calendar.timegm(dt.timetuple())
++
++    date_formats = (
++        '%Y-%m-%d{0}%H:%M:%S.%f'.format(delimiter),
++        '%Y-%m-%d{0}%H:%M:%S'.format(delimiter),
++        '%Y-%m-%d',
++    )
++    for date_format in date_formats:
++        try:
++            dt = datetime.datetime.strptime(date_str, date_format) - timezone
++            return calendar.timegm(dt.timetuple())
++        except ValueError:
++            pass
++    return None
+ 
+ 
+ def unified_strdate(date_str):
+     """Return a string with the date in the format YYYYMMDD"""
+```

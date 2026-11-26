@@ -1,0 +1,37 @@
+```diff
+diff --git a/black.py b/black.py
+index 0f2ed63..d8f8b4a 100644
+--- a/black.py
++++ b/black.py
+@@ -393,6 +393,15 @@ def whitespace(leaf: Leaf) -> str:  # noqa C901
+     t = leaf.type
+     p = leaf.parent
+     v = leaf.value
++
++    # Preserve Python 2 print redirection syntax: ``print >>sys.stderr``.
++    # In this case the token following ``>>`` must not be separated by a
++    # space, even though other ``>>`` operators are spaced normally.
++    prev = leaf.prev_sibling
++    if (
++        prev is not None
++        and prev.type == token.RIGHTSHIFT
++        and prev.parent is not None
++        and prev.parent.type == syms.print_stmt
++    ):
++        return NO
+     if t in ALWAYS_NO_SPACE:
+         return NO
+ 
+diff --git a/blib2to3/pygram.py b/blib2to3/pygram.py
+index 7f3d6be..7f3d6be 100644
+--- a/blib2to3/pygram.py
++++ b/blib2to3/pygram.py
+@@ -1,6 +1,6 @@
+ # Copyright 2006 Google, Inc. All Rights Reserved.
+ # Licensed to PSF under a Contributor Agreement.
+ 
+ """Export the Python grammar and symbols."""
+ 
+ # Python imports
+ import os
+```

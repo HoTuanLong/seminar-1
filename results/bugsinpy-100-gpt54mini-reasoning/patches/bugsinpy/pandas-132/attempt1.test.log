@@ -1,0 +1,106 @@
+ Container apr-d781c77ae06b Creating 
+ Container apr-d781c77ae06b Created 
+@@RUN pytest pandas/tests/reductions/test_reductions.py::TestIndexReductions::test_timedelta_ops 
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/pandas, inifile: setup.cfg
+plugins: hypothesis-5.16.0
+collected 1 item
+
+pandas/tests/reductions/test_reductions.py F                             [100%]
+
+=================================== FAILURES ===================================
+____________________ TestIndexReductions.test_timedelta_ops ____________________
+
+self = <pandas.tests.reductions.test_reductions.TestIndexReductions object at 0x7201f5692550>
+
+    def test_timedelta_ops(self):
+        # GH#4984
+        # make sure ops return Timedelta
+        s = Series(
+            [Timestamp("20130101") + timedelta(seconds=i * i) for i in range(10)]
+        )
+        td = s.diff()
+    
+        result = td.mean()
+        expected = to_timedelta(timedelta(seconds=9))
+        assert result == expected
+    
+        result = td.to_frame().mean()
+        assert result[0] == expected
+    
+        result = td.quantile(0.1)
+        expected = Timedelta(np.timedelta64(2600, "ms"))
+        assert result == expected
+    
+        result = td.median()
+        expected = to_timedelta("00:00:09")
+        assert result == expected
+    
+        result = td.to_frame().median()
+        assert result[0] == expected
+    
+        # GH#6462
+        # consistency in returned values for sum
+        result = td.sum()
+        expected = to_timedelta("00:01:21")
+        assert result == expected
+    
+        result = td.to_frame().sum()
+        assert result[0] == expected
+    
+        # std
+>       result = td.std()
+
+pandas/tests/reductions/test_reductions.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/core/generic.py:11663: in stat_func
+    return self._reduce(
+pandas/core/series.py:4023: in _reduce
+    return delegate._reduce(
+pandas/core/base.py:1211: in _reduce
+    return func(skipna=skipna, **kwds)
+pandas/core/indexes/datetimelike.py:59: in method
+    return array_method(self._data, *args, **kwargs)
+pandas/core/arrays/timedeltas.py:429: in std
+    result = nanops.nanstd(self._data, axis=axis, skipna=skipna, ddof=ddof)
+pandas/core/nanops.py:68: in _f
+    return f(*args, **kwargs)
+pandas/core/nanops.py:124: in f
+    result = alt(values, axis=axis, skipna=skipna, **kwds)
+pandas/core/nanops.py:708: in nanstd
+    result = np.sqrt(nanvar(values, axis=axis, skipna=skipna, ddof=ddof, mask=mask))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (array([      'NaT',  1000000000,  3000000000,  5000000000,  7000000000,
+        9000000000, 11000000000, 13000000000, 15000000000, 17000000000],
+      dtype='timedelta64[ns]'),)
+kwargs = {'axis': None, 'ddof': 1, 'mask': None, 'skipna': True}
+obj_iter = <itertools.chain object at 0x7201f5710760>
+msg = 'reduction operation {name!r} not allowed for this dtype'
+
+    @functools.wraps(f)
+    def _f(*args, **kwargs):
+        obj_iter = itertools.chain(args, kwargs.values())
+        if any(self.check(obj) for obj in obj_iter):
+            msg = "reduction operation {name!r} not allowed for this dtype"
+>           raise TypeError(msg.format(name=f.__name__.replace("nan", "")))
+E           TypeError: reduction operation 'var' not allowed for this dtype
+
+pandas/core/nanops.py:65: TypeError
+=========================== short test summary info ============================
+FAILED pandas/tests/reductions/test_reductions.py::TestIndexReductions::test_timedelta_ops
+============================== 1 failed in 0.41s ===============================
+@@FAIL
+@@RUN pytest pandas/tests/reductions/test_reductions.py::TestSeriesReductions::test_ops_consistency_on_empty 
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/pandas, inifile: setup.cfg
+plugins: hypothesis-5.16.0
+collected 4 items
+
+pandas/tests/reductions/test_reductions.py ....                          [100%]
+
+============================== 4 passed in 0.12s ===============================
+@@PASS
+

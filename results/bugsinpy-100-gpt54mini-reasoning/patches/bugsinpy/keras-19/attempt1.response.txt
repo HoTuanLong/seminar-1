@@ -1,0 +1,15 @@
+```diff
+--- a/keras/backend/cntk_backend.py
++++ b/keras/backend/cntk_backend.py
+@@ -1278,7 +1278,10 @@
+             for o, p in zip(new_states, place_holders):
+                 n_s.append(o.replace_placeholders({p: o.output}))
+-            if len(n_s) > 0:
++            # Keep the actual step output when the cell has multiple states.
++            # CNTK recurrence only needs to alias the output to the single
++            # recurrent state in the common one-state case.
++            if len(n_s) == 1:
+                 new_output = n_s[0]
+             return new_output, n_s
+ 
+```

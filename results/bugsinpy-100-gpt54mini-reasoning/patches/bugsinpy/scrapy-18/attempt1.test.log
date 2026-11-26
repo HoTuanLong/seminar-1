@@ -1,0 +1,8 @@
+ Container apr-4a3b770ebe54 Creating 
+ Container apr-4a3b770ebe54 Created 
+@@RUN python -m unittest -q tests.test_responsetypes.ResponseTypesTest.test_from_content_disposition
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+@@PASS

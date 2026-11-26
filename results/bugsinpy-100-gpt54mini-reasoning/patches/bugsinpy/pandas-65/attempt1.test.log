@@ -1,0 +1,364 @@
+ Container apr-988c887d8665 Creating 
+ Container apr-988c887d8665 Created 
+@@RUN pytest pandas/tests/io/parser/test_encoding.py::test_binary_mode_file_buffers 
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/pandas, inifile: setup.cfg
+plugins: hypothesis-5.16.0
+collected 9 items
+
+pandas/tests/io/parser/test_encoding.py .FF.FF...                        [100%]
+
+=================================== FAILURES ===================================
+_______ test_binary_mode_file_buffers[c_high-unicode_series.csv-latin-1] _______
+
+>   col_res, na_count = self._convert_with_dtype(
+
+pandas/_libs/parsers.pyx:1129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   return self._string_convert(i, start, end, na_filter,
+
+pandas/_libs/parsers.pyx:1253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   return _string_box_utf8(self.parser, i, start, end, na_filter,
+
+pandas/_libs/parsers.pyx:1268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   pyval = PyUnicode_FromString(word)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 1: invalid continuation byte
+
+pandas/_libs/parsers.pyx:1458: UnicodeDecodeError
+
+During handling of the above exception, another exception occurred:
+
+all_parsers = <pandas.tests.io.parser.conftest.CParserHighMemory object at 0x796da9c88c40>
+csv_dir_path = '/work/pandas/pandas/tests/io/parser/data'
+fname = 'unicode_series.csv', encoding = 'latin-1'
+
+    @pytest.mark.parametrize(
+        "fname,encoding",
+        [
+            ("test1.csv", "utf-8"),
+            ("unicode_series.csv", "latin-1"),
+            ("sauron.SHIFT_JIS.csv", "shiftjis"),
+        ],
+    )
+    def test_binary_mode_file_buffers(all_parsers, csv_dir_path, fname, encoding):
+        # gh-23779: Python csv engine shouldn't error on files opened in binary.
+        # gh-31575: Python csv engine shouldn't error on files opened in raw binary.
+        parser = all_parsers
+    
+        fpath = os.path.join(csv_dir_path, fname)
+        expected = parser.read_csv(fpath, encoding=encoding)
+    
+        with open(fpath, mode="r", encoding=encoding) as fa:
+            result = parser.read_csv(fa)
+        tm.assert_frame_equal(expected, result)
+    
+        with open(fpath, mode="rb") as fb:
+            result = parser.read_csv(fb, encoding=encoding)
+        tm.assert_frame_equal(expected, result)
+    
+        with open(fpath, mode="rb", buffering=0) as fb:
+>           result = parser.read_csv(fb, encoding=encoding)
+
+pandas/tests/io/parser/test_encoding.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/tests/io/parser/conftest.py:22: in read_csv
+    return read_csv(*args, **kwargs)
+pandas/io/parsers.py:675: in parser_f
+    return _read(filepath_or_buffer, kwds)
+pandas/io/parsers.py:454: in _read
+    data = parser.read(nrows)
+pandas/io/parsers.py:1129: in read
+    ret = self._engine.read(nrows)
+pandas/io/parsers.py:2033: in read
+    data = self._reader.read(nrows)
+pandas/_libs/parsers.pyx:862: in pandas._libs.parsers.TextReader.read
+    columns = self._read_rows(rows, 1)
+pandas/_libs/parsers.pyx:951: in pandas._libs.parsers.TextReader._read_rows
+    columns = self._convert_column_data(rows=rows,
+pandas/_libs/parsers.pyx:1083: in pandas._libs.parsers.TextReader._convert_column_data
+    col_res, na_count = self._convert_tokens(
+pandas/_libs/parsers.pyx:1136: in pandas._libs.parsers.TextReader._convert_tokens
+    col_res, na_count = self._convert_with_dtype(
+pandas/_libs/parsers.pyx:1253: in pandas._libs.parsers.TextReader._convert_with_dtype
+    return self._string_convert(i, start, end, na_filter,
+pandas/_libs/parsers.pyx:1268: in pandas._libs.parsers.TextReader._string_convert
+    return _string_box_utf8(self.parser, i, start, end, na_filter,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   pyval = PyUnicode_FromString(word)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 1: invalid continuation byte
+
+pandas/_libs/parsers.pyx:1458: UnicodeDecodeError
+_____ test_binary_mode_file_buffers[c_high-sauron.SHIFT_JIS.csv-shiftjis] ______
+
+>   col_res, na_count = self._convert_with_dtype(
+
+pandas/_libs/parsers.pyx:1129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   return self._string_convert(i, start, end, na_filter,
+
+pandas/_libs/parsers.pyx:1253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   return _string_box_utf8(self.parser, i, start, end, na_filter,
+
+pandas/_libs/parsers.pyx:1268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   pyval = PyUnicode_FromString(word)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte
+
+pandas/_libs/parsers.pyx:1458: UnicodeDecodeError
+
+During handling of the above exception, another exception occurred:
+
+all_parsers = <pandas.tests.io.parser.conftest.CParserHighMemory object at 0x796da9c88c40>
+csv_dir_path = '/work/pandas/pandas/tests/io/parser/data'
+fname = 'sauron.SHIFT_JIS.csv', encoding = 'shiftjis'
+
+    @pytest.mark.parametrize(
+        "fname,encoding",
+        [
+            ("test1.csv", "utf-8"),
+            ("unicode_series.csv", "latin-1"),
+            ("sauron.SHIFT_JIS.csv", "shiftjis"),
+        ],
+    )
+    def test_binary_mode_file_buffers(all_parsers, csv_dir_path, fname, encoding):
+        # gh-23779: Python csv engine shouldn't error on files opened in binary.
+        # gh-31575: Python csv engine shouldn't error on files opened in raw binary.
+        parser = all_parsers
+    
+        fpath = os.path.join(csv_dir_path, fname)
+        expected = parser.read_csv(fpath, encoding=encoding)
+    
+        with open(fpath, mode="r", encoding=encoding) as fa:
+            result = parser.read_csv(fa)
+        tm.assert_frame_equal(expected, result)
+    
+        with open(fpath, mode="rb") as fb:
+            result = parser.read_csv(fb, encoding=encoding)
+        tm.assert_frame_equal(expected, result)
+    
+        with open(fpath, mode="rb", buffering=0) as fb:
+>           result = parser.read_csv(fb, encoding=encoding)
+
+pandas/tests/io/parser/test_encoding.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/tests/io/parser/conftest.py:22: in read_csv
+    return read_csv(*args, **kwargs)
+pandas/io/parsers.py:675: in parser_f
+    return _read(filepath_or_buffer, kwds)
+pandas/io/parsers.py:454: in _read
+    data = parser.read(nrows)
+pandas/io/parsers.py:1129: in read
+    ret = self._engine.read(nrows)
+pandas/io/parsers.py:2033: in read
+    data = self._reader.read(nrows)
+pandas/_libs/parsers.pyx:862: in pandas._libs.parsers.TextReader.read
+    columns = self._read_rows(rows, 1)
+pandas/_libs/parsers.pyx:951: in pandas._libs.parsers.TextReader._read_rows
+    columns = self._convert_column_data(rows=rows,
+pandas/_libs/parsers.pyx:1083: in pandas._libs.parsers.TextReader._convert_column_data
+    col_res, na_count = self._convert_tokens(
+pandas/_libs/parsers.pyx:1136: in pandas._libs.parsers.TextReader._convert_tokens
+    col_res, na_count = self._convert_with_dtype(
+pandas/_libs/parsers.pyx:1253: in pandas._libs.parsers.TextReader._convert_with_dtype
+    return self._string_convert(i, start, end, na_filter,
+pandas/_libs/parsers.pyx:1268: in pandas._libs.parsers.TextReader._string_convert
+    return _string_box_utf8(self.parser, i, start, end, na_filter,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   pyval = PyUnicode_FromString(word)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte
+
+pandas/_libs/parsers.pyx:1458: UnicodeDecodeError
+_______ test_binary_mode_file_buffers[c_low-unicode_series.csv-latin-1] ________
+
+>   col_res, na_count = self._convert_with_dtype(
+
+pandas/_libs/parsers.pyx:1129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   return self._string_convert(i, start, end, na_filter,
+
+pandas/_libs/parsers.pyx:1253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   return _string_box_utf8(self.parser, i, start, end, na_filter,
+
+pandas/_libs/parsers.pyx:1268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   pyval = PyUnicode_FromString(word)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 1: invalid continuation byte
+
+pandas/_libs/parsers.pyx:1458: UnicodeDecodeError
+
+During handling of the above exception, another exception occurred:
+
+all_parsers = <pandas.tests.io.parser.conftest.CParserLowMemory object at 0x796da9c88b50>
+csv_dir_path = '/work/pandas/pandas/tests/io/parser/data'
+fname = 'unicode_series.csv', encoding = 'latin-1'
+
+    @pytest.mark.parametrize(
+        "fname,encoding",
+        [
+            ("test1.csv", "utf-8"),
+            ("unicode_series.csv", "latin-1"),
+            ("sauron.SHIFT_JIS.csv", "shiftjis"),
+        ],
+    )
+    def test_binary_mode_file_buffers(all_parsers, csv_dir_path, fname, encoding):
+        # gh-23779: Python csv engine shouldn't error on files opened in binary.
+        # gh-31575: Python csv engine shouldn't error on files opened in raw binary.
+        parser = all_parsers
+    
+        fpath = os.path.join(csv_dir_path, fname)
+        expected = parser.read_csv(fpath, encoding=encoding)
+    
+        with open(fpath, mode="r", encoding=encoding) as fa:
+            result = parser.read_csv(fa)
+        tm.assert_frame_equal(expected, result)
+    
+        with open(fpath, mode="rb") as fb:
+            result = parser.read_csv(fb, encoding=encoding)
+        tm.assert_frame_equal(expected, result)
+    
+        with open(fpath, mode="rb", buffering=0) as fb:
+>           result = parser.read_csv(fb, encoding=encoding)
+
+pandas/tests/io/parser/test_encoding.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/tests/io/parser/conftest.py:22: in read_csv
+    return read_csv(*args, **kwargs)
+pandas/io/parsers.py:675: in parser_f
+    return _read(filepath_or_buffer, kwds)
+pandas/io/parsers.py:454: in _read
+    data = parser.read(nrows)
+pandas/io/parsers.py:1129: in read
+    ret = self._engine.read(nrows)
+pandas/io/parsers.py:2033: in read
+    data = self._reader.read(nrows)
+pandas/_libs/parsers.pyx:859: in pandas._libs.parsers.TextReader.read
+    columns = self._read_low_memory(rows)
+pandas/_libs/parsers.pyx:874: in pandas._libs.parsers.TextReader._read_low_memory
+    chunk = self._read_rows(self.buffer_lines, 0)
+pandas/_libs/parsers.pyx:951: in pandas._libs.parsers.TextReader._read_rows
+    columns = self._convert_column_data(rows=rows,
+pandas/_libs/parsers.pyx:1083: in pandas._libs.parsers.TextReader._convert_column_data
+    col_res, na_count = self._convert_tokens(
+pandas/_libs/parsers.pyx:1136: in pandas._libs.parsers.TextReader._convert_tokens
+    col_res, na_count = self._convert_with_dtype(
+pandas/_libs/parsers.pyx:1253: in pandas._libs.parsers.TextReader._convert_with_dtype
+    return self._string_convert(i, start, end, na_filter,
+pandas/_libs/parsers.pyx:1268: in pandas._libs.parsers.TextReader._string_convert
+    return _string_box_utf8(self.parser, i, start, end, na_filter,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   pyval = PyUnicode_FromString(word)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 1: invalid continuation byte
+
+pandas/_libs/parsers.pyx:1458: UnicodeDecodeError
+______ test_binary_mode_file_buffers[c_low-sauron.SHIFT_JIS.csv-shiftjis] ______
+
+>   col_res, na_count = self._convert_with_dtype(
+
+pandas/_libs/parsers.pyx:1129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   return self._string_convert(i, start, end, na_filter,
+
+pandas/_libs/parsers.pyx:1253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   return _string_box_utf8(self.parser, i, start, end, na_filter,
+
+pandas/_libs/parsers.pyx:1268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   pyval = PyUnicode_FromString(word)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte
+
+pandas/_libs/parsers.pyx:1458: UnicodeDecodeError
+
+During handling of the above exception, another exception occurred:
+
+all_parsers = <pandas.tests.io.parser.conftest.CParserLowMemory object at 0x796da9c88b50>
+csv_dir_path = '/work/pandas/pandas/tests/io/parser/data'
+fname = 'sauron.SHIFT_JIS.csv', encoding = 'shiftjis'
+
+    @pytest.mark.parametrize(
+        "fname,encoding",
+        [
+            ("test1.csv", "utf-8"),
+            ("unicode_series.csv", "latin-1"),
+            ("sauron.SHIFT_JIS.csv", "shiftjis"),
+        ],
+    )
+    def test_binary_mode_file_buffers(all_parsers, csv_dir_path, fname, encoding):
+        # gh-23779: Python csv engine shouldn't error on files opened in binary.
+        # gh-31575: Python csv engine shouldn't error on files opened in raw binary.
+        parser = all_parsers
+    
+        fpath = os.path.join(csv_dir_path, fname)
+        expected = parser.read_csv(fpath, encoding=encoding)
+    
+        with open(fpath, mode="r", encoding=encoding) as fa:
+            result = parser.read_csv(fa)
+        tm.assert_frame_equal(expected, result)
+    
+        with open(fpath, mode="rb") as fb:
+            result = parser.read_csv(fb, encoding=encoding)
+        tm.assert_frame_equal(expected, result)
+    
+        with open(fpath, mode="rb", buffering=0) as fb:
+>           result = parser.read_csv(fb, encoding=encoding)
+
+pandas/tests/io/parser/test_encoding.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/tests/io/parser/conftest.py:22: in read_csv
+    return read_csv(*args, **kwargs)
+pandas/io/parsers.py:675: in parser_f
+    return _read(filepath_or_buffer, kwds)
+pandas/io/parsers.py:454: in _read
+    data = parser.read(nrows)
+pandas/io/parsers.py:1129: in read
+    ret = self._engine.read(nrows)
+pandas/io/parsers.py:2033: in read
+    data = self._reader.read(nrows)
+pandas/_libs/parsers.pyx:859: in pandas._libs.parsers.TextReader.read
+    columns = self._read_low_memory(rows)
+pandas/_libs/parsers.pyx:874: in pandas._libs.parsers.TextReader._read_low_memory
+    chunk = self._read_rows(self.buffer_lines, 0)
+pandas/_libs/parsers.pyx:951: in pandas._libs.parsers.TextReader._read_rows
+    columns = self._convert_column_data(rows=rows,
+pandas/_libs/parsers.pyx:1083: in pandas._libs.parsers.TextReader._convert_column_data
+    col_res, na_count = self._convert_tokens(
+pandas/_libs/parsers.pyx:1136: in pandas._libs.parsers.TextReader._convert_tokens
+    col_res, na_count = self._convert_with_dtype(
+pandas/_libs/parsers.pyx:1253: in pandas._libs.parsers.TextReader._convert_with_dtype
+    return self._string_convert(i, start, end, na_filter,
+pandas/_libs/parsers.pyx:1268: in pandas._libs.parsers.TextReader._string_convert
+    return _string_box_utf8(self.parser, i, start, end, na_filter,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   pyval = PyUnicode_FromString(word)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0x83 in position 0: invalid start byte
+
+pandas/_libs/parsers.pyx:1458: UnicodeDecodeError
+=========================== short test summary info ============================
+FAILED pandas/tests/io/parser/test_encoding.py::test_binary_mode_file_buffers[c_high-unicode_series.csv-latin-1]
+FAILED pandas/tests/io/parser/test_encoding.py::test_binary_mode_file_buffers[c_high-sauron.SHIFT_JIS.csv-shiftjis]
+FAILED pandas/tests/io/parser/test_encoding.py::test_binary_mode_file_buffers[c_low-unicode_series.csv-latin-1]
+FAILED pandas/tests/io/parser/test_encoding.py::test_binary_mode_file_buffers[c_low-sauron.SHIFT_JIS.csv-shiftjis]
+========================= 4 failed, 5 passed in 0.50s ==========================
+@@FAIL
+

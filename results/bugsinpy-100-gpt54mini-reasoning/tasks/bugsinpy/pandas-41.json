@@ -1,0 +1,18 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "pandas-41",
+  "strategy": "direct",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "baseline: reference fix does not pass the tests (FAILED)"
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "pandas-41",
+  "strategy": "feedback",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "baseline: reference fix does not pass the tests (FAILED)"
+ }
+]

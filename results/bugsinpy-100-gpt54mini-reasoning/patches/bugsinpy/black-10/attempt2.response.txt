@@ -1,0 +1,13 @@
+```diff
+--- a/blib2to3/pgen2/driver.py
++++ b/blib2to3/pgen2/driver.py
+@@ -96,7 +96,7 @@ class Driver(object):
+             elif char == ' ':
+                 current_column += 1
+             elif char == '\t':
+-                current_column += 4
++                current_column += 8 - (current_column % 8)
+             elif char == '\n':
+                 # unexpected empty line
+                 current_column = 0
+```

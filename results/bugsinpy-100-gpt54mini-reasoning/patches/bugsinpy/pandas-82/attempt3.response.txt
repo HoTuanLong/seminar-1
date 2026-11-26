@@ -1,0 +1,68 @@
+```diff
+diff --git a/pandas/core/internals/concat.py b/pandas/core/internals/concat.py
+index 4b1a2d2..e4d1a8a 100644
+--- a/pandas/core/internals/concat.py
++++ b/pandas/core/internals/concat.py
+@@ -93,7 +93,16 @@ class JoinUnit:
+         if self.block is None:
+             raise AssertionError("Block is None, no dtype")
+ 
+         if not self.needs_filling:
+             return self.block.dtype
+         else:
++            # Datetime-like blocks can represent missing values without being
++            # promoted to object dtype. Preserve their original dtype so that
++            # reindexing with missing values keeps datetime64/timedelta64
++            # results instead of falling back to object.
++            if (
++                is_datetime64_dtype(self.block.dtype)
++                or is_datetime64tz_dtype(self.block.dtype)
++                or is_timedelta64_dtype(self.block.dtype)
++            ):
++                return self.block.dtype
+             return _get_dtype(maybe_promote(self.block.dtype, self.block.fill_value)[0])
+ 
+     @cache_readonly
+     def is_na(self):
+         if self.block is None:
+@@ -207,6 +216,26 @@ def _get_empty_dtype_and_na(join_units):
+     """
+     if len(join_units) == 1:
+         blk = join_units[0].block
+         if blk is None:
+             return np.float64, np.nan
++
++    # Datetime-like blocks preserve their dtype even when reindexing inserts
++    # missing values. If all non-null join units are datetime-like of the same
++    # kind, we can avoid the generic promotion logic that would otherwise
++    # upcast them to object.
++    datetimelike_dtypes = []
++    for unit in join_units:
++        if unit.block is None:
++            continue
++        dtype = unit.block.dtype
++        if (
++            is_datetime64_dtype(dtype)
++            or is_datetime64tz_dtype(dtype)
++            or is_timedelta64_dtype(dtype)
++        ):
++            datetimelike_dtypes.append(dtype)
++        else:
++            datetimelike_dtypes = []
++            break
++
++    if datetimelike_dtypes and len({dtype.name for dtype in datetimelike_dtypes}) == 1:
++        dtype = datetimelike_dtypes[0]
++        if is_datetime64tz_dtype(dtype):
++            return dtype, tslibs.NaT
++        elif is_datetime64_dtype(dtype):
++            return np.dtype("M8[ns]"), tslibs.iNaT
++        else:
++            return np.dtype("m8[ns]"), np.timedelta64("NaT", "ns")
+ 
+     if _is_uniform_reindex(join_units):
+         # FIXME: integrate property
+         empty_dtype = join_units[0].block.dtype
+         upcasted_na = join_units[0].block.fill_value
+*** End Patch
+```

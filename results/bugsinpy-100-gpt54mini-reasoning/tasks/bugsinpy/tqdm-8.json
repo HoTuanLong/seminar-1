@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "tqdm-8",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 1,
+  "tests_failed": 0,
+  "duration_seconds": 12.92,
+  "input_tokens": 7883,
+  "output_tokens": 1975,
+  "patch_path": "patches/bugsinpy/tqdm-8/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "tqdm-8",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 1,
+  "tests_failed": 0,
+  "duration_seconds": 12.92,
+  "input_tokens": 7883,
+  "output_tokens": 1975,
+  "patch_path": "patches/bugsinpy/tqdm-8/attempt1.patch",
+  "reason": ""
+ }
+]

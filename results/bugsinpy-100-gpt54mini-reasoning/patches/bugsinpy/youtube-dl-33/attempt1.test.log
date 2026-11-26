@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: youtube_dl/utils.py:926
+error: youtube_dl/utils.py: patch does not apply

@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "keras-11",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "duration_seconds": 99.52,
+  "input_tokens": 14620,
+  "output_tokens": 16212,
+  "patch_path": "patches/bugsinpy/keras-11/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "keras-11",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "INVALID_PATCH",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": null,
+  "duration_seconds": 228.89,
+  "input_tokens": 45515,
+  "output_tokens": 33141,
+  "patch_path": "patches/bugsinpy/keras-11/attempt3.patch",
+  "reason": ""
+ }
+]

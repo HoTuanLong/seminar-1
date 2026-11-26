@@ -1,0 +1,15 @@
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -1198,8 +1198,10 @@
+ 
+ 
+ def parse_dfxp_time_expr(time_expr):
+-    if not time_expr:
++    if time_expr is None:
++        return None
++    if time_expr == '':
+         return 0.0
+ 
+     mobj = re.match(r'^(?P<time_offset>\d+(?:\.\d+)?)s?$', time_expr)
+     if mobj:
+         return float(mobj.group('time_offset'))

@@ -1,0 +1,14 @@
+ Container apr-ccce05ac2744 Creating 
+ Container apr-ccce05ac2744 Created 
+@@RUN python -m unittest -q tornado.test.asyncio_test.LeakTest.test_ioloop_close_leak
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+@@PASS
+@@RUN python -m unittest -q tornado.test.asyncio_test.LeakTest.test_asyncio_close_leak
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+@@PASS

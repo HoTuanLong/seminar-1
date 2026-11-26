@@ -1,0 +1,25 @@
+diff --git a/black.py b/black.py
+index 0f2ed63..4fcb9cf 100644
+--- a/black.py
++++ b/black.py
+@@ -395,6 +395,18 @@ def whitespace(leaf: Leaf) -> str:  # noqa C901
+     t = leaf.type
+     p = leaf.parent
+     v = leaf.value
++
++    # Preserve the Python 2 print redirection syntax: ``print >>sys.stderr``.
++    # The token after ``>>`` is often nested inside another node (e.g. a
++    # ``power``), so we need to look at the preceding leaf of the parent node
++    # as well as the immediate sibling.
++    prev = leaf.prev_sibling
++    prevp = prev if prev is not None else preceding_leaf(p)
++    if (
++        prevp is not None
++        and prevp.type == token.RIGHTSHIFT
++        and prevp.parent is not None
++        and prevp.parent.type == syms.print_stmt
++    ):
++        return NO
+ 
+     if t in ALWAYS_NO_SPACE:
+         return NO

@@ -1,0 +1,18 @@
+--- a/black.py
++++ b/black.py
+@@ -628,11 +628,13 @@
+     elif line.inside_brackets:
+         split_funcs = [delimiter_split]
+-        if '\n' not in line_str:
+-            # Only attempt RHS if we don't have multiline strings or comments
+-            # on this line.
++        if (
++            '\n' not in line_str
++            and not any(leaf.type == token.STRING for leaf in line.leaves)
++        ):
++            # Only attempt RHS if we don't have comments or string literals on
++            # this line. String literals may contain brackets or commas which
++            # make right-hand splitting unsafe.
+             split_funcs.append(right_hand_split)
+     else:
+         split_funcs = [right_hand_split]

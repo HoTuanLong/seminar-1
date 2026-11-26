@@ -1,0 +1,19 @@
+diff --git a/black.py b/black.py
+index 0f2ed63..f0c0e1f 100644
+--- a/black.py
++++ b/black.py
+@@ -395,6 +395,13 @@ def whitespace(leaf: Leaf) -> str:  # noqa C901
+     t = leaf.type
+     p = leaf.parent
+     v = leaf.value
++
++    if (
++        p is not None
++        and p.type == syms.print_stmt
++        and leaf.prev_sibling is not None
++        and leaf.prev_sibling.type == token.RIGHTSHIFT
++    ):
++        return NO
+     if t in ALWAYS_NO_SPACE:
+         return NO
+ 

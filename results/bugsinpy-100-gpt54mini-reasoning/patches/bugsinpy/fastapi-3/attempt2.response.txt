@@ -1,0 +1,62 @@
+```diff
+--- a/fastapi/routing.py
++++ b/fastapi/routing.py
+@@ -38,6 +38,25 @@
+ try:
+     from pydantic.fields import FieldInfo, ModelField
+ except ImportError:  # pragma: nocover
+     # TODO: remove when removing support for Pydantic < 1.0.0
+     from pydantic import Schema as FieldInfo  # type: ignore
+     from pydantic.fields import Field as ModelField  # type: ignore
++
++
++def _prepare_response_content(
++    response_content: Any, *, exclude_unset: bool, by_alias: bool = True
++) -> Any:
++    if isinstance(response_content, BaseModel):
++        if PYDANTIC_1:
++            return response_content.dict(
++                exclude_unset=exclude_unset, by_alias=by_alias
++            )
++        else:
++            return response_content.dict(
++                skip_defaults=exclude_unset, by_alias=by_alias
++            )  # pragma: nocover
++    if isinstance(response_content, list):
++        return [
++            _prepare_response_content(item, exclude_unset=exclude_unset, by_alias=by_alias)
++            for item in response_content
++        ]
++    if isinstance(response_content, dict):
++        return {
++            k: _prepare_response_content(v, exclude_unset=exclude_unset, by_alias=by_alias)
++            for k, v in response_content.items()
++        }
++    return response_content
+ 
+ 
+ async def serialize_response(
+     *,
+     field: ModelField = None,
+@@ -51,15 +70,7 @@
+     is_coroutine: bool = True,
+ ) -> Any:
+     if field:
+         errors = []
+-        if exclude_unset and isinstance(response_content, BaseModel):
+-            if PYDANTIC_1:
+-                response_content = response_content.dict(exclude_unset=exclude_unset)
+-            else:
+-                response_content = response_content.dict(
+-                    skip_defaults=exclude_unset
+-                )  # pragma: nocover
++        if exclude_unset:
++            response_content = _prepare_response_content(
++                response_content, exclude_unset=exclude_unset, by_alias=by_alias
++            )
+         if is_coroutine:
+             value, errors_ = field.validate(response_content, {}, loc=("response",))
+         else:
+             value, errors_ = await run_in_threadpool(
+                 field.validate, response_content, {}, loc=("response",)
+```

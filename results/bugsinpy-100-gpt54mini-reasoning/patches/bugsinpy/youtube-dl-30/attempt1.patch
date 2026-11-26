@@ -1,0 +1,18 @@
+--- a/youtube_dl/YoutubeDL.py
++++ b/youtube_dl/YoutubeDL.py
+@@ -1011,12 +1011,12 @@
+                         audiovideo_formats = [
+                             f for f in formats
+                             if f.get('vcodec') != 'none' and f.get('acodec') != 'none']
+                         if audiovideo_formats:
+                             yield audiovideo_formats[format_idx]
+                         # for audio only (soundcloud) or video only (imgur) urls, select the best/worst audio format
+-                        elif (all(f.get('acodec') != 'none' for f in formats) or
+-                              all(f.get('vcodec') != 'none' for f in formats)):
++                        elif formats and (all(f.get('acodec') != 'none' for f in formats) or
++                                          all(f.get('vcodec') != 'none' for f in formats)):
+                             yield formats[format_idx]
+                     elif format_spec == 'bestaudio':
+                         audio_formats = [
+                             f for f in formats
+                             if f.get('vcodec') == 'none']

@@ -1,0 +1,8 @@
+ Container apr-fd0cdb15bd5a Creating 
+ Container apr-fd0cdb15bd5a Created 
+@@RUN python -m unittest -q tornado.test.websocket_test.WebSocketTest.test_render_message
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+@@PASS

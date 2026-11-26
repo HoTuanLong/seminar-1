@@ -1,0 +1,17 @@
+```diff
+--- a/scrapy/http/request/form.py
++++ b/scrapy/http/request/form.py
+@@ -50,8 +50,10 @@ class FormRequest(Request):
+ 
+ 
+ def _get_form_url(form, url):
++    if url is None:
++        url = form.action
++    if url is not None:
++        url = url.strip()
+-    if url is None:
+-        return urljoin(form.base_url, form.action)
+     return urljoin(form.base_url, url)
+ 
+ 
+```

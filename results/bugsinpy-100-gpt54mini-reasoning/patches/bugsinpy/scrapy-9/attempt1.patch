@@ -1,0 +1,25 @@
+--- a/scrapy/mail.py
++++ b/scrapy/mail.py
+@@ -45,18 +45,24 @@
+     def send(self, to, subject, body, cc=None, attachs=(), mimetype='text/plain', charset=None, _callback=None):
+         if attachs:
+             msg = MIMEMultipart()
+         else:
+             msg = MIMENonMultipart(*mimetype.split('/', 1))
+         msg['From'] = self.mailfrom
++        if isinstance(to, six.string_types):
++            to = [to]
+         msg['To'] = COMMASPACE.join(to)
+         msg['Date'] = formatdate(localtime=True)
+         msg['Subject'] = subject
+-        rcpts = to[:]
++        rcpts = list(to)
+         if cc:
++            if isinstance(cc, six.string_types):
++                cc = [cc]
+             rcpts.extend(cc)
+             msg['Cc'] = COMMASPACE.join(cc)
+ 
+         if charset:
+             msg.set_charset(charset)
+ 

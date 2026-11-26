@@ -1,0 +1,25 @@
+```diff
+diff --git a/pandas/core/arrays/numpy_.py b/pandas/core/arrays/numpy_.py
+index 6c7c4d1..a7c4f8d 100644
+--- a/pandas/core/arrays/numpy_.py
++++ b/pandas/core/arrays/numpy_.py
+@@ -233,9 +233,15 @@ class PandasArray(ExtensionArray, ExtensionOpsMixin, NDArrayOperatorsMixin):
+         if not lib.is_scalar(value):
+             value = np.asarray(value)
+ 
+         values = self._ndarray
+-        t = np.result_type(value, values)
++        t = np.result_type(np.asarray(value), values)
+         if t != self._ndarray.dtype:
++            if values.dtype.kind in "biufc" and t.kind in "SU":
++                raise ValueError(
++                    "cannot set value of dtype {} into array of dtype {}".format(
++                        t, values.dtype
++                    )
++                )
+             values = values.astype(t, casting="safe")
+             values[key] = value
+             self._dtype = PandasDtype(t)
+             self._ndarray = values
+         else:
+```

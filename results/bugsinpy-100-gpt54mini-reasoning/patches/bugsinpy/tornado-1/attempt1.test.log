@@ -1,0 +1,8 @@
+ Container apr-432d23bdad32 Creating 
+ Container apr-432d23bdad32 Created 
+@@RUN python -m unittest -q tornado.test.websocket_test.WebSocketTest.test_nodelay
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+@@PASS

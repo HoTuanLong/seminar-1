@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "pandas-151",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": 1,
+  "tests_failed": 1,
+  "duration_seconds": 28.85,
+  "input_tokens": 4487,
+  "output_tokens": 2112,
+  "patch_path": "patches/bugsinpy/pandas-151/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "pandas-151",
+  "strategy": "feedback",
+  "attempts": 2,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 2,
+  "tests_failed": 0,
+  "duration_seconds": 70.05,
+  "input_tokens": 9594,
+  "output_tokens": 4169,
+  "patch_path": "patches/bugsinpy/pandas-151/attempt2.patch",
+  "reason": ""
+ }
+]

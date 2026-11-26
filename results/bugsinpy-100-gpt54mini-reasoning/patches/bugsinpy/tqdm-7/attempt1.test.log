@@ -1,0 +1,18 @@
+ Container apr-c4fc7ad24f66 Creating 
+ Container apr-c4fc7ad24f66 Created 
+@@RUN python3 -m pytest tqdm/tests/tests_main.py::test_main
+============================= test session starts ==============================
+platform linux -- Python 3.6.9, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/tqdm
+collected 1 item
+
+tqdm/tests/tests_main.py .                                               [100%]
+
+=============================== warnings summary ===============================
+env/lib/python3.6/site-packages/nose/importer.py:12
+  /work/tqdm/env/lib/python3.6/site-packages/nose/importer.py:12: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    from imp import find_module, load_module, acquire_lock, release_lock
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+========================= 1 passed, 1 warning in 0.15s =========================
+@@PASS

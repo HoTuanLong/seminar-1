@@ -1,0 +1,18 @@
+```diff
+diff --git a/pandas/core/indexes/base.py b/pandas/core/indexes/base.py
+index 1f3c2f5..d3c8a7b 100644
+--- a/pandas/core/indexes/base.py
++++ b/pandas/core/indexes/base.py
+@@ -4505,7 +4505,10 @@ class Index(IndexOpsMixin, PandasObject):
+                 elif is_integer(key):
+                     return s[key]
+ 
+-        s = com.values_from_object(series)
++        # Avoid materializing ExtensionArray-backed Series here; this method
++        # is used by indexing operations that should preserve the underlying
++        # array implementation when possible.
++        s = getattr(series, "_values", series)
+         k = com.values_from_object(key)
+ 
+         k = self._convert_scalar_indexer(k, kind="getitem")
+```

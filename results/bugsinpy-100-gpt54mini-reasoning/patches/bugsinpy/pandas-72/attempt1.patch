@@ -1,0 +1,23 @@
+diff --git a/pandas/core/internals/blocks.py b/pandas/core/internals/blocks.py
+index 4d35f28..8b0c8d1 100644
+--- a/pandas/core/internals/blocks.py
++++ b/pandas/core/internals/blocks.py
+@@ -890,10 +890,13 @@ class Block(PandasObject):
+         elif (
+             len(arr_value.shape)
+             and arr_value.shape[0] == values.shape[0]
+             and arr_value.size == values.size
+         ):
+             values[indexer] = value
+             try:
+-                values = values.astype(arr_value.dtype)
++                # Only attempt to cast back to the rhs dtype when it is a
++                # numpy-compatible dtype. Extension dtypes such as
++                # CategoricalDtype are not understood by ndarray.astype.
++                if isinstance(arr_value, np.ndarray):
++                    values = values.astype(arr_value.dtype)
+             except ValueError:
+                 pass
+ 
+         # set
+         else:

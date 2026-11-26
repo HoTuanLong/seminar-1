@@ -1,0 +1,8 @@
+ Container apr-3097ed77d16b Creating 
+ Container apr-3097ed77d16b Created 
+@@RUN python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_format_filtering
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+OK
+@@PASS

@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: pandas/io/parquet.py:164
+error: pandas/io/parquet.py: patch does not apply

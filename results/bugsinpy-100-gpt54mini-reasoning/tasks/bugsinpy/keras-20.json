@@ -1,0 +1,18 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "keras-20",
+  "strategy": "direct",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "buggy source files exceed 300000 characters"
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "keras-20",
+  "strategy": "feedback",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "buggy source files exceed 300000 characters"
+ }
+]

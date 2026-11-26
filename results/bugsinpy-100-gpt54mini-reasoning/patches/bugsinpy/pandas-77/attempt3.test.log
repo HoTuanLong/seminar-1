@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: pandas/core/ops/array_ops.py:269
+error: pandas/core/ops/array_ops.py: patch does not apply

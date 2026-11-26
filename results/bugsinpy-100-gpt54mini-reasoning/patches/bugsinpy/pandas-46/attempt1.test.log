@@ -1,0 +1,13 @@
+ Container apr-e1ba67613169 Creating 
+ Container apr-e1ba67613169 Created 
+@@RUN pytest pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_retains_tz 
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
+rootdir: /work/pandas, inifile: setup.cfg
+plugins: hypothesis-5.15.1
+collected 1 item
+
+pandas/tests/reshape/test_pivot.py .                                     [100%]
+
+============================== 1 passed in 0.06s ===============================
+@@PASS

@@ -1,0 +1,22 @@
+diff --git a/pandas/core/indexes/base.py b/pandas/core/indexes/base.py
+index 7c2d7f1..a4f3b2d 100644
+--- a/pandas/core/indexes/base.py
++++ b/pandas/core/indexes/base.py
+@@ -4551,13 +4551,16 @@ class Index(IndexOpsMixin, PandasObject):
+         if pself is not self or ptarget is not target:
+             return pself.get_indexer_non_unique(ptarget)
+ 
+         if is_categorical(target):
+             tgt_values = np.asarray(target)
+         elif self.is_all_dates:
+-            tgt_values = target.asi8
++            # For non-datetimelike targets, asi8 is None on the base Index,
++            # which would otherwise be passed through to the engine and fail.
++            # Fall back to the underlying ndarray so invalid labels can safely
++            # be reported as missing.
++            tgt_values = target.asi8 if target.asi8 is not None else target._ndarray_values
+         else:
+             tgt_values = target._ndarray_values
+ 
+         indexer, missing = self._engine.get_indexer_non_unique(tgt_values)
+         return ensure_platform_int(indexer), missing

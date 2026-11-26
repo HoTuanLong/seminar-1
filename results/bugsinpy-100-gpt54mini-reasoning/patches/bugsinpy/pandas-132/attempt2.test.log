@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: pandas/core/nanops.py:301
+error: pandas/core/nanops.py: patch does not apply

@@ -1,0 +1,18 @@
+```diff
+diff --git a/scrapy/downloadermiddlewares/httpproxy.py b/scrapy/downloadermiddlewares/httpproxy.py
+index 1f6e7a2..f3a8b5d 100644
+--- a/scrapy/downloadermiddlewares/httpproxy.py
++++ b/scrapy/downloadermiddlewares/httpproxy.py
+@@ -25,8 +25,9 @@ class HttpProxyMiddleware(object):
+         proxy_url = urlunparse((proxy_type or orig_type, hostport, '', '', '', ''))
+ 
+         if user:
+-            user_pass = '%s:%s' % (unquote(user), unquote(password))
+-            creds = base64.b64encode(user_pass).strip()
++            user_pass = ('%s:%s' % (unquote(user), unquote(password))).encode('utf-8')
++            creds = base64.b64encode(user_pass).decode('ascii').strip()
+         else:
+             creds = None
+ 
+         return creds, proxy_url
+```

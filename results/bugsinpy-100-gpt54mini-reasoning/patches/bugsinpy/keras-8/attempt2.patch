@@ -1,0 +1,33 @@
+--- a/keras/engine/network.py
++++ b/keras/engine/network.py
+@@ -760,6 +760,7 @@
+     layers_depths = {}  # dict {layer: depth value}
+     layer_indices = {}  # dict {layer: index in traversal}
+     nodes_in_decreasing_depth = []
++    traversal_index = [0]
+ 
+     def build_map(tensor,
+                   finished_nodes,
+@@ -786,6 +787,10 @@
+         # Update network_nodes.
+         network_nodes.add(node_key)
+ 
++        # Record traversal order per node. For shared layers, the final
++        # position should reflect the last node encountered in the traversal.
++        layer_indices[layer] = traversal_index[0]
++        traversal_index[0] += 1
++
+         # Store the traversal order for layer sorting.
+         if layer not in layer_indices:
+             layer_indices[layer] = len(layer_indices)
+@@ -812,8 +817,7 @@
+         layers_for_depth = layers_by_depth[depth]
+         # Network.layers needs to have a deterministic order:
+         # here we order them by traversal order.
+-        # Use reverse traversal order to keep shared layers with
+-        # heterogeneous depths in the correct topological position.
+-        layers_for_depth.sort(key=lambda x: layer_indices[x], reverse=True)
++        layers_for_depth.sort(key=lambda x: layer_indices[x])
+         layers.extend(layers_for_depth)
+ 
+     # Get sorted list of node depths.

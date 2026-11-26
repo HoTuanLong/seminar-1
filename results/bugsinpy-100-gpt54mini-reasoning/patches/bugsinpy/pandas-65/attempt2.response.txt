@@ -1,0 +1,47 @@
+```diff
+diff --git a/pandas/io/common.py b/pandas/io/common.py
+index 2fd9ff6..0b5fa9d 100644
+--- a/pandas/io/common.py
++++ b/pandas/io/common.py
+@@ -4,7 +4,7 @@ import bz2
+ from collections import abc
+ import gzip
+-from io import BufferedIOBase, BytesIO
++from io import BufferedIOBase, BytesIO, TextIOBase
+ import mmap
+ import os
+ import pathlib
+@@ -319,7 +319,7 @@ def get_handle(
+ 
+     # Convert BytesIO or file objects passed with an encoding
+-    if is_text and (compression or isinstance(f, need_text_wrapping)):
++    if is_text and (compression or not isinstance(f, TextIOBase)):
+         from io import TextIOWrapper
+ 
+         g = TextIOWrapper(f, encoding=encoding, newline="")
+diff --git a/pandas/io/parsers.py b/pandas/io/parsers.py
+index 7e3afc9..b2c87d9 100644
+--- a/pandas/io/parsers.py
++++ b/pandas/io/parsers.py
+@@ -6,7 +6,7 @@ from collections import abc, defaultdict
+ import csv
+ import datetime
+-from io import BufferedIOBase, StringIO, TextIOWrapper
++from io import BufferedIOBase, StringIO, TextIOBase, TextIOWrapper
+ import re
+ import sys
+ from textwrap import fill
+@@ -1324,7 +1324,7 @@ class CParserWrapper(ParserBase):
+         if kwds.get("compression") is None and encoding:
+             if isinstance(src, str):
+                 src = open(src, "rb")
+                 self.handles.append(src)
+ 
+             # Handle the file object with universal line mode enabled.
+             # We will handle the newline character ourselves later on.
+-            if isinstance(src, BufferedIOBase):
++            if not isinstance(src, TextIOBase):
+                 src = TextIOWrapper(src, encoding=encoding, newline="")
+ 
+             kwds["encoding"] = "utf-8"
+```

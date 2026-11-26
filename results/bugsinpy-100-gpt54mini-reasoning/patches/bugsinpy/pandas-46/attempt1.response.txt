@@ -1,0 +1,37 @@
+```diff
+--- a/pandas/core/reshape/util.py
++++ b/pandas/core/reshape/util.py
+@@ -1,5 +1,6 @@
+ import numpy as np
+ 
++from pandas.core.dtypes.common import is_list_like
+ from pandas.core.dtypes.common import is_list_like
+ 
+ import pandas.core.common as com
+@@ -35,12 +36,18 @@ def cartesian_product(X):
+     if len(X) == 0:
+         return []
+ 
++    def _values_for_cartesian(x):
++        # Use .to_numpy() when available to preserve extension dtypes such as
++        # timezone-aware datetimes. Falling back to values_from_object keeps the
++        # existing behavior for plain list-likes / ndarrays.
++        return x.to_numpy() if hasattr(x, "to_numpy") else com.values_from_object(x)
++
+     lenX = np.fromiter((len(x) for x in X), dtype=np.intp)
+     cumprodX = np.cumproduct(lenX)
+ 
+     a = np.roll(cumprodX, 1)
+     a[0] = 1
+ 
+@@ -51,7 +58,7 @@ def cartesian_product(X):
+         b = np.zeros_like(cumprodX)
+ 
+     return [
+-        np.tile(
+-            np.repeat(np.asarray(com.values_from_object(x)), b[i]), np.product(a[i])
+-        )
++        np.tile(np.repeat(np.asarray(_values_for_cartesian(x)), b[i]), np.product(a[i]))
+         for i, x in enumerate(X)
+     ]
+```

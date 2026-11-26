@@ -1,0 +1,14 @@
+```diff
+--- a/tornado/websocket.py
++++ b/tornado/websocket.py
+@@ -946,7 +946,9 @@ class WebSocketProtocol13(WebSocketProtocol):
+         handler.finish()
+ 
+         self.stream = handler._detach_stream()
++        handler.stream = self.stream
+ 
+         self.start_pinging()
+         try:
+             open_result = handler.open(*handler.open_args, **handler.open_kwargs)
+             if open_result is not None:
+```

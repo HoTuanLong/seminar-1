@@ -1,0 +1,35 @@
+--- a/tqdm/_main.py
++++ b/tqdm/_main.py
+@@ -101,16 +101,28 @@
+     elif any(v in sys.argv for v in ('-h', '--help')):
+         sys.stdout.write(d + '\n')
+         sys.exit(0)
+ 
+-    argv = RE_SHLEX.split(' '.join(["tqdm"] + sys.argv[1:]))
+-    opts = dict(zip(argv[1::2], argv[2::2]))
++    # Parse command line arguments without relying on regex splitting so that
++    # values containing arbitrary characters (e.g. '\0') are preserved.
++    opts = {}
++    argv = sys.argv[1:]
++    i = 0
++    while i < len(argv):
++        arg = argv[i]
++        if not arg.startswith('-'):
++            i += 1
++            continue
++        key = arg.lstrip('-')
++        if '=' in key:
++            key, val = key.split('=', 1)
++            i += 1
++        elif i + 1 < len(argv) and not argv[i + 1].startswith('-'):
++            val = argv[i + 1]
++            i += 2
++        else:
++            val = ''
++            i += 1
++        opts[key] = val
+ 
+     log.debug(opts)
+     opts.pop('log', True)
+ 
+     tqdm_args = {'file': fp}

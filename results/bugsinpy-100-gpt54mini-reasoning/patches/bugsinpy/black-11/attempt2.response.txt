@@ -1,0 +1,40 @@
+```diff
+--- a/black.py
++++ b/black.py
+@@ -786,13 +786,34 @@
+     def visit_default(self, node: LN) -> Iterator[Line]:
+         """Default `visit_*()` implementation. Recurses to children of `node`."""
+         if isinstance(node, Leaf):
+             any_open_brackets = self.current_line.bracket_tracker.any_open_brackets()
+             for comment in generate_comments(node):
++                # Type comments on function signatures are parsed as comments
++                # attached to the closing delimiter/newline following the
++                # signature.  Preserve them on the last argument leaf so they
++                # stay inside the split signature instead of being moved after
++                # the closing parenthesis.
++                if (
++                    comment.type == token.COMMENT
++                    and comment.value.startswith("# type:")
++                    and self.current_line.is_def
++                    and self.current_line.leaves
++                    and self.current_line.leaves[-1].type in CLOSING_BRACKETS
++                ):
++                    self.current_line.should_explode = True
++                    if len(self.current_line.leaves) > 1:
++                        comment.prefix = "  "
++                        target = self.current_line.leaves[-2]
++                        leaf_id = id(target)
++                        if leaf_id not in self.current_line.comments:
++                            self.current_line.comments[leaf_id] = [comment]
++                        else:
++                            self.current_line.comments[leaf_id].append(comment)
++                        continue
++
+                 if any_open_brackets:
+                     # any comment within brackets is subject to splitting
+                     self.current_line.append(comment)
+                 elif comment.type == token.COMMENT:
+                     # regular trailing comment
+                     self.current_line.append(comment)
+*** End Patch
+```

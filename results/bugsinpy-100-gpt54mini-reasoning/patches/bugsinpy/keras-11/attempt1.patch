@@ -1,0 +1,18 @@
+diff --git a/keras/utils/data_utils.py b/keras/utils/data_utils.py
+index 4f8b3d3..8dbfbd2 100644
+--- a/keras/utils/data_utils.py
++++ b/keras/utils/data_utils.py
+@@ -180,8 +180,8 @@ def _hash_file(fpath, algorithm='sha256', chunk_size=65535):
+         The file hash
+     """
+-    if (algorithm == 'sha256') or (algorithm == 'auto' and len(hash) == 64):
++    if algorithm in ('sha256', 'auto'):
+         hasher = hashlib.sha256()
+     else:
+         hasher = hashlib.md5()
+ 
+     with open(fpath, 'rb') as fpath_file:
+         for chunk in iter(lambda: fpath_file.read(chunk_size), b''):
+             hasher.update(chunk)
+ 
+     return hasher.hexdigest()

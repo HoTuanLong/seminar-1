@@ -1,0 +1,15 @@
+```diff
+--- a/keras/engine/network.py
++++ b/keras/engine/network.py
+@@ -812,7 +812,8 @@
+         layers_for_depth = layers_by_depth[depth]
+         # Network.layers needs to have a deterministic order:
+         # here we order them by traversal order.
+-        layers_for_depth.sort(key=lambda x: layer_indices[x])
++        # Use reverse traversal order to keep shared layers with
++        # heterogeneous depths in the correct topological position.
++        layers_for_depth.sort(key=lambda x: layer_indices[x], reverse=True)
+         layers.extend(layers_for_depth)
+ 
+     # Get sorted list of node depths.
+```

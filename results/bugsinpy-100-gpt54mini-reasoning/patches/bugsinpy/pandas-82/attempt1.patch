@@ -1,0 +1,26 @@
+diff --git a/pandas/core/internals/concat.py b/pandas/core/internals/concat.py
+index 4b1a2d2..7d1b7c9 100644
+--- a/pandas/core/internals/concat.py
++++ b/pandas/core/internals/concat.py
+@@ -93,7 +93,19 @@ class JoinUnit:
+         if self.block is None:
+             raise AssertionError("Block is None, no dtype")
+ 
+         if not self.needs_filling:
+             return self.block.dtype
+         else:
++            # Datetime-like blocks can represent missing values without
++            # changing dtype, so avoid promoting them to object when they are
++            # reindexed with NaT-like values.
++            if (
++                is_datetime64_dtype(self.block.dtype)
++                or is_datetime64tz_dtype(self.block.dtype)
++                or is_timedelta64_dtype(self.block.dtype)
++            ):
++                return self.block.dtype
++
+             return _get_dtype(maybe_promote(self.block.dtype, self.block.fill_value)[0])
+ 
+     @cache_readonly
+     def is_na(self):
+         if self.block is None:

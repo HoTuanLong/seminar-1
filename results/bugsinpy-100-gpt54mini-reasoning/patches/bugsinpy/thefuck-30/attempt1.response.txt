@@ -1,0 +1,28 @@
+```diff
+diff --git a/thefuck/rules/fix_file.py b/thefuck/rules/fix_file.py
+index 2d6a1f7..7d3b7c8 100644
+--- a/thefuck/rules/fix_file.py
++++ b/thefuck/rules/fix_file.py
+@@ -30,8 +30,12 @@ patterns = [_make_pattern(p) for p in patterns]
+ 
+ @memoize
+ def _search(stderr):
+     for pattern in patterns:
+         m = re.search(pattern, stderr)
+         if m:
+             return m
+ 
+ 
+ def match(command, settings):
+-    return 'EDITOR' in os.environ and _search(command.stderr)
++    if 'EDITOR' not in os.environ:
++        return None
++    m = _search(command.stderr)
++    return m if m and os.path.isfile(m.group('file')) else None
+ 
+ 
+ def get_new_command(command, settings):
+     m = _search(command.stderr)
+ 
+*** End Patch
+```

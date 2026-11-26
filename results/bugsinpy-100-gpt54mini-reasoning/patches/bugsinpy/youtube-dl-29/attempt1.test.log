@@ -1,0 +1,8 @@
+ Container apr-e151331e2684 Creating 
+ Container apr-e151331e2684 Created 
+@@RUN python -m unittest -q test.test_utils.TestUtil.test_unified_dates
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+OK
+@@PASS

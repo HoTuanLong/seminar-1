@@ -1,0 +1,8 @@
+ Container apr-ca85bb526adc Creating 
+ Container apr-ca85bb526adc Created 
+@@RUN python -m unittest -q tests.test_mail.MailSenderTest.test_send_single_values_to_and_cc
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+@@PASS

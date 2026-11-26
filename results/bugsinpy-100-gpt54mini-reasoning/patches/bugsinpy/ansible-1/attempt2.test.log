@@ -1,0 +1,12 @@
+ Container apr-3b22a6e7cde9 Creating 
+ Container apr-3b22a6e7cde9 Created 
+@@RUN pytest test/units/galaxy/test_collection.py::test_verify_collections_no_version
+============================= test session starts ==============================
+platform linux -- Python 3.6.9, pytest-3.10.1, py-1.11.0, pluggy-1.0.0
+rootdir: /work/ansible, inifile:
+collected 1 item
+
+test/units/galaxy/test_collection.py .                                   [100%]
+
+=========================== 1 passed in 1.53 seconds ===========================
+@@PASS

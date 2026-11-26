@@ -1,0 +1,56 @@
+```diff
+diff --git a/keras/engine/training_utils.py b/keras/engine/training_utils.py
+index 9f9f3de..3b97f3f 100644
+--- a/keras/engine/training_utils.py
++++ b/keras/engine/training_utils.py
+@@ -102,11 +102,11 @@ def check_array_length_consistency(inputs, targets, weights=None):
+     if len(set_y) > 1:
+         raise ValueError('All target arrays (y) should have '
+                          'the same number of samples. Got array shapes: ' +
+                          str([y.shape for y in targets]))
+     if set_x and set_y and list(set_x)[0] != list(set_y)[0]:
+         raise ValueError('Input arrays should have '
+                          'the same number of samples as target arrays. '
+                          'Found ' + str(list(set_x)[0]) + ' input samples '
+                          'and ' + str(list(set_y)[0]) + ' target samples.')
+-    if len(set_w) > 1:
++    if weights is not None and len(set_w) > 1:
+         raise ValueError('All sample_weight arrays should have '
+                          'the same number of samples. Got array shapes: ' +
+                          str([w.shape for w in weights]))
+-    if set_y and set_w and list(set_y)[0] != list(set_w)[0]:
++    if weights is not None and set_y and set_w and list(set_y)[0] != list(set_w)[0]:
+         raise ValueError('Sample_weight arrays should have '
+                          'the same number of samples as target arrays. Got ' +
+                          str(list(set_y)[0]) + ' input samples and ' +
+                          str(list(set_w)[0]) + ' target samples.')
+@@ -378,10 +378,12 @@ def iter_sequence_infinite(seq):
+ 
+     # Returns
+     #     Generator yielding batches.
+     """
+     while True:
+         for item in seq:
+             yield item
++        if hasattr(seq, 'on_epoch_end'):
++            seq.on_epoch_end()
+ 
+diff --git a/keras/utils/data_utils.py b/keras/utils/data_utils.py
+index 4f8b3d3..1ed7c49 100644
+--- a/keras/utils/data_utils.py
++++ b/keras/utils/data_utils.py
+@@ -180,8 +180,8 @@ def _hash_file(fpath, algorithm='sha256', chunk_size=65535):
+         The file hash
+     """
+-    if (algorithm == 'sha256') or (algorithm == 'auto' and len(hash) == 64):
++    if algorithm in ('sha256', 'auto'):
+         hasher = hashlib.sha256()
+     else:
+         hasher = hashlib.md5()
+ 
+     with open(fpath, 'rb') as fpath_file:
+         for chunk in iter(lambda: fpath_file.read(chunk_size), b''):
+             hasher.update(chunk)
+ 
+     return hasher.hexdigest()
+```

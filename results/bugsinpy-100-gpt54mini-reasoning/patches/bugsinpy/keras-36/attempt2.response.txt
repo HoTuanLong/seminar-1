@@ -1,0 +1,26 @@
+```diff
+--- a/keras/backend/tensorflow_backend.py
++++ b/keras/backend/tensorflow_backend.py
+@@ -1727,11 +1727,14 @@ def separable_conv1d(x, depthwise_kernel, pointwise_kernel, strides=1,
+     if data_format not in {'channels_first', 'channels_last'}:
+         raise ValueError('Unknown data_format: ' + str(data_format))
+ 
+-    if isinstance(strides, int):
+-        strides = (strides,)
+-    if isinstance(dilation_rate, int):
+-        dilation_rate = (dilation_rate,)
+-
++    # Normalize scalar and iterable arguments so they can be concatenated with
++    # the spatial padding/expansion tuples below.
++    if np.isscalar(strides):
++        strides = (int(strides),)
++    else:
++        strides = tuple(strides)
++    if np.isscalar(dilation_rate):
++        dilation_rate = (int(dilation_rate),)
++    else:
++        dilation_rate = tuple(dilation_rate)
+     x, tf_data_format = _preprocess_conv1d_input(x, data_format)
+     padding = _preprocess_padding(padding)
+     if tf_data_format == 'NHWC':
+```

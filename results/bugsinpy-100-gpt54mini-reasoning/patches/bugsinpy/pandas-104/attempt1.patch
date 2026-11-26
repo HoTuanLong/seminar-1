@@ -1,0 +1,45 @@
+diff --git a/pandas/core/groupby/groupby.py b/pandas/core/groupby/groupby.py
+index 7d2f1d3..d7fbf8a 100644
+--- a/pandas/core/groupby/groupby.py
++++ b/pandas/core/groupby/groupby.py
+@@ -1937,18 +1937,23 @@ class GroupBy(_GroupBy):
+             result = concat(results, axis=0, keys=q)
+             # fix levels to place quantiles on the inside
+             # TODO(GH-10710): Ideally, we could write this as
+             #  >>> result.stack(0).loc[pd.IndexSlice[:, ..., q], :]
+             #  but this hits https://github.com/pandas-dev/pandas/issues/10710
+             #  which doesn't reorder the list-like `q` on the inner level.
+             order = np.roll(list(range(result.index.nlevels)), -1)
+             result = result.reorder_levels(order)
+             result = result.reindex(q, level=-1)
+ 
+             # fix order.
+-            hi = len(q) * self.ngroups
+-            arr = np.arange(0, hi, self.ngroups)
+-            arrays = []
+-
+-            for i in range(self.ngroups):
+-                arr2 = arr + i
+-                arrays.append(arr2)
+-
+-            indices = np.concatenate(arrays)
+-            assert len(indices) == len(result)
++            if len(result) == 0:
++                return result
++
++            # `self.ngroups` is not always the same as the actual block size
++            # after reindexing (e.g. categorical groupers with unobserved
++            # categories), so derive the block size from the result itself.
++            block_size = len(result) // len(q)
++            if block_size == 0:
++                return result
++
++            indices = np.concatenate(
++                [np.arange(i, len(result), block_size) for i in range(block_size)]
++            )
+             return result.take(indices)
+ 
+     @Substitution(name="groupby")
+     def ngroup(self, ascending: bool = True):
+         """
+         Number each group from 0 to the number of groups - 1.

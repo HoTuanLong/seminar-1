@@ -1,0 +1,66 @@
+diff --git a/fastapi/routing.py b/fastapi/routing.py
+index 8d4f3e1..3f2f2af 100644
+--- a/fastapi/routing.py
++++ b/fastapi/routing.py
+@@ -1,3 +1,4 @@
++from collections.abc import Mapping
+ import asyncio
+ import inspect
+ from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Type, Union
+@@ -38,6 +39,27 @@ except ImportError:  # pragma: nocover
+     from pydantic import Schema as FieldInfo  # type: ignore
+     from pydantic.fields import Field as ModelField  # type: ignore
+ 
++
++def _prepare_response_content(
++    response_content: Any, *, exclude_unset: bool, by_alias: bool = True
++) -> Any:
++    if isinstance(response_content, BaseModel):
++        if PYDANTIC_1:
++            return response_content.dict(
++                exclude_unset=exclude_unset, by_alias=by_alias
++            )
++        else:
++            return response_content.dict(
++                skip_defaults=exclude_unset, by_alias=by_alias
++            )  # pragma: nocover
++    if isinstance(response_content, list):
++        return [
++            _prepare_response_content(item, exclude_unset=exclude_unset, by_alias=by_alias)
++            for item in response_content
++        ]
++    if isinstance(response_content, tuple):
++        return tuple(
++            _prepare_response_content(item, exclude_unset=exclude_unset, by_alias=by_alias)
++            for item in response_content
++        )
++    if isinstance(response_content, Mapping):
++        return {
++            k: _prepare_response_content(v, exclude_unset=exclude_unset, by_alias=by_alias)
++            for k, v in response_content.items()
++        }
++
+ 
+ async def serialize_response(
+     *,
+@@ -51,15 +73,10 @@ async def serialize_response(
+     is_coroutine: bool = True,
+ ) -> Any:
+     if field:
+         errors = []
+-        if exclude_unset and isinstance(response_content, BaseModel):
+-            if PYDANTIC_1:
+-                response_content = response_content.dict(exclude_unset=exclude_unset)
+-            else:
+-                response_content = response_content.dict(
+-                    skip_defaults=exclude_unset
+-                )  # pragma: nocover
++        if exclude_unset:
++            response_content = _prepare_response_content(
++                response_content, exclude_unset=exclude_unset, by_alias=by_alias
++            )
+         if is_coroutine:
+             value, errors_ = field.validate(response_content, {}, loc=("response",))
+         else:
+             value, errors_ = await run_in_threadpool(
+                 field.validate, response_content, {}, loc=("response",)

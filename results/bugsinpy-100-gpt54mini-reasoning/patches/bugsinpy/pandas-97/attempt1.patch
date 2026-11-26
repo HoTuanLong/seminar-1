@@ -1,0 +1,45 @@
+diff --git a/pandas/core/indexes/timedeltas.py b/pandas/core/indexes/timedeltas.py
+index 6f4f3e1..b4d3b12 100644
+--- a/pandas/core/indexes/timedeltas.py
++++ b/pandas/core/indexes/timedeltas.py
+@@ -164,10 +164,10 @@ class TimedeltaIndex(
+         # We are called by `union`, which is responsible for this validation
+         assert isinstance(other, TimedeltaIndex)
+ 
+         this, other = self, other
+ 
+         if this._can_fast_union(other):
+-            return this._fast_union(other)
++            return this._fast_union(other, sort=sort)
+         else:
+             result = Index._union(this, other, sort=sort)
+             if isinstance(result, TimedeltaIndex):
+                 if result.freq is None:
+                     result._set_freq("infer")
+@@ -175,7 +175,7 @@ class TimedeltaIndex(
+ 
+-    def _fast_union(self, other):
++    def _fast_union(self, other, sort=True):
+         if len(other) == 0:
+             return self.view(type(self))
+ 
+         if len(self) == 0:
+             return other.view(type(self))
++
++        if sort is False:
++            # Preserve the input order: self followed by the non-overlapping
++            # portion of other.
++            if self[0] <= other[0]:
++                loc = other.searchsorted(self[-1], side="right")
++                other_chunk = other.values[loc:]
++            else:
++                loc = other.searchsorted(self[0], side="left")
++                other_chunk = other.values[:loc]
++
++            dates = concat_compat((self.values, other_chunk))
++            return self._simple_new(dates, name=self.name, freq=None)
+ 
+         # to make our life easier, "sort" the two ranges
+         if self[0] <= other[0]:
+             left, right = self, other
+         else:

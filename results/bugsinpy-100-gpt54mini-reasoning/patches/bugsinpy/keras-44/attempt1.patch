@@ -1,0 +1,32 @@
+diff --git a/keras/layers/recurrent.py b/keras/layers/recurrent.py
+index 6f1f4c2..f5f7a9d 100644
+--- a/keras/layers/recurrent.py
++++ b/keras/layers/recurrent.py
+@@ -404,16 +404,17 @@ class RNN(Layer):
+     @property
+     def trainable_weights(self):
+         if isinstance(self.cell, Layer):
++            if not self.trainable:
++                return []
+             return self.cell.trainable_weights
+         return []
+ 
+     @property
+     def non_trainable_weights(self):
+         if isinstance(self.cell, Layer):
++            if not self.trainable:
++                return self.cell.weights
+             return self.cell.non_trainable_weights
+-        return []
+-
+-    @property
+-    def losses(self):
+-        if isinstance(self.cell, Layer):
+-            return self.cell.losses
+         return []
+ 
+     def get_losses_for(self, inputs=None):
+         if isinstance(self.cell, Layer):
+             cell_losses = self.cell.get_losses_for(inputs)
+             return cell_losses + super(RNN, self).get_losses_for(inputs)
+         return super(RNN, self).get_losses_for(inputs)

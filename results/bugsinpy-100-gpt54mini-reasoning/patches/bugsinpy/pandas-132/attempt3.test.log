@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: pandas/core/series.py:979
+error: pandas/core/series.py: patch does not apply

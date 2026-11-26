@@ -1,0 +1,24 @@
+ Container apr-254c026648a2 Creating 
+ Container apr-254c026648a2 Created 
+@@RUN pytest tests/test_security_http_bearer_optional.py::test_security_http_bearer_incorrect_scheme_credentials
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/fastapi
+plugins: cov-2.9.0
+collected 1 item
+
+tests/test_security_http_bearer_optional.py .                            [100%]
+
+=============================== warnings summary ===============================
+env/lib/python3.8/site-packages/aiofiles/os.py:10
+env/lib/python3.8/site-packages/aiofiles/os.py:10
+env/lib/python3.8/site-packages/aiofiles/os.py:10
+env/lib/python3.8/site-packages/aiofiles/os.py:10
+env/lib/python3.8/site-packages/aiofiles/os.py:10
+env/lib/python3.8/site-packages/aiofiles/os.py:10
+  /work/fastapi/env/lib/python3.8/site-packages/aiofiles/os.py:10: DeprecationWarning: "@coroutine" decorator is deprecated since Python 3.8, use "async def" instead
+    def run(*args, loop=None, executor=None, **kwargs):
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+======================== 1 passed, 6 warnings in 0.43s =========================
+@@PASS

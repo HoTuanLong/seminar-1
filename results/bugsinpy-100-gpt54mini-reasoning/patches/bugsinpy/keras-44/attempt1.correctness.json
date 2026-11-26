@@ -1,0 +1,10 @@
+{
+ "reason": "tests passing with the reference fix fail with this patch",
+ "regressions": [
+  "tests.keras.layers.recurrent_test::test_regularizer[GRU]",
+  "tests.keras.layers.recurrent_test::test_regularizer[LSTM]",
+  "tests.keras.layers.recurrent_test::test_regularizer[SimpleRNN]",
+  "tests.keras.layers.recurrent_test::test_stacked_rnn_attributes"
+ ],
+ "held_out_tests": 61
+}

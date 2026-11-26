@@ -1,0 +1,8 @@
+ Container apr-754a84dc2351 Creating 
+ Container apr-754a84dc2351 Created 
+@@RUN python -m unittest -q test.test_jsinterp.TestJSInterpreter.test_call
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+@@PASS

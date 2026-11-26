@@ -1,0 +1,15 @@
+```diff
+diff --git a/pandas/io/parquet.py b/pandas/io/parquet.py
+index 7d9f4f3..b8d9c5f 100644
+--- a/pandas/io/parquet.py
++++ b/pandas/io/parquet.py
+@@ -167,7 +167,7 @@ class FastParquetImpl(BaseImpl):
+             # And pass the opened s3file to the fastparquet internal impl.
+             kwargs["open_with"] = lambda path, _: path
+         else:
+-            path, _, _, _ = get_filepath_or_buffer(path)
++            path, _, _, _ = get_filepath_or_buffer(path, mode="wb")
+ 
+         with catch_warnings(record=True):
+             self.api.write(
+```

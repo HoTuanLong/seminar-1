@@ -1,0 +1,22 @@
+```diff
+diff --git a/pandas/core/internals/blocks.py b/pandas/core/internals/blocks.py
+index 4d35f28..d4a79ca 100644
+--- a/pandas/core/internals/blocks.py
++++ b/pandas/core/internals/blocks.py
+@@ -894,8 +894,12 @@ class Block(PandasObject):
+         ):
+             values[indexer] = value
+             try:
+-                values = values.astype(arr_value.dtype)
+-            except ValueError:
++                values = values.astype(arr_value.dtype)
++            except (TypeError, ValueError):
++                # Extension dtypes such as CategoricalDtype are not understood
++                # by ndarray.astype. In that case, preserve the RHS values so
++                # make_block can construct the appropriate block type.
++                if is_extension_array_dtype(getattr(arr_value, "dtype", None)):
++                    values = arr_value
+                 pass
+ 
+         # set
+```

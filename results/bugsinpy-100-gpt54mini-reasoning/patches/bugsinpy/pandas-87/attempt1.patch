@@ -1,0 +1,21 @@
+diff --git a/pandas/core/reshape/pivot.py b/pandas/core/reshape/pivot.py
+index 8c1a5a1..8d6a1d3 100644
+--- a/pandas/core/reshape/pivot.py
++++ b/pandas/core/reshape/pivot.py
+@@ -80,13 +80,14 @@ def pivot_table(
+         # If index_names are integers, determine whether the integers refer to
+         # the level position or name.
+         index_names = agged.index.names[: len(index)]
+         to_unstack = []
+         for i in range(len(index), len(keys)):
+             name = agged.index.names[i]
+-            if name is None or name in index_names:
++            # Tuple/list-like names should be passed by position to avoid
++            # being interpreted as multiple levels by unstack.
++            if name is None or name in index_names or is_list_like(name):
+                 to_unstack.append(i)
+             else:
+                 to_unstack.append(name)
+         table = agged.unstack(to_unstack)
+ 
+     if not dropna:
