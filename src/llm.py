@@ -37,6 +37,8 @@ def config_from_env(model=None):
            "auth_scheme": os.environ.get("LLM_AUTH_SCHEME", "Bearer")}
     if os.environ.get("LLM_MAX_TOKENS"):
         cfg["max_tokens"] = int(os.environ["LLM_MAX_TOKENS"])
+    if os.environ.get("LLM_REASONING_EFFORT"):
+        cfg["reasoning_effort"] = os.environ["LLM_REASONING_EFFORT"]
     return cfg
 
 
@@ -45,7 +47,12 @@ class Client:
         self.cfg, self._key = cfg, api_key
 
     def complete(self, messages):
-        body = {"model": self.cfg["model"], "messages": messages, "temperature": self.cfg["temperature"]}
+        body = {"model": self.cfg["model"], "messages": messages}
+        if self.cfg.get("reasoning_effort"):
+            # reasoning models reject a non-default temperature, so it is not sent
+            body["reasoning_effort"] = self.cfg["reasoning_effort"]
+        else:
+            body["temperature"] = self.cfg["temperature"]
         if "max_tokens" in self.cfg:
             body["max_tokens"] = self.cfg["max_tokens"]
         scheme = self.cfg.get("auth_scheme", "Bearer")

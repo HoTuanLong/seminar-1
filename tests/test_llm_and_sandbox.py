@@ -42,6 +42,16 @@ def test_client_retries_rate_limits_and_reports_usage(monkeypatch):
     assert json.loads(seen[0].data)["model"] == "m"
 
 
+def test_reasoning_effort_replaces_temperature(monkeypatch):
+    seen = []
+    monkeypatch.setattr(llm.urllib.request, "urlopen",
+                        lambda r, timeout: seen.append(json.loads(r.data)) or Resp(json.dumps(OK_BODY).encode()))
+    llm.Client(dict(CFG, reasoning_effort="medium"), "secret").complete([])
+    llm.Client(CFG, "secret").complete([])
+    assert seen[0]["reasoning_effort"] == "medium" and "temperature" not in seen[0]
+    assert seen[1]["temperature"] == 0 and "reasoning_effort" not in seen[1]
+
+
 def test_client_does_not_retry_auth_errors(monkeypatch):
     calls = []
     monkeypatch.setattr(llm.urllib.request, "urlopen", lambda r, timeout: calls.append(1) or (_ for _ in ()).throw(http_error(401)))

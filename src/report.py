@@ -79,7 +79,9 @@ def write_reports(run_dir):
           "## 1. Configuration", "",
           table(["key", "value"], [
               ["created", manifest["created"]], ["model", manifest["llm"]["model"]],
-              ["temperature", manifest["llm"]["temperature"]], ["endpoint", manifest["llm"]["base_url"]],
+              ["temperature", "not sent (reasoning model)" if manifest["llm"].get("reasoning_effort")
+               else manifest["llm"]["temperature"]],
+              ["reasoning effort", manifest["llm"].get("reasoning_effort", "off")], ["endpoint", manifest["llm"]["base_url"]],
               ["strategy", manifest["strategy"]], ["max attempts (feedback)", manifest["max_attempts"]],
               ["sample / seed", f"{manifest['sample']} / {manifest['seed']}"],
               ["timeout per test run (s)", manifest["timeout"]], ["finished", manifest["finished"]]]),
