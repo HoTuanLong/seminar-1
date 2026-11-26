@@ -134,7 +134,9 @@ def validate_patch(patch, allowed_files):
 
 def apply_patch(patch, repo_dir, reverse=False):
     patch_file = Path(repo_dir).parent / f".candidate-{uuid.uuid4().hex[:8]}.patch"
-    patch_file.write_text(patch if patch.endswith("\n") else patch + "\n")
+    patch = match_line_endings(patch if patch.endswith("\n") else patch + "\n", repo_dir)
+    with open(patch_file, "w", newline="") as f:  # keep any \r\n written by match_line_endings
+        f.write(patch)
     # stop git from finding a repository above the workspace
     env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(Path(repo_dir).parent))
     # --recount tolerates wrong @@ line counts, a common LLM mistake
@@ -148,6 +150,31 @@ def apply_patch(patch, repo_dir, reverse=False):
         return None
     finally:
         patch_file.unlink(missing_ok=True)
+
+
+def match_line_endings(patch, repo_dir):
+    """Give hunk lines CRLF endings for target files that use CRLF.
+
+    Sources reach the model (and patches are read) through universal newlines, so diffs come
+    back with LF; git apply would then reject every hunk of a CRLF file (e.g. Defects4J Chart)."""
+    lines = [line.rstrip("\r") for line in patch.split("\n")[:-1]]
+    out, crlf, header = [], False, 0
+    for i, line in enumerate(lines):
+        if header == 0 and line.startswith("--- ") and i + 1 < len(lines) and lines[i + 1].startswith("+++ "):
+            header = 2  # this line and the +++ line are file headers
+            path = line[4:].split("\t")[0].strip()
+            if path == "/dev/null":
+                path = lines[i + 1][4:].split("\t")[0].strip()
+            target = Path(repo_dir) / path[2:] if path[:2] in ("a/", "b/") else None
+            crlf = bool(target and target.is_file() and b"\r\n" in target.read_bytes())
+        if header:
+            header -= 1
+            out.append(line + "\n")
+        elif crlf and (line[:1] in (" ", "+", "-") or line == ""):
+            out.append(line + "\r\n")
+        else:
+            out.append(line + "\n")
+    return "".join(out)
 
 
 def normalized(text):

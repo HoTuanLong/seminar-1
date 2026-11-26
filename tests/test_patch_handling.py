@@ -67,6 +67,21 @@ def test_extract_patch():
     assert llm.extract_patch(f"```diff\n*** Begin Patch\n{GOOD}*** End Patch\n```") == GOOD
 
 
+def test_lf_patch_applies_to_crlf_file(tmp_path):
+    repo = tmp_path / "repo"
+    (repo / "src").mkdir(parents=True)
+    (repo / "src" / "A.java").write_bytes(b"class A {\r\n  int f() { return 1; }\r\n}\r\n")
+    patch = ("--- a/src/A.java\n+++ b/src/A.java\n@@ -1,3 +1,3 @@\n class A {\n"
+             "-  int f() { return 1; }\n+  int f() { return 2; }\n }\n")
+    assert runtime.apply_patch(patch, repo) is None
+    assert (repo / "src" / "A.java").read_bytes() == b"class A {\r\n  int f() { return 2; }\r\n}\r\n"
+
+
+def test_lf_files_keep_lf_patches(tmp_path):
+    assert runtime.match_line_endings("--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a\n+b\n", tmp_path) == \
+        "--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a\n+b\n"
+
+
 def test_same_files_ignores_whitespace(tmp_path):
     for d, text in (("a", "x = 1\n\n  y = 2\n"), ("b", "x = 1\ny = 2  \n")):
         (tmp_path / d).mkdir()

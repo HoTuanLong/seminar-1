@@ -69,7 +69,9 @@ defects4j test {'-r' if relevant else ''}
     failing_file = Path(workdir) / "repo" / "failing_tests"
     details = failing_file.read_text(errors="replace") if failing_file.exists() else ""
     failing = sorted(set(re.findall(r"^--- (\S+)", details, re.M)))
-    count = re.search(r"^Failing tests: (\d+)", out, re.M)
+    # not anchored: stderr progress dots and the stdout summary interleave, so the count
+    # sometimes lands mid-line ("Running ant (run.dev.tests)..... Failing tests: 5")
+    count = re.search(r"Failing tests: (\d+)", out)
     res = {"status": runtime.FAILED, "tests_passed": None, "tests_failed": len(failing), "tests_skipped": 0,
            "output": out + ("\n" + details if details else ""),
            "feedback": runtime.tail(out if not details else details[:3000], 3000)}
