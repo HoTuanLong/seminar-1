@@ -1,0 +1,26 @@
+--- a/src/org/mockito/internal/invocation/Invocation.java
++++ b/src/org/mockito/internal/invocation/Invocation.java
+@@ -6,6 +6,7 @@
+ package org.mockito.internal.invocation;
+ 
+ import java.util.*;
+ 
+ import org.hamcrest.Matcher;
++import org.mockito.exceptions.base.MockitoException;
+ import org.mockito.exceptions.PrintableInvocation;
+ import org.mockito.internal.debugging.Location;
+ import org.mockito.internal.invocation.realmethod.RealMethod;
+@@ -199,6 +200,9 @@
+     public Object[] getRawArguments() {
+         return this.rawArguments;
+     }
+ 
+     public Object callRealMethod() throws Throwable {
++        if (realMethod == null) {
++            throw new MockitoException("Cannot call real method on java interface. Interface does not have any implementation!");
++        }
+         return realMethod.invoke(mock, rawArguments);
+     }
+ 
+     public String toString(PrintSettings printSettings) {
+         return toString(argumentsToMatchers(), printSettings);

@@ -1,0 +1,16 @@
+diff --git a/src/com/google/javascript/jscomp/TypeInference.java b/src/com/google/javascript/jscomp/TypeInference.java
+index 7e1a8d1..4f6cc4c 100644
+--- a/src/com/google/javascript/jscomp/TypeInference.java
++++ b/src/com/google/javascript/jscomp/TypeInference.java
+@@ -577,6 +577,11 @@ class TypeInference
+     for (Node arg = constructor.getNext(); arg != null; arg = arg.getNext()) {
+       scope = traverse(arg, scope);
+     }
++
++    if (ct != null) {
++      updateTypeOfParameters(n, ct);
++    }
++
+     return scope;
+   }
+ 

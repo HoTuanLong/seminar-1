@@ -1,0 +1,39 @@
+```diff
+--- a/src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java
+@@ -81,7 +81,17 @@
+             if (wildcard
+                 || testName.getName()
+                         .equals(DOMNodePointer.getLocalName(node))) {
+                 String nodeNS = DOMNodePointer.getNamespaceURI(node);
+-                if (namespaceURI != null || testPrefix == null) {
+-                    return equalStrings(namespaceURI, nodeNS);
++                if (equalStrings(namespaceURI, nodeNS)) {
++                    return true;
++                }
++                /*
++                 * Some DOM implementations do not preserve namespace
++                 * information on nodes even though the lexical prefix is
++                 * present. In that case, fall back to prefix comparison so
++                 * prefixed XPath expressions can still match such nodes.
++                 */
++                if (testPrefix != null) {
++                    String nodePrefix = DOMNodePointer.getPrefix(node);
++                    return (namespaceURI == null || nodeNS == null)
++                            && equalStrings(testPrefix, nodePrefix);
+                 }
+-
+-                /*
+-                 * If the namespace URI could not be resolved for the XPath
+-                 * expression, fall back to comparing the lexical prefix so
+-                 * that DOM nodes with namespace declarations visible only in
+-                 * the XML document can still be matched.
+-                 */
+-                String nodePrefix = DOMNodePointer.getPrefix(node);
+-                return equalStrings(testPrefix, nodePrefix);
++                return false;
+             }
+             return false;
+         }
+*** End Patch
+```

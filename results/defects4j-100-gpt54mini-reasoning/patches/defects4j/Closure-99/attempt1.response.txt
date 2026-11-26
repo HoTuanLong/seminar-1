@@ -1,0 +1,92 @@
+```diff
+--- a/src/com/google/javascript/jscomp/CheckGlobalThis.java
++++ b/src/com/google/javascript/jscomp/CheckGlobalThis.java
+@@ -73,27 +73,11 @@
+       if (!(pType == Token.BLOCK ||
+             pType == Token.SCRIPT ||
+             pType == Token.NAME ||
+             pType == Token.ASSIGN)) {
+         return false;
+       }
+     }
+ 
+-    if (parent != null && parent.getType() == Token.ASSIGN) {
+-      Node lhs = parent.getFirstChild();
+-      Node rhs = lhs.getNext();
+-      
+-      if (n == lhs) {
+-        // Always traverse the left side of the assignment. To handle
+-        // nested assignments properly (e.g., (a = this).property = c;),
+-        // assignLhsChild should not be overridden.
+-        if (assignLhsChild == null) {
+-          assignLhsChild = lhs;
+-        }
+-      } else {
+-        // Only traverse the right side if it's not an assignment to a prototype
+-        // property or subproperty.
+-          if (lhs.getType() == Token.GETPROP &&
+-              lhs.getLastChild().getString().equals("prototype")) {
+-            return false;
+-          }
+-          if (lhs.getQualifiedName() != null && lhs.getQualifiedName().contains(".prototype.")) {
+-            return false;
+-          }
+-      }
++    if (parent != null && parent.getType() == Token.ASSIGN && n == parent.getFirstChild()) {
++      // Always traverse the left side of the assignment. To handle
++      // nested assignments properly (e.g., (a = this).property = c;),
++      // assignLhsChild should not be overridden.
++      if (assignLhsChild == null) {
++        assignLhsChild = n;
++      }
+     }
+ 
+     return true;
+@@ -109,7 +93,8 @@
+     if (assignLhsChild != null) {
+       // Always report a THIS on the left side of an assign.
+       return true;
+     }
+ 
+-    // Also report a THIS with a property access.
+-    return parent != null && NodeUtil.isGet(parent);
++    // Report a THIS with a property access, unless it is inside a prototype
++    // method.
++    return parent != null && NodeUtil.isGet(parent) && !isInsidePrototypeMethod(n);
+   }
+ 
+   /**
+@@ -145,6 +130,33 @@
+     }
+     return jsDoc;
+   }
++
++  /**
++   * Returns true if the nearest enclosing function is assigned to a prototype
++   * property, e.g. {@code Foo.prototype.bar = function() { ... }}.
++   */
++  private boolean isInsidePrototypeMethod(Node n) {
++    Node current = n;
++    while (current != null && current.getType() != Token.FUNCTION) {
++      current = current.getParent();
++    }
++
++    if (current == null) {
++      return false;
++    }
++
++    Node parent = current.getParent();
++    if (parent == null || parent.getType() != Token.ASSIGN) {
++      return false;
++    }
++
++    Node lhs = parent.getFirstChild();
++    return lhs != null && (
++        (lhs.getType() == Token.GETPROP &&
++         "prototype".equals(lhs.getLastChild().getString())) ||
++        (lhs.getQualifiedName() != null &&
++         lhs.getQualifiedName().contains(".prototype.")));
++  }
+ }
+ 
+```

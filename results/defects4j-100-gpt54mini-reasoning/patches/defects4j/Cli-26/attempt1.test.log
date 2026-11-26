@@ -1,0 +1,5 @@
+ Container apr-c48de4e5da6c Creating 
+ Container apr-c48de4e5da6c Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

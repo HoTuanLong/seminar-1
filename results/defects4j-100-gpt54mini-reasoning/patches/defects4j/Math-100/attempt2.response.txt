@@ -1,0 +1,47 @@
+```diff
+--- a/src/java/org/apache/commons/math/estimation/AbstractEstimator.java
++++ b/src/java/org/apache/commons/math/estimation/AbstractEstimator.java
+@@ -148,9 +148,9 @@
+         updateJacobian();
+ 
+         // compute transpose(J).J, avoiding building big intermediate matrices
+-        final int rows = problem.getMeasurements().length;
+-        final int cols = problem.getAllParameters().length;
+-        final int max  = cols * rows;
++        final int rows = this.rows;
++        final int cols = this.cols;
++        final int max  = cols * rows;
+         double[][] jTj = new double[cols][cols];
+         for (int i = 0; i < cols; ++i) {
+             for (int j = i; j < cols; ++j) {
+@@ -190,14 +190,24 @@
+         int m = problem.getMeasurements().length;
+-        int p = problem.getAllParameters().length;
++        EstimatedParameter[] allParameters = problem.getAllParameters();
++        int p = 0;
++        for (int i = 0; i < allParameters.length; ++i) {
++            if (!allParameters[i].isBound()) {
++                ++p;
++            }
++        }
+         if (m <= p) {
+             throw new EstimationException("no degrees of freedom ({0} measurements, {1} parameters)",
+                                           new Object[] { new Integer(m), new Integer(p)});
+         }
+-        double[] errors = new double[problem.getAllParameters().length];
++        double[] errors = new double[allParameters.length];
+         final double c = Math.sqrt(getChiSquare(problem) / (m - p));
+         double[][] covar = getCovariances(problem);
+-        for (int i = 0; i < errors.length; ++i) {
+-            errors[i] = Math.sqrt(covar[i][i]) * c;
++        for (int i = 0, j = 0; i < allParameters.length; ++i) {
++            if (allParameters[i].isBound()) {
++                errors[i] = 0.0;
++            } else {
++                errors[i] = Math.sqrt(covar[j][j]) * c;
++                ++j;
++            }
+         }
+         return errors;
+     }
+```

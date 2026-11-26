@@ -1,0 +1,21 @@
+diff --git a/src/main/java/org/apache/commons/collections4/list/SetUniqueList.java b/src/main/java/org/apache/commons/collections4/list/SetUniqueList.java
+index 8c3f1c2..7d9d8d1 100644
+--- a/src/main/java/org/apache/commons/collections4/list/SetUniqueList.java
++++ b/src/main/java/org/apache/commons/collections4/list/SetUniqueList.java
+@@ -24,6 +24,7 @@ import java.util.ListIterator;
+ import java.util.Set;
+ 
+ import org.apache.commons.collections4.set.UnmodifiableSet;
++import org.apache.commons.collections4.list.UnmodifiableList;
+ import org.apache.commons.collections4.iterators.AbstractIteratorDecorator;
+ import org.apache.commons.collections4.iterators.AbstractListIteratorDecorator;
+ 
+@@ -251,7 +252,7 @@ public class SetUniqueList<E> extends AbstractSerializableListDecorator<E> {
+     public List<E> subList(final int fromIndex, final int toIndex) {
+         final List<E> superSubList = super.subList(fromIndex, toIndex);
+         final Set<E> subSet = createSetBasedOnList(set, superSubList);
+-        return new SetUniqueList<E>(superSubList, subSet);
++        return UnmodifiableList.unmodifiableList(new SetUniqueList<E>(superSubList, subSet));
+     }
+ 
+     /**

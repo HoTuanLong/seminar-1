@@ -1,0 +1,31 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/collections4/collection/UnmodifiableBoundedCollection.java b/src/main/java/org/apache/commons/collections4/collection/UnmodifiableBoundedCollection.java
+index 7fdf1f1..f0b0a12 100644
+--- a/src/main/java/org/apache/commons/collections4/collection/UnmodifiableBoundedCollection.java
++++ b/src/main/java/org/apache/commons/collections4/collection/UnmodifiableBoundedCollection.java
+@@ -46,6 +46,9 @@ public final class UnmodifiableBoundedCollection<E> extends AbstractCollectionDe
+      * @throws IllegalArgumentException if {@code coll} is {@code null}
+      * @since 4.0
+      */
+     public static <E> BoundedCollection<E> unmodifiableBoundedCollection(final BoundedCollection<? extends E> coll) {
++        if (coll instanceof UnmodifiableBoundedCollection) {
++            return (BoundedCollection<E>) coll;
++        }
+         return new UnmodifiableBoundedCollection<E>(coll);
+     }
+ 
+@@ -73,8 +76,11 @@ public final class UnmodifiableBoundedCollection<E> extends AbstractCollectionDe
+                 coll = ((SynchronizedCollection<E>) coll).decorated();
+             }
+         }
+-
+         if (coll instanceof BoundedCollection == false) {
+             throw new IllegalArgumentException("The collection is not a bounded collection");
+         }
++        if (coll instanceof UnmodifiableBoundedCollection) {
++            return (BoundedCollection<E>) coll;
++        }
+         return new UnmodifiableBoundedCollection<E>((BoundedCollection<E>) coll);
+     }
+ 
+```

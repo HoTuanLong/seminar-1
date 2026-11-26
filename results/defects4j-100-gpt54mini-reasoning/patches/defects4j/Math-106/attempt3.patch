@@ -1,0 +1,54 @@
+diff --git a/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java b/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
+index 7f1c4f2..6c3f7a6 100644
+--- a/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
++++ b/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
+@@ -111,13 +111,24 @@ public class ProperFractionFormat extends FractionFormat {
+      */
+     public Fraction parse(String source, ParsePosition pos) {
+         // try to parse improper fraction
++        int initialIndex = pos.getIndex();
+         Fraction ret = super.parse(source, pos);
+         if (ret != null) {
++            // Reject improper fractions that contain a signed denominator.
++            // A leading minus in the numerator is allowed here because it is
++            // the canonical representation for values between -1 and 0.
++            int endIndex = pos.getIndex();
++            int slashIndex = source.indexOf('/', initialIndex);
++            if (slashIndex >= 0 && slashIndex < endIndex) {
++                int minusIndex = source.indexOf('-', slashIndex + 1);
++                if (minusIndex >= 0 && minusIndex < endIndex) {
++                    pos.setIndex(initialIndex);
++                    pos.setErrorIndex(minusIndex);
++                    return null;
++                }
++            }
+             return ret;
+         }
+-        
+-        int initialIndex = pos.getIndex();
+ 
+         // parse whitespace
+         parseAndIgnoreWhitespace(source, pos);
+@@ -173,11 +184,18 @@ public class ProperFractionFormat extends FractionFormat {
+             pos.setIndex(initialIndex);
+             return null;
+         }
+-        
+-            // minus signs should be leading, invalid expression
++
++        // Minus signs are only allowed in the whole number part.  For proper
++        // fractions, the numerator and denominator must be unsigned.
++        if (num.intValue() < 0 || den.intValue() < 0) {
++            pos.setIndex(initialIndex);
++            return null;
++        }
+ 
+         int w = whole.intValue();
+         int n = num.intValue();
+         int d = den.intValue();
+         return new Fraction(((Math.abs(w) * d) + n) * MathUtils.sign(w), d);
+     }
++
+     
+     /**
+      * Modify the whole format.

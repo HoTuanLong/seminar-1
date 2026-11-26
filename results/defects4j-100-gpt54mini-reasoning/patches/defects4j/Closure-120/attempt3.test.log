@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/ReferenceCollectingCallback.java:193
+error: src/com/google/javascript/jscomp/ReferenceCollectingCallback.java: patch does not apply

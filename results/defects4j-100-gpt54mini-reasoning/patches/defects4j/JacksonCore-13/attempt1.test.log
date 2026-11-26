@@ -1,0 +1,5 @@
+ Container apr-de7b3bc3b113 Creating 
+ Container apr-de7b3bc3b113 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

@@ -1,0 +1,33 @@
+--- a/source/org/jfree/chart/plot/PiePlot.java
++++ b/source/org/jfree/chart/plot/PiePlot.java
+@@ -634,12 +634,15 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
+      * @return The percent.
+      */
+     public double getMaximumExplodePercent() {
+         double result = 0.0;
++        if (this.dataset == null || this.explodePercentages == null) {
++            return result;
++        }
+         Iterator iterator = this.dataset.getKeys().iterator();
+         while (iterator.hasNext()) {
+             Comparable key = (Comparable) iterator.next();
+             Number explode = (Number) this.explodePercentages.get(key);
+             if (explode != null) {
+@@ -958,10 +961,16 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
+     protected void drawPie(Graphics2D g2, Rectangle2D plotArea, 
+                            PlotRenderingInfo info) {
+ 
+         PiePlotState state = initialise(g2, plotArea, this, null, info);
++
++        // if the dataset is null or empty, just draw the no-data message
++        // and return - this avoids a null pointer exception in the code
++        // that calculates the explode percent.
++        if (DatasetUtilities.isEmptyOrNull(this.dataset)) {
++            drawNoDataMessage(g2, plotArea);
++            return;
++        }
+ 
+         // adjust the plot area for interior spacing and labels...
+         double labelReserve = 0.0;
+         if (this.labelGenerator != null && !this.simpleLabels) {
+             labelReserve = this.labelGap + this.maximumLabelWidth;    

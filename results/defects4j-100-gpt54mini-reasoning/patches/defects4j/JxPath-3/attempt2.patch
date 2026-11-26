@@ -1,0 +1,13 @@
+diff --git a/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java b/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
+index 2d5fa1a..a4c3d38 100644
+--- a/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
+@@ -95,7 +95,7 @@ public class NullPropertyPointer extends PropertyPointer {
+     private NodePointer verifyCreatedPointer(NodePointer pointer) {
+         if (pointer == null || !pointer.isActual()) {
+             throw new JXPathAbstractFactoryException(
+-                    "Factory could not create object for path "
++                    "Factory cannot create object for path "
+                     + asPath());
+         }
+         return pointer;

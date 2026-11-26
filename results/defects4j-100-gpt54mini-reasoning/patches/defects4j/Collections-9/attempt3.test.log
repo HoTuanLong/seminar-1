@@ -1,0 +1,5 @@
+ Container apr-10f97caddc0c Creating 
+ Container apr-10f97caddc0c Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

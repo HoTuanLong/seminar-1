@@ -1,0 +1,25 @@
+diff --git a/src/com/google/javascript/jscomp/parsing/IRFactory.java b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+index 5d5de8a..0a4f0b6 100644
+--- a/src/com/google/javascript/jscomp/parsing/IRFactory.java
++++ b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@ -326,9 +326,19 @@ public class IRFactory {
+     @Override
+     Node processFunctionNode(FunctionNode functionNode) {
+       Name name = functionNode.getFunctionName();
+       Boolean isUnnamedFunction = false;
+       if (name == null) {
++        // Anonymous function statements are not allowed.
++        // Anonymous function expressions are fine, but in statement position
++        // Rhino represents them the same way, so detect statement context by
++        // looking at the parent node.
++        if (!(functionNode.getParent() instanceof ExpressionStatement)) {
++          errorReporter.error(
++              "unnamed function statement",
++              sourceName,
++              functionNode.getLineno(), "", 0);
++        }
+         name = new Name();
+         name.setIdentifier("");
+         isUnnamedFunction = true;
+       }
+       Node node = newNode(Token.FUNCTION);

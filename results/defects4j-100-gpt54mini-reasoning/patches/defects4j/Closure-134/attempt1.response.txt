@@ -1,0 +1,91 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/AmbiguateProperties.java b/src/com/google/javascript/jscomp/AmbiguateProperties.java
+index 8a0d2c1..6f74f2e 100644
+--- a/src/com/google/javascript/jscomp/AmbiguateProperties.java
++++ b/src/com/google/javascript/jscomp/AmbiguateProperties.java
+@@ -159,6 +159,7 @@ class AmbiguateProperties implements CompilerPass {
+   private void computeRelatedTypes(JSType type) {
+     if (type instanceof UnionType) {
+       type = type.restrictByNotNullOrUndefined();
++      // Recurse on each alternate after null/undefined have been stripped.
+       if (type instanceof UnionType) {
+         for (JSType alt : ((UnionType) type).getAlternates()) {
+           computeRelatedTypes(alt);
+@@ -181,6 +182,8 @@ class AmbiguateProperties implements CompilerPass {
+     }
+ 
+     FunctionType constructor = null;
++    // Include the constructor's instance/prototype hierarchy and implemented
++    // interfaces so that related properties on subclasses are kept apart.
+     if (type instanceof FunctionType) {
+       constructor = (FunctionType) type;
+     } else if (type instanceof FunctionPrototypeType) {
+@@ -190,10 +193,44 @@ class AmbiguateProperties implements CompilerPass {
+     }
+     if (constructor != null) {
+       for (ObjectType itype : constructor.getAllImplementedInterfaces()) {
+-        related.set(getIntForType(itype));
++        computeRelatedTypes(itype);
++        related.or(getRelatedTypesOnNonUnion(itype));
++      }
++      addRelatedTypesFromConstructor(constructor, related);
++    }
++  }
++
++  /**
++   * Adds a constructor's instance type, its prototype chain, and any super
++   * constructors to the related set.
++   */
++  private void addRelatedTypesFromConstructor(
++      FunctionType constructor, JSTypeBitSet related) {
++    ObjectType instanceType = constructor.getInstanceType();
++    if (instanceType != null) {
++      ObjectType parentType = instanceType;
++      while (parentType != null) {
++        related.set(getIntForType(parentType));
++        parentType = parentType.getImplicitPrototype();
+       }
+     }
++
++    FunctionType superCtor = constructor.getSuperClassConstructor();
++    if (superCtor != null) {
++      computeRelatedTypes(superCtor);
++      related.or(getRelatedTypesOnNonUnion(superCtor));
++    }
++  }
++
++  /**
++   * Adds all related types for the given constructor to the provided set.
++   */
++  private void computeRelatedTypes(FunctionType constructor) {
++    if (relatedBitsets.containsKey(constructor)) {
++      return;
++    }
++    JSTypeBitSet related = new JSTypeBitSet(intForType.size());
++    relatedBitsets.put(constructor, related);
++    addRelatedTypesFromConstructor(constructor, related);
+   }
+ 
+   class PropertyGraph implements AdjacencyGraph<Property, Void> {
+diff --git a/src/com/google/javascript/jscomp/TypedScopeCreator.java b/src/com/google/javascript/jscomp/TypedScopeCreator.java
+index 8c7f4dc..8dc8e55 100644
+--- a/src/com/google/javascript/jscomp/TypedScopeCreator.java
++++ b/src/com/google/javascript/jscomp/TypedScopeCreator.java
+@@ -380,10 +380,19 @@ final class TypedScopeCreator implements ScopeCreator {
+         return (FunctionType) propType;
+       }
+-        // If it's not, then check to see if it's implemented
+-        // on an implemented interface.
++
++      // If it's not, then check to see if it's implemented on an
++      // implemented interface.
++      for (ObjectType interfaze : ownerType.getCtorImplementedInterfaces()) {
++        propType = interfaze.getPropertyType(propName);
++        if (propType instanceof FunctionType) {
++          return (FunctionType) propType;
++        }
++      }
+ 
+       return null;
+     }
+```

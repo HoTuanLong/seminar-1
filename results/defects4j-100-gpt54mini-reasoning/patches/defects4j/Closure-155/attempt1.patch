@@ -1,0 +1,97 @@
+diff --git a/src/com/google/javascript/jscomp/Scope.java b/src/com/google/javascript/jscomp/Scope.java
+index 1f7a3d7..b5f06af 100644
+--- a/src/com/google/javascript/jscomp/Scope.java
++++ b/src/com/google/javascript/jscomp/Scope.java
+@@ -121,6 +121,15 @@ public class Scope implements StaticScope<JSType> {
+       return NodeUtil.isFunctionExpression(getParentNode());
+     }
+ 
++    /**
++     * Returns whether this variable is a function parameter.
++     */
++    boolean isParameter() {
++      Node parentNode = getParentNode();
++      return parentNode != null && parentNode.getType() == Token.LP;
++    }
++
+     /**
+      * Gets the scope where this variable is declared.
+      */
+diff --git a/src/com/google/javascript/jscomp/InlineVariables.java b/src/com/google/javascript/jscomp/InlineVariables.java
+index c7d9e41..9d5b0ee 100644
+--- a/src/com/google/javascript/jscomp/InlineVariables.java
++++ b/src/com/google/javascript/jscomp/InlineVariables.java
+@@ -367,6 +367,7 @@ class InlineVariables implements CompilerPass {
+           initialization.getGrandparent().getType() == Token.EXPR_RESULT);
+         it = NodeIterators.LocalVarMotion.forAssign(
+             initialization.getNameNode(),     // NAME
+@@ -378,8 +379,15 @@ class InlineVariables implements CompilerPass {
+       }
+       Node targetName = reference.getNameNode();
++      boolean sourceIsParameter = false;
++      if (value.getType() == Token.NAME) {
++        Var sourceVar = initialization.getScope().getVar(value.getString());
++        sourceIsParameter = sourceVar != null
++            && sourceVar.isParameter()
++            && sourceVar.getScope() == initialization.getScope();
++      }
+       while (it.hasNext()) {
+         Node curNode = it.next();
++        if (sourceIsParameter && isArgumentsMutation(curNode)) {
++          return false;
++        }
+         if (curNode == targetName) {
+           return true;
+         }
+@@ -389,6 +397,42 @@ class InlineVariables implements CompilerPass {
+       return false;
+     }
+ 
++    /**
++     * Returns whether the given node mutates the current function's arguments
++     * object, directly or via a property/element assignment.
++     */
++    private boolean isArgumentsMutation(Node n) {
++      if (n == null) {
++        return false;
++      }
++
++      switch (n.getType()) {
++        case Token.EXPR_RESULT:
++          return isArgumentsMutation(n.getFirstChild());
++
++        case Token.ASSIGN:
++          return isArgumentsModificationTarget(n.getFirstChild());
++
++        case Token.INC:
++        case Token.DEC:
++          return isArgumentsModificationTarget(n.getFirstChild());
++
++        default:
++          return false;
++      }
++    }
++
++    /**
++     * Returns whether the given node is the target of a modification to the
++     * current function's arguments object.
++     */
++    private boolean isArgumentsModificationTarget(Node n) {
++      while (n != null) {
++        switch (n.getType()) {
++          case Token.NAME:
++            return "arguments".equals(n.getString());
++          case Token.GETELEM:
++          case Token.GETPROP:
++            n = n.getFirstChild();
++            break;
++          default:
++            return false;
++        }
++      }
++      return false;
++    }
++
+     /**
+      * @return true if the variable is declared as a constant
+      * and may be inlined.

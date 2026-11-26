@@ -1,0 +1,2873 @@
+ Container apr-480ae858d010 Creating 
+ Container apr-480ae858d010 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 24
+  - com.google.javascript.jscomp.CommandLineRunnerTest::testIssue601b
+  - com.google.javascript.jscomp.CommandLineRunnerTest::testIssue601c
+  - com.google.javascript.jscomp.CommandLineRunnerTest::testDebugFlag3
+  - com.google.javascript.jscomp.CommandLineRunnerTest::testDebugFlag4
+  - com.google.javascript.jscomp.CommandLineRunnerTest::testTypedAdvanced
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject1
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject2
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject5
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject6
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject7
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject8
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject9
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject10
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject16
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject22
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject23
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject24
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject25
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject26
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject1a
+  - com.google.javascript.jscomp.InlineObjectLiteralsTest::testBug545
+  - com.google.javascript.jscomp.IntegrationTest::testExpose
+  - com.google.javascript.jscomp.IntegrationTest::testNegativeZero
+  - com.google.javascript.jscomp.IntegrationTest::testCollapseObjectLiteral2
+
+--- com.google.javascript.jscomp.CommandLineRunnerTest::testIssue601b
+junit.framework.AssertionFailedError: 
+Expected: window.f=function(){return"\v"=="v"}
+Result: window["f"]=function f(){return"\v"=="v"}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        EXPR_RESULT 1 [source_file: input0]
+            ASSIGN 1 [source_file: input0]
+                GETPROP 1 [source_file: input0]
+                    NAME window 1 [source_file: input0]
+                    STRING f 1 [source_file: input0]
+                FUNCTION  1 [source_file: input0]
+                    NAME  1 [source_file: input0]
+                    PARAM_LIST 1 [source_file: input0]
+                    BLOCK 1 [source_file: input0]
+                        RETURN 1 [source_file: input0]
+                            EQ 1 [source_file: input0]
+                                STRING  1 [source_file: input0] [slash_v: 1]
+                                STRING v 1 [source_file: input0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        EXPR_RESULT 1 [source_file: input0]
+            ASSIGN 1 [source_file: input0]
+                GETELEM 1 [source_file: input0]
+                    NAME window 1 [source_file: input0]
+                    STRING f 1 [source_file: input0]
+                FUNCTION f 1 [source_file: input0]
+                    NAME f 1 [source_file: input0]
+                    PARAM_LIST 1 [source_file: input0]
+                    BLOCK 1 [source_file: input0]
+                        RETURN 1 [source_file: input0]
+                            EQ 1 [source_file: input0]
+                                STRING  1 [source_file: input0] [slash_v: 1]
+                                STRING v 1 [source_file: input0]
+
+
+Subtree1: GETPROP 1 [source_file: input0]
+    NAME window 1 [source_file: input0]
+    STRING f 1 [source_file: input0]
+
+
+Subtree2: GETELEM 1 [source_file: input0]
+    NAME window 1 [source_file: input0]
+    STRING f 1 [source_file: input0]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1113)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1084)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1076)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.testIssue601b(CommandLineRunnerTest.java:429)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.CommandLineRunnerTest::testIssue601c
+junit.framework.AssertionFailedError: 
+Expected: window.f=function(){return"\x0B"=="v"}
+Result: window["f"]=function f(){return"\x0B"=="v"}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        EXPR_RESULT 1 [source_file: input0]
+            ASSIGN 1 [source_file: input0]
+                GETPROP 1 [source_file: input0]
+                    NAME window 1 [source_file: input0]
+                    STRING f 1 [source_file: input0]
+                FUNCTION  1 [source_file: input0]
+                    NAME  1 [source_file: input0]
+                    PARAM_LIST 1 [source_file: input0]
+                    BLOCK 1 [source_file: input0]
+                        RETURN 1 [source_file: input0]
+                            EQ 1 [source_file: input0]
+                                STRING  1 [source_file: input0]
+                                STRING v 1 [source_file: input0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        EXPR_RESULT 1 [source_file: input0]
+            ASSIGN 1 [source_file: input0]
+                GETELEM 1 [source_file: input0]
+                    NAME window 1 [source_file: input0]
+                    STRING f 1 [source_file: input0]
+                FUNCTION f 1 [source_file: input0]
+                    NAME f 1 [source_file: input0]
+                    PARAM_LIST 1 [source_file: input0]
+                    BLOCK 1 [source_file: input0]
+                        RETURN 1 [source_file: input0]
+                            EQ 1 [source_file: input0]
+                                STRING  1 [source_file: input0]
+                                STRING v 1 [source_file: input0]
+
+
+Subtree1: GETPROP 1 [source_file: input0]
+    NAME window 1 [source_file: input0]
+    STRING f 1 [source_file: input0]
+
+
+Subtree2: GETELEM 1 [source_file: input0]
+    NAME window 1 [source_file: input0]
+    STRING f 1 [source_file: input0]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1113)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1084)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1076)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.testIssue601c(CommandLineRunnerTest.java:435)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.CommandLineRunnerTest::testDebugFlag3
+junit.framework.AssertionFailedError: 
+Expected: throw(new function(){}).a;
+Result: function Foo(){}var Foo$x=1;(function f(){throw(new Foo).x;})()
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        THROW 1 [source_file: input0]
+            GETPROP 1 [source_file: input0]
+                NEW 1 [parenthesized: true] [source_file: input0]
+                    FUNCTION  1 [source_file: input0]
+                        NAME  1 [source_file: input0]
+                        PARAM_LIST 1 [source_file: input0]
+                        BLOCK 1 [source_file: input0]
+                STRING a 1 [source_file: input0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        FUNCTION Foo 1 [source_file: input0]
+            NAME Foo 1 [source_file: input0]
+            PARAM_LIST 1 [source_file: input0]
+            BLOCK 1 [source_file: input0]
+        VAR 1 [source_file: input0]
+            NAME Foo$x 1 [originalname: Foo.x] [source_file: input0]
+                NUMBER 1.0 1 [source_file: input0]
+        EXPR_RESULT 1 [source_file: input0]
+            CALL 1 [side_effect_flags: 23] [free_call: 1] [source_file: input0]
+                FUNCTION f 1 [source_file: input0]
+                    NAME f 1 [source_file: input0]
+                    PARAM_LIST 1 [source_file: input0]
+                    BLOCK 1 [source_file: input0]
+                        THROW 1 [source_file: input0]
+                            GETPROP 1 [source_file: input0]
+                                NEW 1 [side_effect_flags: 31] [source_file: input0]
+                                    NAME Foo 1 [source_file: input0]
+                                STRING x 1 [source_file: input0]
+
+
+Subtree1: SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+    THROW 1 [source_file: input0]
+        GETPROP 1 [source_file: input0]
+            NEW 1 [parenthesized: true] [source_file: input0]
+                FUNCTION  1 [source_file: input0]
+                    NAME  1 [source_file: input0]
+                    PARAM_LIST 1 [source_file: input0]
+                    BLOCK 1 [source_file: input0]
+            STRING a 1 [source_file: input0]
+
+
+Subtree2: SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+    FUNCTION Foo 1 [source_file: input0]
+        NAME Foo 1 [source_file: input0]
+        PARAM_LIST 1 [source_file: input0]
+        BLOCK 1 [source_file: input0]
+    VAR 1 [source_file: input0]
+        NAME Foo$x 1 [originalname: Foo.x] [source_file: input0]
+            NUMBER 1.0 1 [source_file: input0]
+    EXPR_RESULT 1 [source_file: input0]
+        CALL 1 [side_effect_flags: 23] [free_call: 1] [source_file: input0]
+            FUNCTION f 1 [source_file: input0]
+                NAME f 1 [source_file: input0]
+                PARAM_LIST 1 [source_file: input0]
+                BLOCK 1 [source_file: input0]
+                    THROW 1 [source_file: input0]
+                        GETPROP 1 [source_file: input0]
+                            NEW 1 [side_effect_flags: 31] [source_file: input0]
+                                NAME Foo 1 [source_file: input0]
+                            STRING x 1 [source_file: input0]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1113)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1084)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1076)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.testDebugFlag3(CommandLineRunnerTest.java:457)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.CommandLineRunnerTest::testDebugFlag4
+junit.framework.AssertionFailedError: 
+Expected: throw(new function Foo(){}).$x$;
+Result: function Foo(){}var Foo$x=1;(function f(){throw(new Foo).x;})()
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        THROW 1 [source_file: input0]
+            GETPROP 1 [source_file: input0]
+                NEW 1 [parenthesized: true] [source_file: input0]
+                    FUNCTION Foo 1 [source_file: input0]
+                        NAME Foo 1 [source_file: input0]
+                        PARAM_LIST 1 [source_file: input0]
+                        BLOCK 1 [source_file: input0]
+                STRING $x$ 1 [source_file: input0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        FUNCTION Foo 1 [source_file: input0]
+            NAME Foo 1 [source_file: input0]
+            PARAM_LIST 1 [source_file: input0]
+            BLOCK 1 [source_file: input0]
+        VAR 1 [source_file: input0]
+            NAME Foo$x 1 [originalname: Foo.x] [source_file: input0]
+                NUMBER 1.0 1 [source_file: input0]
+        EXPR_RESULT 1 [source_file: input0]
+            CALL 1 [side_effect_flags: 23] [free_call: 1] [source_file: input0]
+                FUNCTION f 1 [source_file: input0]
+                    NAME f 1 [source_file: input0]
+                    PARAM_LIST 1 [source_file: input0]
+                    BLOCK 1 [source_file: input0]
+                        THROW 1 [source_file: input0]
+                            GETPROP 1 [source_file: input0]
+                                NEW 1 [side_effect_flags: 31] [source_file: input0]
+                                    NAME Foo 1 [source_file: input0]
+                                STRING x 1 [source_file: input0]
+
+
+Subtree1: SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+    THROW 1 [source_file: input0]
+        GETPROP 1 [source_file: input0]
+            NEW 1 [parenthesized: true] [source_file: input0]
+                FUNCTION Foo 1 [source_file: input0]
+                    NAME Foo 1 [source_file: input0]
+                    PARAM_LIST 1 [source_file: input0]
+                    BLOCK 1 [source_file: input0]
+            STRING $x$ 1 [source_file: input0]
+
+
+Subtree2: SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+    FUNCTION Foo 1 [source_file: input0]
+        NAME Foo 1 [source_file: input0]
+        PARAM_LIST 1 [source_file: input0]
+        BLOCK 1 [source_file: input0]
+    VAR 1 [source_file: input0]
+        NAME Foo$x 1 [originalname: Foo.x] [source_file: input0]
+            NUMBER 1.0 1 [source_file: input0]
+    EXPR_RESULT 1 [source_file: input0]
+        CALL 1 [side_effect_flags: 23] [free_call: 1] [source_file: input0]
+            FUNCTION f 1 [source_file: input0]
+                NAME f 1 [source_file: input0]
+                PARAM_LIST 1 [source_file: input0]
+                BLOCK 1 [source_file: input0]
+                    THROW 1 [source_file: input0]
+                        GETPROP 1 [source_file: input0]
+                            NEW 1 [side_effect_flags: 31] [source_file: input0]
+                                NAME Foo 1 [source_file: input0]
+                            STRING x 1 [source_file: input0]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1113)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1084)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1076)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.testDebugFlag4(CommandLineRunnerTest.java:467)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.CommandLineRunnerTest::testTypedAdvanced
+junit.framework.AssertionFailedError: 
+Expected: alert(2)
+Result: function Foo(){}Foo.prototype.Foo_prototype$handle1=function(x$$1,y){alert(y)};(function Bar(){}).prototype.Bar_prototype$handle1=function(x$$2,y$$1){};(new Foo).Foo_prototype$handle1(1,2)
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        EXPR_RESULT 1 [source_file: input0]
+            CALL 1 [free_call: 1] [source_file: input0]
+                NAME alert 1 [source_file: input0]
+                NUMBER 2.0 1 [source_file: input0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        FUNCTION Foo 2 [jsdoc_info: JSDocInfo] [source_file: input0] : function (new:Foo): undefined
+            NAME Foo 2 [source_file: input0] : function (new:Foo): undefined
+            PARAM_LIST 2 [source_file: input0]
+            BLOCK 2 [source_file: input0]
+        EXPR_RESULT 3 [source_file: input0]
+            ASSIGN 3 [source_file: input0] : function (this:Foo, ?, ?): undefined
+                GETPROP 3 [source_file: input0] : function (this:Foo, ?, ?): undefined
+                    GETPROP 3 [source_file: input0] : Foo.prototype
+                        NAME Foo 3 [source_file: input0] : function (new:Foo): undefined
+                        STRING prototype 3 [source_file: input0] : string
+                    STRING Foo_prototype$handle1 3 [source_file: input0] : string
+                FUNCTION  3 [source_file: input0] : function (this:Foo, ?, ?): undefined
+                    NAME  3 [source_file: input0]
+                    PARAM_LIST 3 [source_file: input0]
+                        NAME x$$1 3 [source_file: input0] : ?
+                        NAME y 3 [source_file: input0] : ?
+                    BLOCK 3 [source_file: input0]
+                        EXPR_RESULT 3 [source_file: input0]
+                            CALL 3 [side_effect_flags: 8] [free_call: 1] [source_file: input0] : ?
+                                NAME alert 3 [source_file: input0] : function (...[*]): ?
+                                NAME y 3 [source_file: input0] : ?
+        EXPR_RESULT 6 [source_file: input0]
+            ASSIGN 6 [source_file: input0] : function (this:Bar, ?, ?): undefined
+                GETPROP 6 [source_file: input0] : function (this:Bar, ?, ?): undefined
+                    GETPROP 6 [source_file: input0] : Bar.prototype
+                        FUNCTION Bar 5 [jsdoc_info: JSDocInfo] [source_file: input0] : function (new:Bar): undefined
+                            NAME Bar 5 [source_file: input0] : function (new:Bar): undefined
+                            PARAM_LIST 5 [source_file: input0]
+                            BLOCK 5 [source_file: input0]
+                        STRING prototype 6 [source_file: input0] : string
+                    STRING Bar_prototype$handle1 6 [source_file: input0] : string
+                FUNCTION  6 [source_file: input0] : function (this:Bar, ?, ?): undefined
+                    NAME  6 [source_file: input0]
+                    PARAM_LIST 6 [source_file: input0]
+                        NAME x$$2 6 [source_file: input0] : ?
+                        NAME y$$1 6 [source_file: input0] : ?
+                    BLOCK 6 [source_file: input0]
+        EXPR_RESULT 7 [source_file: input0]
+            CALL 7 [side_effect_flags: 24] [source_file: input0] : undefined
+                GETPROP 7 [source_file: input0] : function (this:Foo, ?, ?): undefined
+                    NEW 7 [side_effect_flags: 31] [source_file: input0] : Foo
+                        NAME Foo 7 [source_file: input0] : function (new:Foo): undefined
+                    STRING Foo_prototype$handle1 7 [source_file: input0] : string
+                NUMBER 1.0 7 [source_file: input0] : number
+                NUMBER 2.0 7 [source_file: input0] : number
+
+
+Subtree1: SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+    EXPR_RESULT 1 [source_file: input0]
+        CALL 1 [free_call: 1] [source_file: input0]
+            NAME alert 1 [source_file: input0]
+            NUMBER 2.0 1 [source_file: input0]
+
+
+Subtree2: SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+    FUNCTION Foo 2 [jsdoc_info: JSDocInfo] [source_file: input0] : function (new:Foo): undefined
+        NAME Foo 2 [source_file: input0] : function (new:Foo): undefined
+        PARAM_LIST 2 [source_file: input0]
+        BLOCK 2 [source_file: input0]
+    EXPR_RESULT 3 [source_file: input0]
+        ASSIGN 3 [source_file: input0] : function (this:Foo, ?, ?): undefined
+            GETPROP 3 [source_file: input0] : function (this:Foo, ?, ?): undefined
+                GETPROP 3 [source_file: input0] : Foo.prototype
+                    NAME Foo 3 [source_file: input0] : function (new:Foo): undefined
+                    STRING prototype 3 [source_file: input0] : string
+                STRING Foo_prototype$handle1 3 [source_file: input0] : string
+            FUNCTION  3 [source_file: input0] : function (this:Foo, ?, ?): undefined
+                NAME  3 [source_file: input0]
+                PARAM_LIST 3 [source_file: input0]
+                    NAME x$$1 3 [source_file: input0] : ?
+                    NAME y 3 [source_file: input0] : ?
+                BLOCK 3 [source_file: input0]
+                    EXPR_RESULT 3 [source_file: input0]
+                        CALL 3 [side_effect_flags: 8] [free_call: 1] [source_file: input0] : ?
+                            NAME alert 3 [source_file: input0] : function (...[*]): ?
+                            NAME y 3 [source_file: input0] : ?
+    EXPR_RESULT 6 [source_file: input0]
+        ASSIGN 6 [source_file: input0] : function (this:Bar, ?, ?): undefined
+            GETPROP 6 [source_file: input0] : function (this:Bar, ?, ?): undefined
+                GETPROP 6 [source_file: input0] : Bar.prototype
+                    FUNCTION Bar 5 [jsdoc_info: JSDocInfo] [source_file: input0] : function (new:Bar): undefined
+                        NAME Bar 5 [source_file: input0] : function (new:Bar): undefined
+                        PARAM_LIST 5 [source_file: input0]
+                        BLOCK 5 [source_file: input0]
+                    STRING prototype 6 [source_file: input0] : string
+                STRING Bar_prototype$handle1 6 [source_file: input0] : string
+            FUNCTION  6 [source_file: input0] : function (this:Bar, ?, ?): undefined
+                NAME  6 [source_file: input0]
+                PARAM_LIST 6 [source_file: input0]
+                    NAME x$$2 6 [source_file: input0] : ?
+                    NAME y$$1 6 [source_file: input0] : ?
+                BLOCK 6 [source_file: input0]
+    EXPR_RESULT 7 [source_file: input0]
+        CALL 7 [side_effect_flags: 24] [source_file: input0] : undefined
+            GETPROP 7 [source_file: input0] : function (this:Foo, ?, ?): undefined
+                NEW 7 [side_effect_flags: 31] [source_file: input0] : Foo
+                    NAME Foo 7 [source_file: input0] : function (new:Foo): undefined
+                STRING Foo_prototype$handle1 7 [source_file: input0] : string
+            NUMBER 1.0 7 [source_file: input0] : number
+            NUMBER 2.0 7 [source_file: input0] : number
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1113)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1084)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.test(CommandLineRunnerTest.java:1076)
+	at com.google.javascript.jscomp.CommandLineRunnerTest.testTypedAdvanced(CommandLineRunnerTest.java:196)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject1
+junit.framework.AssertionFailedError: 
+Expected: function local(){var JSCompiler_object_inline_x_0=x();var JSCompiler_object_inline_y_1=y();f(JSCompiler_object_inline_x_0,JSCompiler_object_inline_y_1)}
+Result: function local(){var a={x:x(),y:y()};f(a.x,a.y)}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                        CALL 1 [free_call: 1] [source_file: expected0]
+                            NAME x 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                        CALL 1 [free_call: 1] [source_file: expected0]
+                            NAME y 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME f 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY x 1 [source_file: testcode]
+                                CALL 1 [free_call: 1] [source_file: testcode]
+                                    NAME x 1 [source_file: testcode]
+                            STRING_KEY y 1 [source_file: testcode]
+                                CALL 1 [free_call: 1] [source_file: testcode]
+                                    NAME y 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING x 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING y 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+            CALL 1 [free_call: 1] [source_file: expected0]
+                NAME x 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+            CALL 1 [free_call: 1] [source_file: expected0]
+                NAME y 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        CALL 1 [free_call: 1] [source_file: expected0]
+            NAME f 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY x 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME x 1 [source_file: testcode]
+                STRING_KEY y 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME y 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        CALL 1 [free_call: 1] [source_file: testcode]
+            NAME f 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING y 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject1(InlineObjectLiteralsTest.java:50)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject2
+junit.framework.AssertionFailedError: 
+Expected: function local(){var JSCompiler_object_inline_y_0=y;var JSCompiler_object_inline_x_1;JSCompiler_object_inline_x_1=z;f(JSCompiler_object_inline_x_1,JSCompiler_object_inline_y_0)}
+Result: function local(){var a={y:y};a.x=z;f(a.x,a.y)}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_y_0 1 [source_file: expected0]
+                        NAME y 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    ASSIGN 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+                        NAME z 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME f 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_y_0 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY y 1 [source_file: testcode]
+                                NAME y 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    ASSIGN 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING x 1 [source_file: testcode]
+                        NAME z 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING x 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING y 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_y_0 1 [source_file: expected0]
+            NAME y 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        ASSIGN 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+            NAME z 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        CALL 1 [free_call: 1] [source_file: expected0]
+            NAME f 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_y_0 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY y 1 [source_file: testcode]
+                    NAME y 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        ASSIGN 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+            NAME z 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        CALL 1 [free_call: 1] [source_file: testcode]
+            NAME f 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING y 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject2(InlineObjectLiteralsTest.java:66)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject5
+junit.framework.AssertionFailedError: 
+Expected: function local(){var a={x:x,y:y};var JSCompiler_object_inline_a_0=a;f(JSCompiler_object_inline_a_0.x,JSCompiler_object_inline_a_0.y)}
+Result: function local(){var a={x:x,y:y};var b={a:a};f(b.a.x,b.a.y)}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME a 1 [source_file: expected0]
+                        OBJECTLIT 1 [source_file: expected0]
+                            STRING_KEY x 1 [source_file: expected0]
+                                NAME x 1 [source_file: expected0]
+                            STRING_KEY y 1 [source_file: expected0]
+                                NAME y 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+                        NAME a 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME f 1 [source_file: expected0]
+                        GETPROP 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+                            STRING x 1 [source_file: expected0]
+                        GETPROP 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+                            STRING y 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY x 1 [source_file: testcode]
+                                NAME x 1 [source_file: testcode]
+                            STRING_KEY y 1 [source_file: testcode]
+                                NAME y 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME b 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY a 1 [source_file: testcode]
+                                NAME a 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            GETPROP 1 [source_file: testcode]
+                                NAME b 1 [source_file: testcode]
+                                STRING a 1 [source_file: testcode]
+                            STRING x 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            GETPROP 1 [source_file: testcode]
+                                NAME b 1 [source_file: testcode]
+                                STRING a 1 [source_file: testcode]
+                            STRING y 1 [source_file: testcode]
+
+
+Subtree1: NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+    NAME a 1 [source_file: expected0]
+
+
+Subtree2: NAME b 1 [source_file: testcode]
+    OBJECTLIT 1 [source_file: testcode]
+        STRING_KEY a 1 [source_file: testcode]
+            NAME a 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject5(InlineObjectLiteralsTest.java:87)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject6
+junit.framework.AssertionFailedError: 
+Expected: function local(){var i=0;for(;i<5;i++){var JSCompiler_object_inline_i_0=i;var JSCompiler_object_inline_x_1=x;f(JSCompiler_object_inline_i_0,JSCompiler_object_inline_x_1)}}
+Result: function local(){var i=0;for(;i<5;i++){var a={i:i,x:x};f(a.i,a.x)}}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME i 1 [source_file: expected0]
+                        NUMBER 0.0 1 [source_file: expected0]
+                FOR 1 [source_file: expected0]
+                    EMPTY 1 [source_file: expected0]
+                    LT 1 [source_file: expected0]
+                        NAME i 1 [source_file: expected0]
+                        NUMBER 5.0 1 [source_file: expected0]
+                    INC 1 [incrdecr: 1] [source_file: expected0]
+                        NAME i 1 [source_file: expected0]
+                    BLOCK 1 [source_file: expected0]
+                        VAR 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_i_0 1 [source_file: expected0]
+                                NAME i 1 [source_file: expected0]
+                        VAR 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+                                NAME x 1 [source_file: expected0]
+                        EXPR_RESULT 1 [source_file: expected0]
+                            CALL 1 [free_call: 1] [source_file: expected0]
+                                NAME f 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_i_0 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME i 1 [source_file: testcode]
+                        NUMBER 0.0 1 [source_file: testcode]
+                FOR 1 [source_file: testcode]
+                    EMPTY 1 [source_file: testcode]
+                    LT 1 [source_file: testcode]
+                        NAME i 1 [source_file: testcode]
+                        NUMBER 5.0 1 [source_file: testcode]
+                    INC 1 [incrdecr: 1] [source_file: testcode]
+                        NAME i 1 [source_file: testcode]
+                    BLOCK 1 [source_file: testcode]
+                        VAR 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                                OBJECTLIT 1 [source_file: testcode]
+                                    STRING_KEY i 1 [source_file: testcode]
+                                        NAME i 1 [source_file: testcode]
+                                    STRING_KEY x 1 [source_file: testcode]
+                                        NAME x 1 [source_file: testcode]
+                        EXPR_RESULT 1 [source_file: testcode]
+                            CALL 1 [free_call: 1] [source_file: testcode]
+                                NAME f 1 [source_file: testcode]
+                                GETPROP 1 [source_file: testcode]
+                                    NAME a 1 [source_file: testcode]
+                                    STRING i 1 [source_file: testcode]
+                                GETPROP 1 [source_file: testcode]
+                                    NAME a 1 [source_file: testcode]
+                                    STRING x 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_i_0 1 [source_file: expected0]
+            NAME i 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+            NAME x 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        CALL 1 [free_call: 1] [source_file: expected0]
+            NAME f 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_i_0 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY i 1 [source_file: testcode]
+                    NAME i 1 [source_file: testcode]
+                STRING_KEY x 1 [source_file: testcode]
+                    NAME x 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        CALL 1 [free_call: 1] [source_file: testcode]
+            NAME f 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING i 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject6(InlineObjectLiteralsTest.java:94)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject7
+junit.framework.AssertionFailedError: 
+Expected: function local(){var JSCompiler_object_inline_x_0=x;var JSCompiler_object_inline_y_1=f();g(JSCompiler_object_inline_x_0)}
+Result: function local(){var a={x:x,y:f()};g(a.x)}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                        NAME x 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                        CALL 1 [free_call: 1] [source_file: expected0]
+                            NAME f 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME g 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY x 1 [source_file: testcode]
+                                NAME x 1 [source_file: testcode]
+                            STRING_KEY y 1 [source_file: testcode]
+                                CALL 1 [free_call: 1] [source_file: testcode]
+                                    NAME f 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME g 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING x 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+            NAME x 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+            CALL 1 [free_call: 1] [source_file: expected0]
+                NAME f 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        CALL 1 [free_call: 1] [source_file: expected0]
+            NAME g 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY x 1 [source_file: testcode]
+                    NAME x 1 [source_file: testcode]
+                STRING_KEY y 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        CALL 1 [free_call: 1] [source_file: testcode]
+            NAME g 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject7(InlineObjectLiteralsTest.java:109)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject8
+junit.framework.AssertionFailedError: 
+Expected: function local(){var JSCompiler_object_inline_x_0;var JSCompiler_object_inline_y_1;if(c)JSCompiler_object_inline_x_0=x,JSCompiler_object_inline_y_1=y,true;else JSCompiler_object_inline_x_0=y,JSCompiler_object_inline_y_1=void 0,true;f(JSCompiler_object_inline_x_0)}
+Result: function local(){var a;if(c)a={x:x,y:y};else a={x:y};f(a.x)}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                IF 1 [source_file: expected0]
+                    NAME c 1 [source_file: expected0]
+                    BLOCK 1 [source_file: expected0]
+                        EXPR_RESULT 1 [source_file: expected0]
+                            COMMA 1 [source_file: expected0]
+                                COMMA 1 [source_file: expected0]
+                                    ASSIGN 1 [source_file: expected0]
+                                        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                                        NAME x 1 [source_file: expected0]
+                                    ASSIGN 1 [source_file: expected0]
+                                        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                                        NAME y 1 [source_file: expected0]
+                                TRUE 1 [source_file: expected0]
+                    BLOCK 1 [source_file: expected0]
+                        EXPR_RESULT 1 [source_file: expected0]
+                            COMMA 1 [source_file: expected0]
+                                COMMA 1 [source_file: expected0]
+                                    ASSIGN 1 [source_file: expected0]
+                                        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                                        NAME y 1 [source_file: expected0]
+                                    ASSIGN 1 [source_file: expected0]
+                                        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                                        VOID 1 [source_file: expected0]
+                                            NUMBER 0.0 1 [source_file: expected0]
+                                TRUE 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME f 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                IF 1 [source_file: testcode]
+                    NAME c 1 [source_file: testcode]
+                    BLOCK 1 [source_file: testcode]
+                        EXPR_RESULT 1 [source_file: testcode]
+                            ASSIGN 1 [source_file: testcode]
+                                NAME a 1 [source_file: testcode]
+                                OBJECTLIT 1 [source_file: testcode]
+                                    STRING_KEY x 1 [source_file: testcode]
+                                        NAME x 1 [source_file: testcode]
+                                    STRING_KEY y 1 [source_file: testcode]
+                                        NAME y 1 [source_file: testcode]
+                    BLOCK 1 [source_file: testcode]
+                        EXPR_RESULT 1 [source_file: testcode]
+                            ASSIGN 1 [source_file: testcode]
+                                NAME a 1 [source_file: testcode]
+                                OBJECTLIT 1 [source_file: testcode]
+                                    STRING_KEY x 1 [source_file: testcode]
+                                        NAME y 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING x 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+    IF 1 [source_file: expected0]
+        NAME c 1 [source_file: expected0]
+        BLOCK 1 [source_file: expected0]
+            EXPR_RESULT 1 [source_file: expected0]
+                COMMA 1 [source_file: expected0]
+                    COMMA 1 [source_file: expected0]
+                        ASSIGN 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                            NAME x 1 [source_file: expected0]
+                        ASSIGN 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                            NAME y 1 [source_file: expected0]
+                    TRUE 1 [source_file: expected0]
+        BLOCK 1 [source_file: expected0]
+            EXPR_RESULT 1 [source_file: expected0]
+                COMMA 1 [source_file: expected0]
+                    COMMA 1 [source_file: expected0]
+                        ASSIGN 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                            NAME y 1 [source_file: expected0]
+                        ASSIGN 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                            VOID 1 [source_file: expected0]
+                                NUMBER 0.0 1 [source_file: expected0]
+                    TRUE 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        CALL 1 [free_call: 1] [source_file: expected0]
+            NAME f 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+    IF 1 [source_file: testcode]
+        NAME c 1 [source_file: testcode]
+        BLOCK 1 [source_file: testcode]
+            EXPR_RESULT 1 [source_file: testcode]
+                ASSIGN 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                    OBJECTLIT 1 [source_file: testcode]
+                        STRING_KEY x 1 [source_file: testcode]
+                            NAME x 1 [source_file: testcode]
+                        STRING_KEY y 1 [source_file: testcode]
+                            NAME y 1 [source_file: testcode]
+        BLOCK 1 [source_file: testcode]
+            EXPR_RESULT 1 [source_file: testcode]
+                ASSIGN 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                    OBJECTLIT 1 [source_file: testcode]
+                        STRING_KEY x 1 [source_file: testcode]
+                            NAME y 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        CALL 1 [free_call: 1] [source_file: testcode]
+            NAME f 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject8(InlineObjectLiteralsTest.java:118)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject9
+java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+BLOCK 1 [source_file: testcode] is not a string node
+  Node(BLOCK): testcode:1:16
+function local(){function f(a,b) {  var x = {a:a,b:b}; x.a(); return x.b;}}
+  Parent(FUNCTION local): testcode:1:0
+function local(){function f(a,b) {  var x = {a:a,b:b}; x.a(); return x.b;}}
+
+	at com.google.javascript.rhino.Node.getString(Node.java:920)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.isInlinableObject(InlineObjectLiterals.java:204)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.afterExitScope(InlineObjectLiterals.java:94)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.exitScope(ReferenceCollectingCallback.java:187)
+	at com.google.javascript.jscomp.NodeTraversal.popScope(NodeTraversal.java:584)
+	at com.google.javascript.jscomp.NodeTraversal.traverseFunction(NodeTraversal.java:544)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:489)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:304)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:464)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.process(ReferenceCollectingCallback.java:110)
+	at com.google.javascript.jscomp.InlineObjectLiterals.process(InlineObjectLiterals.java:67)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:795)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testSameLocal(InlineObjectLiteralsTest.java:360)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject9(InlineObjectLiteralsTest.java:137)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+Caused by: java.lang.UnsupportedOperationException: BLOCK 1 [source_file: testcode] is not a string node
+	... 55 more
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject10
+junit.framework.AssertionFailedError: 
+Expected: function local(){var JSCompiler_object_inline_a_0;var JSCompiler_object_inline_b_1;var b=f();JSCompiler_object_inline_a_0=a,JSCompiler_object_inline_b_1=b,true;if(JSCompiler_object_inline_a_0)g(JSCompiler_object_inline_b_1)}
+Result: function local(){var x;var b=f();x={a:a,b:b};if(x.a)g(x.b)}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_b_1 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME b 1 [source_file: expected0]
+                        CALL 1 [free_call: 1] [source_file: expected0]
+                            NAME f 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    COMMA 1 [source_file: expected0]
+                        COMMA 1 [source_file: expected0]
+                            ASSIGN 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+                                NAME a 1 [source_file: expected0]
+                            ASSIGN 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_b_1 1 [source_file: expected0]
+                                NAME b 1 [source_file: expected0]
+                        TRUE 1 [source_file: expected0]
+                IF 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+                    BLOCK 1 [source_file: expected0]
+                        EXPR_RESULT 1 [source_file: expected0]
+                            CALL 1 [free_call: 1] [source_file: expected0]
+                                NAME g 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_b_1 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME x 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME b 1 [source_file: testcode]
+                        CALL 1 [free_call: 1] [source_file: testcode]
+                            NAME f 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    ASSIGN 1 [source_file: testcode]
+                        NAME x 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY a 1 [source_file: testcode]
+                                NAME a 1 [source_file: testcode]
+                            STRING_KEY b 1 [source_file: testcode]
+                                NAME b 1 [source_file: testcode]
+                IF 1 [source_file: testcode]
+                    GETPROP 1 [source_file: testcode]
+                        NAME x 1 [source_file: testcode]
+                        STRING a 1 [source_file: testcode]
+                    BLOCK 1 [source_file: testcode]
+                        EXPR_RESULT 1 [source_file: testcode]
+                            CALL 1 [free_call: 1] [source_file: testcode]
+                                NAME g 1 [source_file: testcode]
+                                GETPROP 1 [source_file: testcode]
+                                    NAME x 1 [source_file: testcode]
+                                    STRING b 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_b_1 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME b 1 [source_file: expected0]
+            CALL 1 [free_call: 1] [source_file: expected0]
+                NAME f 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        COMMA 1 [source_file: expected0]
+            COMMA 1 [source_file: expected0]
+                ASSIGN 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+                    NAME a 1 [source_file: expected0]
+                ASSIGN 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_b_1 1 [source_file: expected0]
+                    NAME b 1 [source_file: expected0]
+            TRUE 1 [source_file: expected0]
+    IF 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_a_0 1 [source_file: expected0]
+        BLOCK 1 [source_file: expected0]
+            EXPR_RESULT 1 [source_file: expected0]
+                CALL 1 [free_call: 1] [source_file: expected0]
+                    NAME g 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_b_1 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME x 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME b 1 [source_file: testcode]
+            CALL 1 [free_call: 1] [source_file: testcode]
+                NAME f 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        ASSIGN 1 [source_file: testcode]
+            NAME x 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY a 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                STRING_KEY b 1 [source_file: testcode]
+                    NAME b 1 [source_file: testcode]
+    IF 1 [source_file: testcode]
+        GETPROP 1 [source_file: testcode]
+            NAME x 1 [source_file: testcode]
+            STRING a 1 [source_file: testcode]
+        BLOCK 1 [source_file: testcode]
+            EXPR_RESULT 1 [source_file: testcode]
+                CALL 1 [free_call: 1] [source_file: testcode]
+                    NAME g 1 [source_file: testcode]
+                    GETPROP 1 [source_file: testcode]
+                        NAME x 1 [source_file: testcode]
+                        STRING b 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject10(InlineObjectLiteralsTest.java:168)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject16
+java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+OBJECTLIT 1 [source_file: testcode] is not a string node
+  Node(BLOCK): testcode:1:31
+function local(){function f(e) { bar(); x = {a: foo()}; var x; print(x.a); }}
+  Parent(FUNCTION f): testcode:1:17
+function local(){function f(e) { bar(); x = {a: foo()}; var x; print(x.a); }}
+
+	at com.google.javascript.rhino.Node.getString(Node.java:920)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.isInlinableObject(InlineObjectLiterals.java:204)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.afterExitScope(InlineObjectLiterals.java:94)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.exitScope(ReferenceCollectingCallback.java:187)
+	at com.google.javascript.jscomp.NodeTraversal.popScope(NodeTraversal.java:584)
+	at com.google.javascript.jscomp.NodeTraversal.traverseFunction(NodeTraversal.java:544)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:489)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseFunction(NodeTraversal.java:542)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:489)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:304)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:464)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.process(ReferenceCollectingCallback.java:110)
+	at com.google.javascript.jscomp.InlineObjectLiterals.process(InlineObjectLiterals.java:67)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:795)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject16(InlineObjectLiteralsTest.java:233)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+Caused by: java.lang.UnsupportedOperationException: OBJECTLIT 1 [source_file: testcode] is not a string node
+	... 57 more
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject22
+junit.framework.AssertionFailedError: 
+Expected: function local(){for(;1;){var JSCompiler_object_inline_y_0=1;var JSCompiler_object_inline_x_1;if(b)JSCompiler_object_inline_x_1=2;f(JSCompiler_object_inline_y_0,JSCompiler_object_inline_x_1)}}
+Result: function local(){for(;1;){var a={y:1};if(b)a.x=2;f(a.y,a.x)}}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                FOR 1 [source_file: expected0]
+                    EMPTY 1 [source_file: expected0]
+                    NUMBER 1.0 1 [source_file: expected0]
+                    EMPTY 1 [source_file: expected0]
+                    BLOCK 1 [source_file: expected0]
+                        VAR 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_y_0 1 [source_file: expected0]
+                                NUMBER 1.0 1 [source_file: expected0]
+                        VAR 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+                        IF 1 [source_file: expected0]
+                            NAME b 1 [source_file: expected0]
+                            BLOCK 1 [source_file: expected0]
+                                EXPR_RESULT 1 [source_file: expected0]
+                                    ASSIGN 1 [source_file: expected0]
+                                        NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+                                        NUMBER 2.0 1 [source_file: expected0]
+                        EXPR_RESULT 1 [source_file: expected0]
+                            CALL 1 [free_call: 1] [source_file: expected0]
+                                NAME f 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_y_0 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                FOR 1 [source_file: testcode]
+                    EMPTY 1 [source_file: testcode]
+                    NUMBER 1.0 1 [source_file: testcode]
+                    EMPTY 1 [source_file: testcode]
+                    BLOCK 1 [source_file: testcode]
+                        VAR 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                                OBJECTLIT 1 [source_file: testcode]
+                                    STRING_KEY y 1 [source_file: testcode]
+                                        NUMBER 1.0 1 [source_file: testcode]
+                        IF 1 [source_file: testcode]
+                            NAME b 1 [source_file: testcode]
+                            BLOCK 1 [source_file: testcode]
+                                EXPR_RESULT 1 [source_file: testcode]
+                                    ASSIGN 1 [source_file: testcode]
+                                        GETPROP 1 [source_file: testcode]
+                                            NAME a 1 [source_file: testcode]
+                                            STRING x 1 [source_file: testcode]
+                                        NUMBER 2.0 1 [source_file: testcode]
+                        EXPR_RESULT 1 [source_file: testcode]
+                            CALL 1 [free_call: 1] [source_file: testcode]
+                                NAME f 1 [source_file: testcode]
+                                GETPROP 1 [source_file: testcode]
+                                    NAME a 1 [source_file: testcode]
+                                    STRING y 1 [source_file: testcode]
+                                GETPROP 1 [source_file: testcode]
+                                    NAME a 1 [source_file: testcode]
+                                    STRING x 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_y_0 1 [source_file: expected0]
+            NUMBER 1.0 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+    IF 1 [source_file: expected0]
+        NAME b 1 [source_file: expected0]
+        BLOCK 1 [source_file: expected0]
+            EXPR_RESULT 1 [source_file: expected0]
+                ASSIGN 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+                    NUMBER 2.0 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        CALL 1 [free_call: 1] [source_file: expected0]
+            NAME f 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_y_0 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_1 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY y 1 [source_file: testcode]
+                    NUMBER 1.0 1 [source_file: testcode]
+    IF 1 [source_file: testcode]
+        NAME b 1 [source_file: testcode]
+        BLOCK 1 [source_file: testcode]
+            EXPR_RESULT 1 [source_file: testcode]
+                ASSIGN 1 [source_file: testcode]
+                    GETPROP 1 [source_file: testcode]
+                        NAME a 1 [source_file: testcode]
+                        STRING x 1 [source_file: testcode]
+                    NUMBER 2.0 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        CALL 1 [free_call: 1] [source_file: testcode]
+            NAME f 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING y 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject22(InlineObjectLiteralsTest.java:280)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject23
+java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+BLOCK 1 [source_file: testcode] is not a string node
+  Node(BLOCK): testcode:1:16
+function local(){function f() {
+  Parent(FUNCTION local): testcode:1:0
+function local(){function f() {
+
+	at com.google.javascript.rhino.Node.getString(Node.java:920)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.isInlinableObject(InlineObjectLiterals.java:204)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.afterExitScope(InlineObjectLiterals.java:94)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.exitScope(ReferenceCollectingCallback.java:187)
+	at com.google.javascript.jscomp.NodeTraversal.popScope(NodeTraversal.java:584)
+	at com.google.javascript.jscomp.NodeTraversal.traverseFunction(NodeTraversal.java:544)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:489)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:304)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:464)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.process(ReferenceCollectingCallback.java:110)
+	at com.google.javascript.jscomp.InlineObjectLiterals.process(InlineObjectLiterals.java:67)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:795)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject23(InlineObjectLiteralsTest.java:293)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+Caused by: java.lang.UnsupportedOperationException: BLOCK 1 [source_file: testcode] is not a string node
+	... 54 more
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject24
+java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+BLOCK 1 [source_file: testcode] is not a string node
+  Node(BLOCK): testcode:1:16
+function local(){function f() {
+  Parent(FUNCTION local): testcode:1:0
+function local(){function f() {
+
+	at com.google.javascript.rhino.Node.getString(Node.java:920)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.isInlinableObject(InlineObjectLiterals.java:204)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.afterExitScope(InlineObjectLiterals.java:94)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.exitScope(ReferenceCollectingCallback.java:187)
+	at com.google.javascript.jscomp.NodeTraversal.popScope(NodeTraversal.java:584)
+	at com.google.javascript.jscomp.NodeTraversal.traverseFunction(NodeTraversal.java:544)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:489)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:304)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:464)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.process(ReferenceCollectingCallback.java:110)
+	at com.google.javascript.jscomp.InlineObjectLiterals.process(InlineObjectLiterals.java:67)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:795)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject24(InlineObjectLiteralsTest.java:311)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+Caused by: java.lang.UnsupportedOperationException: BLOCK 1 [source_file: testcode] is not a string node
+	... 54 more
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject25
+junit.framework.AssertionFailedError: 
+Expected: function local(){var JSCompiler_object_inline_x_0=f();var JSCompiler_object_inline_y_1=g();JSCompiler_object_inline_y_1=g(),JSCompiler_object_inline_x_0=f(),true;f(JSCompiler_object_inline_x_0,JSCompiler_object_inline_y_1)}
+Result: function local(){var a={x:f(),y:g()};a={y:g(),x:f()};f(a.x,a.y)}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                        CALL 1 [free_call: 1] [source_file: expected0]
+                            NAME f 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                        CALL 1 [free_call: 1] [source_file: expected0]
+                            NAME g 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    COMMA 1 [source_file: expected0]
+                        COMMA 1 [source_file: expected0]
+                            ASSIGN 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                                CALL 1 [free_call: 1] [source_file: expected0]
+                                    NAME g 1 [source_file: expected0]
+                            ASSIGN 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                                CALL 1 [free_call: 1] [source_file: expected0]
+                                    NAME f 1 [source_file: expected0]
+                        TRUE 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME f 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY x 1 [source_file: testcode]
+                                CALL 1 [free_call: 1] [source_file: testcode]
+                                    NAME f 1 [source_file: testcode]
+                            STRING_KEY y 1 [source_file: testcode]
+                                CALL 1 [free_call: 1] [source_file: testcode]
+                                    NAME g 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    ASSIGN 1 [source_file: testcode]
+                        NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY y 1 [source_file: testcode]
+                                CALL 1 [free_call: 1] [source_file: testcode]
+                                    NAME g 1 [source_file: testcode]
+                            STRING_KEY x 1 [source_file: testcode]
+                                CALL 1 [free_call: 1] [source_file: testcode]
+                                    NAME f 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING x 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING y 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+            CALL 1 [free_call: 1] [source_file: expected0]
+                NAME f 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+            CALL 1 [free_call: 1] [source_file: expected0]
+                NAME g 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        COMMA 1 [source_file: expected0]
+            COMMA 1 [source_file: expected0]
+                ASSIGN 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME g 1 [source_file: expected0]
+                ASSIGN 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME f 1 [source_file: expected0]
+            TRUE 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        CALL 1 [free_call: 1] [source_file: expected0]
+            NAME f 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY x 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+                STRING_KEY y 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME g 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        ASSIGN 1 [source_file: testcode]
+            NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY y 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME g 1 [source_file: testcode]
+                STRING_KEY x 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        CALL 1 [free_call: 1] [source_file: testcode]
+            NAME f 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING y 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject25(InlineObjectLiteralsTest.java:322)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject26
+junit.framework.AssertionFailedError: 
+Expected: function local(){var JSCompiler_object_inline_b_0;JSCompiler_object_inline_b_0=function(){};new JSCompiler_object_inline_b_0.c}
+Result: function local(){var a={};a.b=function(){};new a.b.c}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_b_0 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    ASSIGN 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_b_0 1 [source_file: expected0]
+                        FUNCTION  1 [source_file: expected0]
+                            NAME  1 [source_file: expected0]
+                            PARAM_LIST 1 [source_file: expected0]
+                            BLOCK 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    NEW 1 [source_file: expected0]
+                        GETPROP 1 [source_file: expected0]
+                            NAME JSCompiler_object_inline_b_0 1 [source_file: expected0]
+                            STRING c 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    ASSIGN 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING b 1 [source_file: testcode]
+                        FUNCTION  1 [source_file: testcode]
+                            NAME  1 [source_file: testcode]
+                            PARAM_LIST 1 [source_file: testcode]
+                            BLOCK 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    NEW 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            GETPROP 1 [source_file: testcode]
+                                NAME a 1 [source_file: testcode]
+                                STRING b 1 [source_file: testcode]
+                            STRING c 1 [source_file: testcode]
+
+
+Subtree1: NAME JSCompiler_object_inline_b_0 1 [source_file: expected0]
+
+
+Subtree2: NAME a 1 [source_file: testcode]
+    OBJECTLIT 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject26(InlineObjectLiteralsTest.java:332)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testObject1a
+junit.framework.AssertionFailedError: 
+Expected: function local(){var JSCompiler_object_inline_x_0;var JSCompiler_object_inline_y_1;JSCompiler_object_inline_x_0=x,JSCompiler_object_inline_y_1=y,true;f(JSCompiler_object_inline_x_0,JSCompiler_object_inline_y_1)}
+Result: function local(){var a;a={x:x,y:y};f(a.x,a.y)}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                VAR 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    COMMA 1 [parenthesized: true] [source_file: expected0]
+                        COMMA 1 [source_file: expected0]
+                            ASSIGN 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                                NAME x 1 [source_file: expected0]
+                            ASSIGN 1 [source_file: expected0]
+                                NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                                NAME y 1 [source_file: expected0]
+                        TRUE 1 [source_file: expected0]
+                EXPR_RESULT 1 [source_file: expected0]
+                    CALL 1 [free_call: 1] [source_file: expected0]
+                        NAME f 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    ASSIGN 1 [source_file: testcode]
+                        NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+                            STRING_KEY x 1 [source_file: testcode]
+                                NAME x 1 [source_file: testcode]
+                            STRING_KEY y 1 [source_file: testcode]
+                                NAME y 1 [source_file: testcode]
+                EXPR_RESULT 1 [source_file: testcode]
+                    CALL 1 [free_call: 1] [source_file: testcode]
+                        NAME f 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING x 1 [source_file: testcode]
+                        GETPROP 1 [source_file: testcode]
+                            NAME a 1 [source_file: testcode]
+                            STRING y 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+    VAR 1 [source_file: expected0]
+        NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        COMMA 1 [parenthesized: true] [source_file: expected0]
+            COMMA 1 [source_file: expected0]
+                ASSIGN 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+                    NAME x 1 [source_file: expected0]
+                ASSIGN 1 [source_file: expected0]
+                    NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+                    NAME y 1 [source_file: expected0]
+            TRUE 1 [source_file: expected0]
+    EXPR_RESULT 1 [source_file: expected0]
+        CALL 1 [free_call: 1] [source_file: expected0]
+            NAME f 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_x_0 1 [source_file: expected0]
+            NAME JSCompiler_object_inline_y_1 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        ASSIGN 1 [source_file: testcode]
+            NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+                STRING_KEY x 1 [source_file: testcode]
+                    NAME x 1 [source_file: testcode]
+                STRING_KEY y 1 [source_file: testcode]
+                    NAME y 1 [source_file: testcode]
+    EXPR_RESULT 1 [source_file: testcode]
+        CALL 1 [free_call: 1] [source_file: testcode]
+            NAME f 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING x 1 [source_file: testcode]
+            GETPROP 1 [source_file: testcode]
+                NAME a 1 [source_file: testcode]
+                STRING y 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testObject1a(InlineObjectLiteralsTest.java:57)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.InlineObjectLiteralsTest::testBug545
+junit.framework.AssertionFailedError: 
+Expected: function local(){}
+Result: function local(){var a={}}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: expected0] [input_id: InputId: expected0]
+        FUNCTION local 1 [source_file: expected0]
+            NAME local 1 [source_file: expected0]
+            PARAM_LIST 1 [source_file: expected0]
+            BLOCK 1 [source_file: expected0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: testcode] [input_id: InputId: testcode]
+        FUNCTION local 1 [source_file: testcode]
+            NAME local 1 [source_file: testcode]
+            PARAM_LIST 1 [source_file: testcode]
+            BLOCK 1 [source_file: testcode]
+                VAR 1 [source_file: testcode]
+                    NAME a 1 [source_file: testcode]
+                        OBJECTLIT 1 [source_file: testcode]
+
+
+Subtree1: BLOCK 1 [source_file: expected0]
+
+
+Subtree2: BLOCK 1 [source_file: testcode]
+    VAR 1 [source_file: testcode]
+        NAME a 1 [source_file: testcode]
+            OBJECTLIT 1 [source_file: testcode]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:892)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:445)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:371)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:340)
+	at com.google.javascript.jscomp.CompilerTestCase.test(CompilerTestCase.java:328)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testLocal(InlineObjectLiteralsTest.java:355)
+	at com.google.javascript.jscomp.InlineObjectLiteralsTest.testBug545(InlineObjectLiteralsTest.java:339)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+--- com.google.javascript.jscomp.IntegrationTest::testExpose
+java.lang.RuntimeException: java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+BLOCK 1 [source_file: i0] is not a string node
+  Node(BLOCK): i0:1:167
+var x = {eeny: 1, /** @expose */ meeny: 2};/** @constructor */ var Foo = function() {};/** @expose */  Foo.prototype.miny = 3;Foo.prototype.moe = 4;function moe(a, b) { return a.meeny + b.miny; }window['x'] = x;window['Foo'] = Foo;window['moe'] = moe;
+  Parent(FUNCTION moe): i0:1:148
+var x = {eeny: 1, /** @expose */ meeny: 2};/** @constructor */ var Foo = function() {};/** @expose */  Foo.prototype.miny = 3;Foo.prototype.moe = 4;function moe(a, b) { return a.meeny + b.miny; }window['x'] = x;window['Foo'] = Foo;window['moe'] = moe;
+
+	at com.google.javascript.jscomp.Compiler.runCallable(Compiler.java:654)
+	at com.google.javascript.jscomp.Compiler.runInCompilerThread(Compiler.java:599)
+	at com.google.javascript.jscomp.Compiler.compile(Compiler.java:581)
+	at com.google.javascript.jscomp.Compiler.compileModules(Compiler.java:572)
+	at com.google.javascript.jscomp.IntegrationTestCase.compile(IntegrationTestCase.java:188)
+	at com.google.javascript.jscomp.IntegrationTestCase.test(IntegrationTestCase.java:83)
+	at com.google.javascript.jscomp.IntegrationTestCase.test(IntegrationTestCase.java:74)
+	at com.google.javascript.jscomp.IntegrationTest.testExpose(IntegrationTest.java:269)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+Caused by: java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+BLOCK 1 [source_file: i0] is not a string node
+  Node(BLOCK): i0:1:167
+var x = {eeny: 1, /** @expose */ meeny: 2};/** @constructor */ var Foo = function() {};/** @expose */  Foo.prototype.miny = 3;Foo.prototype.moe = 4;function moe(a, b) { return a.meeny + b.miny; }window['x'] = x;window['Foo'] = Foo;window['moe'] = moe;
+  Parent(FUNCTION moe): i0:1:148
+var x = {eeny: 1, /** @expose */ meeny: 2};/** @constructor */ var Foo = function() {};/** @expose */  Foo.prototype.miny = 3;Foo.prototype.moe = 4;function moe(a, b) { return a.meeny + b.miny; }window['x'] = x;window['Foo'] = Foo;window['moe'] = moe;
+
+	at com.google.javascript.rhino.Node.getString(Node.java:920)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.isInlinableObject(InlineObjectLiterals.java:204)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.afterExitScope(InlineObjectLiterals.java:94)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.exitScope(ReferenceCollectingCallback.java:187)
+	at com.google.javascript.jscomp.NodeTraversal.popScope(NodeTraversal.java:584)
+	at com.google.javascript.jscomp.NodeTraversal.traverseFunction(NodeTraversal.java:544)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:489)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:304)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:464)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.process(ReferenceCollectingCallback.java:110)
+	at com.google.javascript.jscomp.InlineObjectLiterals.process(InlineObjectLiterals.java:67)
+	at com.google.javascript.jscomp.PhaseOptimizer$PassFactoryDelegate.processInternal(PhaseOptimizer.java:296)
+	at com.google.javascript.jscomp.PhaseOptimizer$NamedPass.process(PhaseOptimizer.java:273)
+	at com.google.javascript.jscomp.PhaseOptimizer$LoopInternal.process(PhaseOptimizer.java:359)
+	at com.google.javascript.jscomp.PhaseOptimizer.process(PhaseOptimizer.java:187)
+	at com.google.javascript.jscomp.Compiler.optimize(Compiler.java:1848)
+	at com.google.javascript.jscomp.Compiler.compileInternal(Compiler.java:693)
+	at com.google.javascript.jscomp.Compiler.access$000(Compiler.java:77)
+	at com.google.javascript.jscomp.Compiler$1.call(Compiler.java:584)
+	at com.google.javascript.jscomp.Compiler$1.call(Compiler.java:581)
+	at com.google.javascript.jscomp.Compiler$2.run(Compiler.java:626)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+Caused by: java.lang.UnsupportedOperationException: BLOCK 1 [source_file: i0] is not a string node
+	... 26 more
+--- com.google.javascript.jscomp.IntegrationTest::testNegativeZero
+java.lang.RuntimeException: java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+BLOCK 2 [source_file: i0] is not a string node
+  Node(BLOCK): i0:2:16
+function foo(x) { print(x / bar(0));
+  Parent(FUNCTION foo): i0:2:0
+function foo(x) { print(x / bar(0));
+
+	at com.google.javascript.jscomp.Compiler.runCallable(Compiler.java:654)
+	at com.google.javascript.jscomp.Compiler.runInCompilerThread(Compiler.java:599)
+	at com.google.javascript.jscomp.Compiler.compile(Compiler.java:581)
+	at com.google.javascript.jscomp.Compiler.compileModules(Compiler.java:572)
+	at com.google.javascript.jscomp.IntegrationTestCase.compile(IntegrationTestCase.java:188)
+	at com.google.javascript.jscomp.IntegrationTestCase.test(IntegrationTestCase.java:83)
+	at com.google.javascript.jscomp.IntegrationTestCase.test(IntegrationTestCase.java:74)
+	at com.google.javascript.jscomp.IntegrationTest.testNegativeZero(IntegrationTest.java:1982)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+Caused by: java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+BLOCK 2 [source_file: i0] is not a string node
+  Node(BLOCK): i0:2:16
+function foo(x) { print(x / bar(0));
+  Parent(FUNCTION foo): i0:2:0
+function foo(x) { print(x / bar(0));
+
+	at com.google.javascript.rhino.Node.getString(Node.java:920)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.isInlinableObject(InlineObjectLiterals.java:204)
+	at com.google.javascript.jscomp.InlineObjectLiterals$InliningBehavior.afterExitScope(InlineObjectLiterals.java:94)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.exitScope(ReferenceCollectingCallback.java:187)
+	at com.google.javascript.jscomp.NodeTraversal.popScope(NodeTraversal.java:584)
+	at com.google.javascript.jscomp.NodeTraversal.traverseFunction(NodeTraversal.java:544)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:489)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseBranch(NodeTraversal.java:497)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:304)
+	at com.google.javascript.jscomp.NodeTraversal.traverseRoots(NodeTraversal.java:464)
+	at com.google.javascript.jscomp.ReferenceCollectingCallback.process(ReferenceCollectingCallback.java:110)
+	at com.google.javascript.jscomp.InlineObjectLiterals.process(InlineObjectLiterals.java:67)
+	at com.google.javascript.jscomp.PhaseOptimizer$PassFactoryDelegate.processInternal(PhaseOptimizer.java:296)
+	at com.google.javascript.jscomp.PhaseOptimizer$NamedPass.process(PhaseOptimizer.java:273)
+	at com.google.javascript.jscomp.PhaseOptimizer$LoopInternal.process(PhaseOptimizer.java:359)
+	at com.google.javascript.jscomp.PhaseOptimizer.process(PhaseOptimizer.java:187)
+	at com.google.javascript.jscomp.Compiler.optimize(Compiler.java:1848)
+	at com.google.javascript.jscomp.Compiler.compileInternal(Compiler.java:693)
+	at com.google.javascript.jscomp.Compiler.access$000(Compiler.java:77)
+	at com.google.javascript.jscomp.Compiler$1.call(Compiler.java:584)
+	at com.google.javascript.jscomp.Compiler$1.call(Compiler.java:581)
+	at com.google.javascript.jscomp.Compiler$2.run(Compiler.java:626)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+Caused by: java.lang.UnsupportedOperationException: BLOCK 2 [source_file: i0] is not a string node
+	... 26 more
+--- com.google.javascript.jscomp.IntegrationTest::testCollapseObjectLiteral2
+junit.framework.AssertionFailedError: 
+Expected: function f(){var JSCompiler_object_inline_FOO_0;var JSCompiler_object_inline_bar_1;JSCompiler_object_inline_FOO_0=5;JSCompiler_object_inline_bar_1=3}
+Result: function f(){var x={};x.FOO=5;x.bar=3}
+Node tree inequality:
+Tree1:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: input0] [input_id: InputId: input0]
+        FUNCTION f 1 [source_file: input0]
+            NAME f 1 [source_file: input0]
+            PARAM_LIST 1 [source_file: input0]
+            BLOCK 1 [source_file: input0]
+                VAR 1 [source_file: input0]
+                    NAME JSCompiler_object_inline_FOO_0 1 [source_file: input0]
+                VAR 1 [source_file: input0]
+                    NAME JSCompiler_object_inline_bar_1 1 [source_file: input0]
+                EXPR_RESULT 1 [source_file: input0]
+                    ASSIGN 1 [source_file: input0]
+                        NAME JSCompiler_object_inline_FOO_0 1 [source_file: input0]
+                        NUMBER 5.0 1 [source_file: input0]
+                EXPR_RESULT 1 [source_file: input0]
+                    ASSIGN 1 [source_file: input0]
+                        NAME JSCompiler_object_inline_bar_1 1 [source_file: input0]
+                        NUMBER 3.0 1 [source_file: input0]
+
+
+Tree2:
+BLOCK [synthetic: 1]
+    SCRIPT 1 [synthetic: 1] [source_file: i0] [input_id: InputId: i0]
+        FUNCTION f 1 [source_file: i0]
+            NAME f 1 [source_file: i0]
+            PARAM_LIST 1 [source_file: i0]
+            BLOCK 1 [source_file: i0]
+                VAR 1 [source_file: i0]
+                    NAME x 1 [source_file: i0]
+                        OBJECTLIT 1 [source_file: i0]
+                EXPR_RESULT 1 [source_file: i0]
+                    ASSIGN 1 [source_file: i0]
+                        GETPROP 1 [source_file: i0]
+                            NAME x 1 [source_file: i0]
+                            STRING FOO 1 [is_constant_name: 1] [source_file: i0]
+                        NUMBER 5.0 1 [source_file: i0]
+                EXPR_RESULT 1 [source_file: i0]
+                    ASSIGN 1 [source_file: i0]
+                        GETPROP 1 [source_file: i0]
+                            NAME x 1 [source_file: i0]
+                            STRING bar 1 [source_file: i0]
+                        NUMBER 3.0 1 [source_file: i0]
+
+
+Subtree1: BLOCK 1 [source_file: input0]
+    VAR 1 [source_file: input0]
+        NAME JSCompiler_object_inline_FOO_0 1 [source_file: input0]
+    VAR 1 [source_file: input0]
+        NAME JSCompiler_object_inline_bar_1 1 [source_file: input0]
+    EXPR_RESULT 1 [source_file: input0]
+        ASSIGN 1 [source_file: input0]
+            NAME JSCompiler_object_inline_FOO_0 1 [source_file: input0]
+            NUMBER 5.0 1 [source_file: input0]
+    EXPR_RESULT 1 [source_file: input0]
+        ASSIGN 1 [source_file: input0]
+            NAME JSCompiler_object_inline_bar_1 1 [source_file: input0]
+            NUMBER 3.0 1 [source_file: input0]
+
+
+Subtree2: BLOCK 1 [source_file: i0]
+    VAR 1 [source_file: i0]
+        NAME x 1 [source_file: i0]
+            OBJECTLIT 1 [source_file: i0]
+    EXPR_RESULT 1 [source_file: i0]
+        ASSIGN 1 [source_file: i0]
+            GETPROP 1 [source_file: i0]
+                NAME x 1 [source_file: i0]
+                STRING FOO 1 [is_constant_name: 1] [source_file: i0]
+            NUMBER 5.0 1 [source_file: i0]
+    EXPR_RESULT 1 [source_file: i0]
+        ASSIGN 1 [source_file: i0]
+            GETPROP 1 [source_file: i0]
+                NAME x 1 [source_file: i0]
+                STRING bar 1 [source_file: i0]
+            NUMBER 3.0 1 [source_file: i0]
+
+	at junit.framework.Assert.fail(Assert.java:57)
+	at junit.framework.Assert.assertTrue(Assert.java:22)
+	at junit.framework.Assert.assertNull(Assert.java:277)
+	at junit.framework.TestCase.assertNull(TestCase.java:447)
+	at com.google.javascript.jscomp.IntegrationTestCase.test(IntegrationTestCase.java:92)
+	at com.google.javascript.jscomp.IntegrationTestCase.test(IntegrationTestCase.java:74)
+	at com.google.javascript.jscomp.IntegrationTest.testCollapseObjectLiteral2(IntegrationTest.java:561)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at junit.framework.TestCase.runTest(TestCase.java:176)
+	at junit.framework.TestCase.runBare(TestCase.java:141)
+	at junit.framework.TestResult$1.protect(TestResult.java:122)
+	at junit.framework.TestResult.runProtected(TestResult.java:142)
+	at junit.framework.TestResult.run(TestResult.java:125)
+	at junit.framework.TestCase.run(TestCase.java:129)
+	at junit.framework.TestSuite.runTest(TestSuite.java:252)
+	at junit.framework.TestSuite.run(TestSuite.java:247)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run(JUnitTestRunner.java:520)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeInVM(JUnitTask.java:1492)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:878)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeOrQueue(JUnitTask.java:1980)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.executeTests(JUnitTask.java:830)
+	at org.apache.tools.ant.taskdefs.optional.junit.JUnitTask.execute(JUnitTask.java:2287)
+	at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:291)
+	at jdk.internal.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:106)
+	at org.apache.tools.ant.Task.perform(Task.java:348)
+	at org.apache.tools.ant.Target.execute(Target.java:392)
+	at org.apache.tools.ant.Target.performTasks(Target.java:413)
+	at org.apache.tools.ant.Project.executeSortedTargets(Project.java:1399)
+	at org.apache.tools.ant.Project.executeTarget(Project.java:1368)
+	at org.apache.tools.ant.helper.DefaultExecutor.executeTargets(DefaultExecutor.java:41)
+	at org.apache.tools.ant.Project.executeTargets(Project.java:1251)
+	at org.apache.tools.ant.Main.runBuild(Main.java:811)
+	at org.apache.tools.ant.Main.startAnt(Main.java:217)
+	at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+	at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)

@@ -1,0 +1,184 @@
+diff --git a/src/main/java/org/jsoup/parser/CharacterReader.java b/src/main/java/org/jsoup/parser/CharacterReader.java
+index 4a1e4f6..56b4c8c 100644
+--- a/src/main/java/org/jsoup/parser/CharacterReader.java
++++ b/src/main/java/org/jsoup/parser/CharacterReader.java
+@@ -15,8 +15,8 @@ class CharacterReader {
+     CharacterReader(String input) {
+         Validate.notNull(input);
+ 
+         this.input = input;
+-        this.length = input.length();
++        this.length = input.length();
+     }
+ 
+     int pos() {
+@@ -30,16 +30,29 @@ class CharacterReader {
+     }
+ 
+     char current() {
+-        return isEmpty() ? EOF : input.charAt(pos);
++        if (isEmpty())
++            return EOF;
++
++        char c = input.charAt(pos);
++        return c == '\r' ? '\n' : c;
+     }
+ 
+     char consume() {
+-        char val = isEmpty() ? EOF : input.charAt(pos);
+-        pos++;
+-        return val;
++        if (isEmpty())
++            return EOF;
++
++        char val = input.charAt(pos);
++        if (val == '\r' && pos + 1 < length && input.charAt(pos + 1) == '\n')
++            pos += 2;
++        else
++            pos++;
++        return val == '\r' ? '\n' : val;
+     }
+ 
+     void unconsume() {
+-        pos--;
++        if (pos == 0)
++            return;
++        if (pos >= 2 && input.charAt(pos - 2) == '\r' && input.charAt(pos - 1) == '\n')
++            pos -= 2;
++        else
++            pos--;
+     }
+ 
+     void advance() {
+-        pos++;
++        if (isEmpty())
++            return;
++        if (input.charAt(pos) == '\r' && pos + 1 < length && input.charAt(pos + 1) == '\n')
++            pos += 2;
++        else
++            pos++;
+     }
+ 
+     void mark() {
+@@ -51,11 +64,11 @@ class CharacterReader {
+     }
+ 
+     String consumeAsString() {
+-        return input.substring(pos, pos++);
++        return isEmpty() ? "" : String.valueOf(consume());
+     }
+ 
+     String consumeTo(char c) {
+-        int offset = input.indexOf(c, pos);
++        int offset = isLineBreak(c) ? lineBreakIndex() : input.indexOf(c, pos);
+         if (offset != -1) {
+             String consumed = input.substring(pos, offset);
+             pos += consumed.length();
+@@ -66,6 +79,9 @@ class CharacterReader {
+     }
+ 
+     String consumeTo(String seq) {
++        if (seq.length() == 1)
++            return consumeTo(seq.charAt(0));
++
+         int offset = input.indexOf(seq, pos);
+         if (offset != -1) {
+             String consumed = input.substring(pos, offset);
+@@ -79,12 +95,16 @@ class CharacterReader {
+     String consumeToAny(char... seq) {
+         int start = pos;
+ 
+         OUTER: while (!isEmpty()) {
+-            char c = input.charAt(pos);
++            char c = input.charAt(pos);
+             for (char seek : seq) {
+-                if (seek == c)
++                if (seek == c || (isLineBreak(seek) && isLineBreak(c)))
+                     break OUTER;
+             }
+             pos++;
+         }
+ 
+@@ -92,7 +112,7 @@ class CharacterReader {
+     }
+ 
+     String consumeToEnd() {
+-        String data = input.substring(pos, input.length() - 1);
++        String data = input.substring(pos);
+         pos = input.length();
+         return data;
+     }
+@@ -135,12 +155,15 @@ class CharacterReader {
+     }
+ 
+     boolean matches(char c) {
+-        return !isEmpty() && input.charAt(pos) == c;
+-
++        if (isEmpty())
++            return false;
++        char curr = input.charAt(pos);
++        return curr == c || (isLineBreak(c) && isLineBreak(curr));
+     }
+ 
+     boolean matches(String seq) {
++        if (seq.length() == 1)
++            return matches(seq.charAt(0));
+         return input.startsWith(seq, pos);
+     }
+ 
+@@ -151,11 +174,14 @@ class CharacterReader {
+     }
+ 
+     boolean matchesAny(char... seq) {
+         if (isEmpty())
+             return false;
+ 
+         char c = input.charAt(pos);
+         for (char seek : seq) {
+-            if (seek == c)
++            if (seek == c || (isLineBreak(seek) && isLineBreak(c)))
+                 return true;
+         }
+         return false;
+@@ -176,6 +202,8 @@ class CharacterReader {
+     }
+ 
+     boolean matchConsume(String seq) {
++        if (seq.length() == 1)
++            return matchConsume(seq.charAt(0) == '\r' ? "\r" : seq);
+         if (matches(seq)) {
+             pos += seq.length();
+             return true;
+@@ -185,6 +213,8 @@ class CharacterReader {
+     }
+ 
+     boolean matchConsumeIgnoreCase(String seq) {
++        if (seq.length() == 1)
++            return matchConsume(seq);
+         if (matchesIgnoreCase(seq)) {
+             pos += seq.length();
+             return true;
+@@ -201,6 +231,21 @@ class CharacterReader {
+         return (input.indexOf(loScan, pos) > -1) || (input.indexOf(hiScan, pos) > -1);
+     }
+ 
++    private static boolean isLineBreak(char c) {
++        return c == '\n' || c == '\r';
++    }
++
++    private int lineBreakIndex() {
++        int lf = input.indexOf('\n', pos);
++        int cr = input.indexOf('\r', pos);
++
++        if (lf == -1)
++            return cr;
++        if (cr == -1)
++            return lf;
++        return Math.min(lf, cr);
++    }
++
+     @Override
+     public String toString() {
+         return input.substring(pos);
+     }
+ }

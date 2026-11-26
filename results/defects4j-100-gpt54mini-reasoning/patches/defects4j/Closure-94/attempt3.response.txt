@@ -1,0 +1,95 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/NodeUtil.java b/src/com/google/javascript/jscomp/NodeUtil.java
+index 4c2d2d3..df3bb8d 100644
+--- a/src/com/google/javascript/jscomp/NodeUtil.java
++++ b/src/com/google/javascript/jscomp/NodeUtil.java
+@@ -216,29 +216,72 @@ public final class NodeUtil {
+   static boolean isValidDefineValue(Node val, Set<String> defines) {
++    if (isImmutableValue(val)) {
++      return true;
++    }
++
+     switch (val.getType()) {
+-      case Token.STRING:
+-      case Token.NUMBER:
+-      case Token.TRUE:
+-      case Token.FALSE:
+-        return true;
+-
+-      // Binary operators are only valid if both children are valid.
++      case Token.NULL:
++        return true;
++
++      case Token.ARRAYLIT:
++      case Token.OBJECTLIT:
++      case Token.REGEXP:
++        for (Node child = val.getFirstChild(); child != null;
++             child = child.getNext()) {
++          if (!isValidDefineValue(child, defines)) {
++            return false;
++          }
++        }
++        return true;
++
++      // Binary operators are only valid if both children are valid.
+       case Token.BITAND:
+-      case Token.BITNOT:
+       case Token.BITOR:
+       case Token.BITXOR:
+-
+-      // Uniary operators are valid if the child is valid.
++      case Token.LSH:
++      case Token.RSH:
++      case Token.URSH:
++      case Token.ADD:
++      case Token.SUB:
++      case Token.MUL:
++      case Token.DIV:
++      case Token.MOD:
++      case Token.EQ:
++      case Token.NE:
++      case Token.SHEQ:
++      case Token.SHNE:
++      case Token.LT:
++      case Token.LE:
++      case Token.GT:
++      case Token.GE:
++      case Token.INSTANCEOF:
++      case Token.IN:
++      case Token.AND:
++      case Token.OR:
++      case Token.COMMA:
++        return isValidDefineValue(val.getFirstChild(), defines)
++            && isValidDefineValue(val.getLastChild(), defines);
++
++      // Unary operators are valid if the child is valid.
+       case Token.NOT:
+       case Token.NEG:
++      case Token.POS:
++      case Token.BITNOT:
++      case Token.TYPEOF:
++      case Token.VOID:
+         return isValidDefineValue(val.getFirstChild(), defines);
+ 
++      case Token.HOOK:
++        return isValidDefineValue(val.getFirstChild(), defines)
++            && isValidDefineValue(val.getFirstChild().getNext(), defines)
++            && isValidDefineValue(val.getLastChild(), defines);
++
+       // Names are valid if and only if they are defines themselves.
+       case Token.NAME:
+       case Token.GETPROP:
+-        if (val.isQualifiedName()) {
+-          return defines.contains(val.getQualifiedName());
++        if (val.isQualifiedName()) {
++          return defines.contains(val.getQualifiedName());
+         }
+-    }
+-    return false;
++        break;
++    }
++    return false;
+   }
+ 
+   /**
+```

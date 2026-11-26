@@ -1,0 +1,45 @@
+```diff
+diff --git a/src/org/mockito/internal/invocation/InvocationMatcher.java b/src/org/mockito/internal/invocation/InvocationMatcher.java
+index 3e4a1f8..d7bc4e1 100644
+--- a/src/org/mockito/internal/invocation/InvocationMatcher.java
++++ b/src/org/mockito/internal/invocation/InvocationMatcher.java
+@@ -82,19 +82,36 @@ public class InvocationMatcher implements DescribedInvocation, CapturesArgumensF
+ 
+ 
+     public void captureArgumentsFrom(Invocation invocation) {
++        Object[] rawArguments = invocation.getRawArguments();
+         if (invocation.getMethod().isVarArgs()) {
+-            int indexOfVararg = invocation.getRawArguments().length - 1;
++            int indexOfVararg = matchers.size() - 1;
+             for (int position = 0; position < indexOfVararg; position++) {
+                 Matcher m = matchers.get(position);
+                 if (m instanceof CapturesArguments) {
+                     ((CapturesArguments) m).captureFrom(invocation.getArgumentAt(position, Object.class));
+                 }
+             }
+-            for (int position = indexOfVararg; position < matchers.size(); position++) {
+-                Matcher m = matchers.get(position);
+-                if (m instanceof CapturesArguments) {
+-                    ((CapturesArguments) m).captureFrom(invocation.getRawArguments()[position - indexOfVararg]);
++
++            if (rawArguments.length == matchers.size()) {
++                Matcher m = matchers.get(indexOfVararg);
++                if (m instanceof CapturesArguments) {
++                    ((CapturesArguments) m).captureFrom(rawArguments[indexOfVararg]);
++                }
++            } else {
++                Object varargs = rawArguments[indexOfVararg];
++                int varargsLength = varargs == null ? 0 : Array.getLength(varargs);
++                for (int position = indexOfVararg; position < matchers.size(); position++) {
++                    Matcher m = matchers.get(position);
++                    if (m instanceof CapturesArguments) {
++                        int varargIndex = position - indexOfVararg;
++                        if (varargIndex < varargsLength) {
++                            ((CapturesArguments) m).captureFrom(Array.get(varargs, varargIndex));
++                        }
++                    }
+                 }
+             }
+         } else {
+*** End Patch
+```

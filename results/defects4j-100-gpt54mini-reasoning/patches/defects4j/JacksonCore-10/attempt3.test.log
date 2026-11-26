@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java:706
+error: src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java: patch does not apply

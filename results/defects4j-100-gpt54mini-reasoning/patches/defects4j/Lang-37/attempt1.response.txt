@@ -1,0 +1,54 @@
+```diff
+diff --git a/src/java/org/apache/commons/lang3/ArrayUtils.java b/src/java/org/apache/commons/lang3/ArrayUtils.java
+--- a/src/java/org/apache/commons/lang3/ArrayUtils.java
++++ b/src/java/org/apache/commons/lang3/ArrayUtils.java
+@@ -2950,18 +2950,24 @@ public class ArrayUtils {
+     @SuppressWarnings("unchecked")
+     public static <T> T[] addAll(T[] array1, T... array2) {
+         if (array1 == null) {
+             return clone(array2);
+         } else if (array2 == null) {
+             return clone(array1);
+         }
+-        final Class<?> type1 = array1.getClass().getComponentType();
+-        T[] joinedArray = (T[]) Array.newInstance(type1, array1.length + array2.length);
++        Class<?> componentType = array1.getClass().getComponentType();
++        final Class<?> type2 = array2.getClass().getComponentType();
++        if (!componentType.isAssignableFrom(type2)) {
++            componentType = getCommonComponentType(componentType, type2);
++        }
++        T[] joinedArray = (T[]) Array.newInstance(componentType, array1.length + array2.length);
+         System.arraycopy(array1, 0, joinedArray, 0, array1.length);
+-            System.arraycopy(array2, 0, joinedArray, array1.length, array2.length);
+-            // Check if problem is incompatible types
++        System.arraycopy(array2, 0, joinedArray, array1.length, array2.length);
+         return joinedArray;
+     }
+@@ -3080,6 +3086,24 @@ public class ArrayUtils {
+         return Array.newInstance(newArrayComponentType, 1);
+     }
++
++    /**
++     * Returns a common component type that can hold values from both input types.
++     *
++     * @param type1 the first component type
++     * @param type2 the second component type
++     * @return a common component type, or {@link Object} if none more specific exists
++     */
++    private static Class<?> getCommonComponentType(Class<?> type1, Class<?> type2) {
++        if (type1.isAssignableFrom(type2)) {
++            return type1;
++        }
++        if (type2.isAssignableFrom(type1)) {
++            return type2;
++        }
++        Class<?> superClass = type1;
++        while (superClass != null && !superClass.isAssignableFrom(type2)) {
++            superClass = superClass.getSuperclass();
++        }
++        return superClass == null ? Object.class : superClass;
++    }
+ 
+     /**
+      * <p>Inserts the specified element at the specified position in the array.
+```

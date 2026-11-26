@@ -1,0 +1,5 @@
+ Container apr-f38361fd49b2 Creating 
+ Container apr-f38361fd49b2 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

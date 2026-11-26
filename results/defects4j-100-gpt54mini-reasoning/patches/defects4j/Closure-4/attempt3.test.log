@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/rhino/jstype/NamedType.java:185
+error: src/com/google/javascript/rhino/jstype/NamedType.java: patch does not apply

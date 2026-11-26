@@ -1,0 +1,70 @@
+```diff
+diff --git a/src/main/java/org/jsoup/nodes/Document.java b/src/main/java/org/jsoup/nodes/Document.java
+index 8d8c3a4..f8d0fa1 100644
+--- a/src/main/java/org/jsoup/nodes/Document.java
++++ b/src/main/java/org/jsoup/nodes/Document.java
+@@ -35,7 +35,7 @@ public class Document extends Element {
+      * Accessor to the document's {@code head} element.
+      * @return {@code head}
+      */
+     public Element head() {
+-        return findFirstElementByTagName("head", this);
++        return findFirstElementByTagName("head", htmlEl());
+     }
+ 
+     /**
+@@ -44,7 +44,7 @@ public class Document extends Element {
+      * Accessor to the document's {@code body} element.
+      * @return {@code body}
+      */
+     public Element body() {
+-        return findFirstElementByTagName("body", this);
++        return findFirstElementByTagName("body", htmlEl());
+     }
+ 
+     /**
+@@ -130,7 +130,7 @@ public class Document extends Element {
+         }
+ 
+         for (int i = toMove.size()-1; i >= 0; i--) {
+-            Node node = toMove.get(i);
++            Node node = toMove.get(i);
+             element.removeChild(node);
+             body().prependChild(new TextNode(" ", ""));
+             body().prependChild(node);
+@@ -142,6 +142,17 @@ public class Document extends Element {
+     // fast method to get first by tag name, used for html, head, body finders
+     private Element findFirstElementByTagName(String tag, Node node) {
+         if (node.nodeName().equals(tag))
+             return (Element) node;
+         else {
+             for (Node child: node.childNodes) {
+                 Element found = findFirstElementByTagName(tag, child);
+                 if (found != null)
+                     return found;
+             }
+         }
+         return null;
+     }
++
++    private Element htmlEl() {
++        Element htmlEl = findFirstElementByTagName("html", this);
++        return htmlEl != null ? htmlEl : this;
++    }
++
++    // direct child search only
++    private Element findFirstElementByTagName(String tag, Element element) {
++        if (element == null)
++            return null;
++        for (Node child : element.childNodes) {
++            if (child.nodeName().equals(tag))
++                return (Element) child;
++        }
++        return null;
++    }
+ 
+     @Override
+     public String outerHtml() {
+         return super.html(); // no outer wrapper tag
+     }
+```

@@ -1,0 +1,26 @@
+```diff
+diff --git a/src/java/org/apache/commons/math/optimization/linear/SimplexTableau.java b/src/java/org/apache/commons/math/optimization/linear/SimplexTableau.java
+index 1e7d0c8..e1f0b2e 100644
+--- a/src/java/org/apache/commons/math/optimization/linear/SimplexTableau.java
++++ b/src/java/org/apache/commons/math/optimization/linear/SimplexTableau.java
+@@ -137,7 +137,7 @@ class SimplexTableau implements Serializable {
+                 for (int i = 0; i < constraints.size(); i++) {
+                     LinearConstraint constraint = constraints.get(i);
+                     int row = getNumObjectiveFunctions() + i;
+ 
+                     // decision variable coefficients
+-                    copyArray(constraint.getCoefficients().getData(), matrix[row], 1);
++                    copyArray(constraint.getCoefficients().getData(), matrix[row], getNumObjectiveFunctions());
+ 
+                     // x-
+                     if (!restrictToNonNegative) {
+@@ -224,7 +224,7 @@ class SimplexTableau implements Serializable {
+      */
+     private void copyArray(final double[] src, final double[] dest,
+                            final int destPos) {
+-        System.arraycopy(src, 0, dest, getNumObjectiveFunctions(), src.length); 
++        System.arraycopy(src, 0, dest, destPos, src.length); 
+     }
+ 
+     /**
+```

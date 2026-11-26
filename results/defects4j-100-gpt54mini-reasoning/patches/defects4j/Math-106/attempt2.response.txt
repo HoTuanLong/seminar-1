@@ -1,0 +1,63 @@
+```diff
+diff --git a/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java b/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
+index 7f1c4f2..2fce4b5 100644
+--- a/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
++++ b/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
+@@ -111,13 +111,20 @@ public class ProperFractionFormat extends FractionFormat {
+      */
+     public Fraction parse(String source, ParsePosition pos) {
+         // try to parse improper fraction
++        int initialIndex = pos.getIndex();
+         Fraction ret = super.parse(source, pos);
+         if (ret != null) {
+-            // Proper fractions do not allow negative signs in the numerator
+-            // or denominator; only the whole part may be signed.  Reject
+-            // improperly formatted fractions such as "-1/2" or "1/-2".
+-            if (source.substring(initialIndex, pos.getIndex()).indexOf('-') >= 0) {
+-                pos.setIndex(initialIndex);
+-                return null;
++            // A proper fraction parsed by the superclass is valid only if the
++            // denominator is not explicitly signed negative.  A leading minus
++            // in the numerator is permitted here (e.g. "-1 / 2"), but a minus
++            // after the slash indicates an invalid proper fraction (e.g.
++            // "1 / -2").
++            int slash = source.indexOf('/', initialIndex);
++            if (slash >= 0) {
++                int minus = source.indexOf('-', slash + 1);
++                if (minus >= 0 && minus < pos.getIndex()) {
++                    pos.setIndex(initialIndex);
++                    pos.setErrorIndex(minus);
++                    return null;
++                }
+             }
+             return ret;
+         }
+         
+-        int initialIndex = pos.getIndex();
+-
+         // parse whitespace
+         parseAndIgnoreWhitespace(source, pos);
+@@ -173,11 +180,18 @@ public class ProperFractionFormat extends FractionFormat {
+             pos.setIndex(initialIndex);
+             return null;
+         }
+-        
+-            // minus signs should be leading, invalid expression
++
++        // In proper fractions, the whole part may be signed, but the
++        // numerator and denominator must be unsigned.
++        if (num.intValue() < 0 || den.intValue() < 0) {
++            pos.setIndex(initialIndex);
++            return null;
++        }
+ 
+         int w = whole.intValue();
+         int n = num.intValue();
+         int d = den.intValue();
++        if (d == 0) {
++            return new Fraction(n, d);
++        }
+         return new Fraction(((Math.abs(w) * d) + n) * MathUtils.sign(w), d);
+     }
+     
+```

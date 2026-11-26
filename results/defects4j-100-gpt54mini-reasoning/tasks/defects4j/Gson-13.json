@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Gson-13",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": null,
+  "tests_failed": 0,
+  "duration_seconds": 18.62,
+  "input_tokens": 13745,
+  "output_tokens": 951,
+  "patch_path": "patches/defects4j/Gson-13/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Gson-13",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": null,
+  "tests_failed": 0,
+  "duration_seconds": 18.62,
+  "input_tokens": 13745,
+  "output_tokens": 951,
+  "patch_path": "patches/defects4j/Gson-13/attempt1.patch",
+  "reason": ""
+ }
+]

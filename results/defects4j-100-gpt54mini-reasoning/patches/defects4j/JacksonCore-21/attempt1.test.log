@@ -1,0 +1,5 @@
+ Container apr-909541ea90aa Creating 
+ Container apr-909541ea90aa Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

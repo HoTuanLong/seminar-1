@@ -1,0 +1,56 @@
+--- a/src/java/org/apache/commons/collections/map/Flat3Map.java
++++ b/src/java/org/apache/commons/collections/map/Flat3Map.java
+@@ -303,7 +303,7 @@ public class Flat3Map implements IterableMap, Serializable, Cloneable {
+                         return old;
+                     }
+                     if (key2 == null) {
+-                        Object old = value3;
++                        Object old = value2;
+                         hash2 = hash3;
+                         key2 = key3;
+                         value2 = value3;
+@@ -314,7 +314,7 @@ public class Flat3Map implements IterableMap, Serializable, Cloneable {
+                         return old;
+                     }
+                     if (key1 == null) {
+-                        Object old = value3;
++                        Object old = value1;
+                         hash1 = hash3;
+                         key1 = key3;
+                         value1 = value3;
+@@ -331,7 +331,7 @@ public class Flat3Map implements IterableMap, Serializable, Cloneable {
+                         return old;
+                     }
+                     if (key1 == null) {
+-                        Object old = value2;
++                        Object old = value1;
+                         hash1 = hash2;
+                         key1 = key2;
+                         value1 = value2;
+@@ -368,7 +368,7 @@ public class Flat3Map implements IterableMap, Serializable, Cloneable {
+                         return old;
+                     }
+                     if (hash2 == hashCode && key.equals(key2)) {
+-                            Object old = value3;
++                            Object old = value2;
+                             hash2 = hash3;
+                             key2 = key3;
+                             value2 = value3;
+@@ -377,7 +377,7 @@ public class Flat3Map implements IterableMap, Serializable, Cloneable {
+                             return old;
+                         }
+                         if (hash1 == hashCode && key.equals(key1)) {
+-                            Object old = value3;
++                            Object old = value1;
+                             hash1 = hash3;
+                             key1 = key3;
+                             value1 = value3;
+@@ -392,7 +392,7 @@ public class Flat3Map implements IterableMap, Serializable, Cloneable {
+                         return old;
+                     }
+                     if (hash1 == hashCode && key.equals(key1)) {
+-                            Object old = value2;
++                            Object old = value1;
+                             hash1 = hash2;
+                             key1 = key2;
+                             value1 = value2;

@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/org/jsoup/nodes/Document.java:35
+error: src/main/java/org/jsoup/nodes/Document.java: patch does not apply

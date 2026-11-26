@@ -1,0 +1,46 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/GlobalNamespace.java b/src/com/google/javascript/jscomp/GlobalNamespace.java
+index 0d3adf4..3b1bb2a 100644
+--- a/src/com/google/javascript/jscomp/GlobalNamespace.java
++++ b/src/com/google/javascript/jscomp/GlobalNamespace.java
+@@ -562,12 +562,20 @@ class GlobalNamespace {
+     }
+ 
+     boolean canCollapse() {
+-      return !inExterns && (isClassOrEnum ||
++      if (inExterns) {
++        return false;
++      }
++
++      // If a function is aliased, then its non-function properties can't be
++      // safely collapsed, because they may also be accessed through the alias.
++      // However, function-valued properties are still safe to collapse, which
++      // preserves warnings for unsafe uses of 'this' in static methods.
++      if (parent != null && parent.type == Type.FUNCTION &&
++          parent.aliasingGets > 0 && type != Type.FUNCTION) {
++        return false;
++      }
++
++      return isClassOrEnum ||
+           (parent == null || parent.canCollapseUnannotatedChildNames()) &&
+-          (globalSets > 0 || localSets > 0));
++          (globalSets > 0 || localSets > 0);
+     }
+ 
+     boolean canCollapseUnannotatedChildNames() {
+       if (type == Type.OTHER || globalSets != 1 || localSets != 0) {
+         return false;
+@@ -570,8 +578,8 @@ class GlobalNamespace {
+       if (parent != null && parent.shouldKeepKeys()) {
+         return false;
+       }
+ 
+-      // If this is aliased, then its properties can't be collapsed either.
+-      if (type != Type.FUNCTION && aliasingGets > 0) {
++      // If this is aliased, then its properties can't be collapsed either.
++      if (aliasingGets > 0) {
+         return false;
+       }
+ 
+       return (parent == null || parent.canCollapseUnannotatedChildNames());
+```

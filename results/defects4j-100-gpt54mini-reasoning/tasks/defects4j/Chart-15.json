@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Chart-15",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 28.09,
+  "input_tokens": 25045,
+  "output_tokens": 3116,
+  "patch_path": "patches/defects4j/Chart-15/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Chart-15",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 96.69,
+  "input_tokens": 76991,
+  "output_tokens": 11442,
+  "patch_path": "patches/defects4j/Chart-15/attempt3.patch",
+  "reason": ""
+ }
+]

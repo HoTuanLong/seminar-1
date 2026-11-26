@@ -1,0 +1,32 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/Compiler.java b/src/com/google/javascript/jscomp/Compiler.java
+index 8b7e9a1..c1f0d55 100644
+--- a/src/com/google/javascript/jscomp/Compiler.java
++++ b/src/com/google/javascript/jscomp/Compiler.java
+@@ -193,11 +193,10 @@ public class Compiler extends AbstractCompiler {
+           options.checkTypes = false;
+     } else if (!options.checkTypes) {
+       // If DiagnosticGroups did not override the plain checkTypes
+-      // option, and checkTypes is enabled, then turn off the
+-      // parser type warnings.
++      // option, then turn off the parser type warnings.
+       options.setWarningLevel(
+           DiagnosticGroup.forType(
+               RhinoErrorReporter.TYPE_PARSE_ERROR),
+           CheckLevel.OFF);
+     }
+ 
+-    if (options.checkGlobalThisLevel.isOn()) {
+-      options.setWarningLevel(
+-          DiagnosticGroups.GLOBAL_THIS,
+-          options.checkGlobalThisLevel);
+-    }
++    options.setWarningLevel(
++        DiagnosticGroups.GLOBAL_THIS,
++        options.checkGlobalThisLevel);
+ 
+     if (options.getLanguageIn() == LanguageMode.ECMASCRIPT5_STRICT) {
+       options.setWarningLevel(
+           DiagnosticGroups.ES5_STRICT,
+           CheckLevel.ERROR);
+```

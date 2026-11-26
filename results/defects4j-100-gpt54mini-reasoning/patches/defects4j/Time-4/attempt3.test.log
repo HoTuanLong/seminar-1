@@ -1,0 +1,5 @@
+ Container apr-082a9582a6a2 Creating 
+ Container apr-082a9582a6a2 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

@@ -1,0 +1,5 @@
+ Container apr-d4591e6d275e Creating 
+ Container apr-d4591e6d275e Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

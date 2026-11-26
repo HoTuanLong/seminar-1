@@ -1,0 +1,41 @@
+diff --git a/src/main/java/org/jsoup/parser/TreeBuilder.java b/src/main/java/org/jsoup/parser/TreeBuilder.java
+index 7e5d1f0..6b5d8df 100644
+--- a/src/main/java/org/jsoup/parser/TreeBuilder.java
++++ b/src/main/java/org/jsoup/parser/TreeBuilder.java
+@@ -36,10 +36,13 @@ abstract class TreeBuilder {
+ 
+     protected void runParser() {
+         while (true) {
+             Token token = tokeniser.read();
++            currentToken = token;
+             process(token);
+             token.reset();
+ 
+             if (token.type == Token.TokenType.EOF)
+                 break;
+         }
++        currentToken = null;
+     }
+ 
+     protected abstract boolean process(Token token);
+ 
+     protected boolean processStartTag(String name) {
+-        return process(start.reset().name(name));
++        return process(new Token.StartTag().name(name));
+     }
+ 
+     public boolean processStartTag(String name, Attributes attrs) {
+-        start.reset();
+-        start.nameAttr(name, attrs);
+-        return process(start);
++        return process(new Token.StartTag().nameAttr(name, attrs));
+     }
+ 
+     protected boolean processEndTag(String name) {
+-        return process(end.reset().name(name));
++        return process(new Token.EndTag().name(name));
+     }
+ 
+ 
+     protected Element currentElement() {
+         int size = stack.size();

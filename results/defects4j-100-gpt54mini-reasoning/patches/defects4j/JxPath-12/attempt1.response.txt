@@ -1,0 +1,46 @@
+```diff
+--- a/src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java
+@@ -65,27 +65,39 @@
+     public static boolean testNode(Node node, NodeTest test) {
+         if (test == null) {
+             return true;
+         }
+         if (test instanceof NodeNameTest) {
+             if (node.getNodeType() != Node.ELEMENT_NODE) {
+                 return false;
+             }
+ 
+             NodeNameTest nodeNameTest = (NodeNameTest) test;
+             QName testName = nodeNameTest.getNodeName();
+             String namespaceURI = nodeNameTest.getNamespaceURI();
+             boolean wildcard = nodeNameTest.isWildcard();
+             String testPrefix = testName.getPrefix();
+             if (wildcard && testPrefix == null) {
+                 return true;
+             }
+             if (wildcard
+                 || testName.getName()
+                         .equals(DOMNodePointer.getLocalName(node))) {
+                 String nodeNS = DOMNodePointer.getNamespaceURI(node);
+-                return equalStrings(namespaceURI, nodeNS);
++                if (namespaceURI != null || testPrefix == null) {
++                    return equalStrings(namespaceURI, nodeNS);
++                }
++
++                /*
++                 * If the namespace URI could not be resolved for the XPath
++                 * expression, fall back to comparing the lexical prefix so
++                 * that DOM nodes with namespace declarations visible only in
++                 * the XML document can still be matched.
++                 */
++                String nodePrefix = DOMNodePointer.getPrefix(node);
++                return equalStrings(testPrefix, nodePrefix);
+             }
+             return false;
+         }
+         if (test instanceof NodeTypeTest) {
+             int nodeType = node.getNodeType();
+             switch (((NodeTypeTest) test).getNodeType()) {
+*** End Patch
+```

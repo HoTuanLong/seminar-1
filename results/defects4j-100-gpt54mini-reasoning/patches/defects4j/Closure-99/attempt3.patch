@@ -1,0 +1,81 @@
+--- a/src/com/google/javascript/jscomp/CheckGlobalThis.java
++++ b/src/com/google/javascript/jscomp/CheckGlobalThis.java
+@@ -80,12 +80,11 @@
+       if (n == lhs) {
+         // Always traverse the left side of the assignment. To handle
+         // nested assignments properly (e.g., (a = this).property = c;),
+         // assignLhsChild should not be overridden.
+         if (assignLhsChild == null) {
+           assignLhsChild = lhs;
+         }
+       } else {
+-        // Only traverse the right side if it's not an assignment to a prototype
+-        // property or subproperty.
+-          if (lhs.getType() == Token.GETPROP &&
+-              lhs.getLastChild().getString().equals("prototype")) {
+-            return false;
+-          }
+-          if (lhs.getQualifiedName() != null && lhs.getQualifiedName().contains(".prototype.")) {
++        // Only traverse the right side if it's not an assignment to a
++        // prototype method. Do not skip assignments to subproperties of a
++        // prototype method (e.g. Foo.prototype.bar.baz = function() {}).
++        if (isPrototypeMethodAssignment(lhs)) {
+             return false;
+           }
+       }
+@@ -103,11 +102,6 @@
+       return true;
+     }
+ 
+-    if (isInsidePrototypeMethod(n)) {
+-      return false;
+-    }
+-
+     // Also report a THIS with a property access.
+     return parent != null && NodeUtil.isGet(parent);
+   }
+@@ -145,31 +139,23 @@
+     }
+     return jsDoc;
+   }
+ 
+   /**
+-   * Returns true if the nearest enclosing function is assigned to a prototype
+-   * property, e.g. {@code Foo.prototype.bar = function() { ... }}.
++   * Returns true if the assignment on the left-hand side defines a prototype
++   * method, e.g. {@code Foo.prototype.bar = function() { ... }}.
+    */
+-  private boolean isInsidePrototypeMethod(Node n) {
+-    Node current = n;
+-    while (current != null && current.getType() != Token.FUNCTION) {
+-      current = current.getParent();
++  private boolean isPrototypeMethodAssignment(Node lhs) {
++    if (lhs == null || lhs.getType() != Token.GETPROP) {
++      return false;
+     }
+ 
+-    if (current == null) {
+-      return false;
++    Node prop = lhs.getLastChild();
++    if (prop != null && "prototype".equals(prop.getString())) {
++      return true;
+     }
+ 
+-    Node parent = current.getParent();
+-    if (parent == null || parent.getType() != Token.ASSIGN) {
+-      return false;
+-    }
+-
+-    Node lhs = parent.getFirstChild();
+-    return lhs != null && (
+-        (lhs.getType() == Token.GETPROP &&
+-         lhs.getLastChild() != null &&
+-         "prototype".equals(lhs.getLastChild().getString())) ||
+-        (lhs.getQualifiedName() != null &&
+-         lhs.getQualifiedName().contains(".prototype.")));
++    Node obj = lhs.getFirstChild();
++    return obj != null && obj.getType() == Token.GETPROP &&
++        obj.getLastChild() != null &&
++        "prototype".equals(obj.getLastChild().getString());
+   }
+ }

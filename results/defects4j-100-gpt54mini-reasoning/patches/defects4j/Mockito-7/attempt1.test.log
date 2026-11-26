@@ -1,0 +1,69 @@
+ Container apr-23c52c55f8f5 Creating 
+ Container apr-23c52c55f8f5 Created 
+eflective access operation has occurred
+     [exec] WARNING: Illegal reflective access by org.gradle.internal.reflect.JavaMethod (file:/work/repo/.gradle_local_home/wrapper/dists/gradle-4.9-bin/5vb408jc9jjlhmnibkdf7rf0v1/gradle-4.9/lib/gradle-base-services-4.9.jar) to method java.lang.ClassLoader.getPackages()
+     [exec] WARNING: Please consider reporting this to the maintainers of org.gradle.internal.reflect.JavaMethod
+     [exec] WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+     [exec] WARNING: All illegal access operations will be denied in a future release
+     [exec] Parallel execution is an incubating feature.
+     [exec] > Task :buildSrc:compileJava NO-SOURCE
+     [exec] > Task :buildSrc:compileGroovy UP-TO-DATE
+     [exec] > Task :buildSrc:processResources UP-TO-DATE
+     [exec] > Task :buildSrc:classes UP-TO-DATE
+     [exec] > Task :buildSrc:jar UP-TO-DATE
+     [exec] > Task :buildSrc:assemble UP-TO-DATE
+     [exec] > Task :buildSrc:compileTestJava NO-SOURCE
+     [exec] > Task :buildSrc:compileTestGroovy UP-TO-DATE
+     [exec] > Task :buildSrc:processTestResources NO-SOURCE
+     [exec] > Task :buildSrc:testClasses UP-TO-DATE
+     [exec] > Task :buildSrc:test UP-TO-DATE
+     [exec] > Task :buildSrc:check UP-TO-DATE
+     [exec] > Task :buildSrc:build UP-TO-DATE
+     [exec] 
+     [exec] > Configure project :
+     [exec] POM relocation to an other version number is not fully supported in Gradle : xml-apis:xml-apis:2.0.2 relocated to xml-apis:xml-apis:1.0.b2.Please update your dependency to directly use the correct version 'xml-apis:xml-apis:1.0.b2'.
+     [exec] 
+     [exec] Resolution will only pick dependencies of the relocated element.  Artifacts and other metadata will be ignored.
+     [exec] Version: 1.10.19
+     [exec] 
+     [exec] > Task :extTest:compileJava NO-SOURCE
+     [exec] > Task :extTest:processResources NO-SOURCE
+     [exec] > Task :extTest:classes UP-TO-DATE
+     [exec] > Task :testng:processResources NO-SOURCE
+     [exec] /work/repo/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java:413: error: non-static method boundsOf(TypeVariable) cannot be referenced from a static context
+     [exec]                     actualType = boundsOf((TypeVariable) type);
+     [exec]                                  ^
+     [exec] Note: Some input files use or override a deprecated API.
+     [exec] Note: Recompile with -Xlint:deprecation for details.
+     [exec] Note: Some input files use unchecked or unsafe operations.
+     [exec] Note: Recompile with -Xlint:unchecked for details.
+     [exec] > Task :compileJava FAILED
+     [exec] 1 error
+     [exec] 
+     [exec] 
+     [exec] 
+     [exec] Deprecated Gradle features were used in this build, making it incompatible with Gradle 5.0.
+     [exec] FAILURE: Build failed with an exception.
+     [exec] 
+     [exec] * What went wrong:Use '--warning-mode all' to show the individual deprecation warnings.
+     [exec] Execution failed for task ':compileJava'.
+     [exec] 
+     [exec] > Compilation failed; see the compiler error output for details.
+     [exec] 
+     [exec] * Try:See https://docs.gradle.org/4.9/userguide/command_line_interface.html#sec:command_line_warnings
+     [exec] 
+     [exec] 1 actionable task: 1 executed
+     [exec] Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+     [exec] 
+     [exec] * Get more help at https://help.gradle.org
+     [exec] 
+     [exec] BUILD FAILED in 4s
+
+BUILD FAILED
+/benchmarks/defects4j/framework/projects/Mockito/Mockito.build.xml:143: The following error occurred while executing this line:
+/benchmarks/defects4j/framework/projects/Mockito/Mockito.build.xml:79: exec returned: 1
+
+Total time: 5 seconds
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

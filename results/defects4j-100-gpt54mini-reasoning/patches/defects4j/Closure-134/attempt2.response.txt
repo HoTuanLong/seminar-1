@@ -1,0 +1,80 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/AmbiguateProperties.java b/src/com/google/javascript/jscomp/AmbiguateProperties.java
+index 8a0d2c1..75eb8c7 100644
+--- a/src/com/google/javascript/jscomp/AmbiguateProperties.java
++++ b/src/com/google/javascript/jscomp/AmbiguateProperties.java
+@@ -171,27 +171,48 @@ class AmbiguateProperties implements CompilerPass {
+     JSTypeBitSet related = new JSTypeBitSet(intForType.size());
+     relatedBitsets.put(type, related);
+ 
+     ObjectType parentType = type.toObjectType();
+-    while (parentType != null) {
+-      related.set(getIntForType(parentType));
+-      parentType = parentType.getImplicitPrototype();
+-    }
++    addRelatedTypes(parentType, related);
+ 
+     FunctionType constructor = null;
+     if (type instanceof FunctionType) {
+       constructor = (FunctionType) type;
+     } else if (type instanceof FunctionPrototypeType) {
+       constructor = ((FunctionPrototypeType) type).getOwnerFunction();
+     } else {
+       constructor = type.toObjectType().getConstructor();
+     }
++
+     if (constructor != null) {
++      addRelatedTypes(constructor.getPrototype(), related);
++      addRelatedTypes(constructor.getInstanceType(), related);
++
++      FunctionType superCtor = constructor.getSuperClassConstructor();
++      if (superCtor != null) {
++        computeRelatedTypes(superCtor);
++        related.or(getRelatedTypesOnNonUnion(superCtor));
++      }
++
+       for (ObjectType itype : constructor.getAllImplementedInterfaces()) {
+-        related.set(getIntForType(itype));
++        computeRelatedTypes(itype);
++        related.or(getRelatedTypesOnNonUnion(itype));
+       }
+     }
+   }
+ 
++  /**
++   * Adds a type and its implicit prototype chain to the related set.
++   */
++  private void addRelatedTypes(ObjectType type, JSTypeBitSet related) {
++    while (type != null) {
++      related.set(getIntForType(type));
++      type = type.getImplicitPrototype();
++    }
++  }
++
+   class PropertyGraph implements AdjacencyGraph<Property, Void> {
+     protected final Map<Property, PropertyGraphNode> nodes = Maps.newHashMap();
+ 
+     PropertyGraph(Collection<Property> props) {
+diff --git a/src/com/google/javascript/jscomp/TypedScopeCreator.java b/src/com/google/javascript/jscomp/TypedScopeCreator.java
+index 8c7f4dc..d0d0e16 100644
+--- a/src/com/google/javascript/jscomp/TypedScopeCreator.java
++++ b/src/com/google/javascript/jscomp/TypedScopeCreator.java
+@@ -377,13 +377,15 @@ final class TypedScopeCreator implements ScopeCreator {
+       if (propType instanceof FunctionType) {
+         return (FunctionType) propType;
+       }
+-        // If it's not, then check to see if it's implemented
+-        // on an implemented interface.
++
++      // If it's not, then check to see if it's implemented on an interface.
++      for (ObjectType interfaze : ownerType.getAllImplementedInterfaces()) {
++        propType = interfaze.getPropertyType(propName);
++        if (propType instanceof FunctionType) {
++          return (FunctionType) propType;
++        }
++      }
+ 
+       return null;
+     }
+*** End Patch
+```

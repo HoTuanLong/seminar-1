@@ -1,0 +1,5 @@
+ Container apr-32b5ce22e077 Creating 
+ Container apr-32b5ce22e077 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

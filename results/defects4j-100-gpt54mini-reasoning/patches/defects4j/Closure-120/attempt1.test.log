@@ -1,0 +1,61 @@
+ Container apr-5ebf75da5d2b Creating 
+ Container apr-5ebf75da5d2b Created 
+Running ant (compile)...................................................... FAIL
+Executed command:  cd /work/repo && /benchmarks/defects4j/major/bin/ant -f /benchmarks/defects4j/framework/projects/defects4j.build.xml -Dd4j.home=/benchmarks/defects4j -Dd4j.dir.projects=/benchmarks/defects4j/framework/projects -Dbasedir=/work/repo  compile 2>&1
+Buildfile: /benchmarks/defects4j/framework/projects/defects4j.build.xml
+
+rhino:
+
+properties:
+
+init:
+
+compile:
+
+compile-most:
+
+compile-jdk15:
+
+compile:
+
+properties:
+
+compile:
+
+xmlimplsrc-compile:
+     [echo] Calling /work/repo/lib/rhino/xmlimplsrc/build.xml
+
+compile:
+
+compile-all:
+
+compile:
+
+jar:
+
+rhino-jarjar:
+   [jarjar] Updating jar: /work/repo/build/lib/rhino.jar
+
+relversion:
+
+compile:
+    [javac] /work/repo/build.xml:259: warning: 'includeantruntime' was not set, defaulting to build.sysclasspath=last; set to false for repeatable builds
+    [javac] /work/repo/build.xml:265: warning: 'includeantruntime' was not set, defaulting to build.sysclasspath=last; set to false for repeatable builds
+    [javac] Compiling 1 source file to /work/repo/build/classes
+    [javac] warning: [options] bootstrap class path not set in conjunction with -source 6
+    [javac] warning: [options] source value 6 is obsolete and will be removed in a future release
+    [javac] warning: [options] target value 1.6 is obsolete and will be removed in a future release
+    [javac] warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+    [javac] /work/repo/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java:486: error: non-static variable referenceMap cannot be referenced from a static context
+    [javac]       ReferenceCollection refs = var == null ? null : referenceMap.get(var);
+    [javac]                                                       ^
+    [javac] 1 error
+    [javac] 4 warnings
+
+BUILD FAILED
+/work/repo/build.xml:265: Compile failed; see the compiler error output for details.
+
+Total time: 2 seconds
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

@@ -1,0 +1,136 @@
+diff --git a/src/java/org/apache/commons/jxpath/ri/model/dom/DOMAttributeIterator.java b/src/java/org/apache/commons/jxpath/ri/model/dom/DOMAttributeIterator.java
+index 7b5c3a8..7a1f0d1 100644
+--- a/src/java/org/apache/commons/jxpath/ri/model/dom/DOMAttributeIterator.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/dom/DOMAttributeIterator.java
+@@ -89,27 +89,35 @@ public class DOMAttributeIterator implements NodeIterator {
+ 
+     private Attr getAttribute(Element element, QName name) {
+         String testPrefix = name.getPrefix();
+-        String testNS = null;
++        String testNS = testPrefix != null ? parent.getNamespaceURI(testPrefix) : null;
+ 
+         if (testPrefix != null) {
+-            testNS = parent.getNamespaceURI(testPrefix);
+-        }
+-
+-        if (testNS != null) {
+-            Attr attr = element.getAttributeNodeNS(testNS, name.getName());
+-            if (attr != null) {
+-                return attr;
++            if (testNS != null) {
++                Attr attr = element.getAttributeNodeNS(testNS, name.getName());
++                if (attr != null) {
++                    return attr;
++                }
+             }
+ 
+             // This may mean that the parser does not support NS for
+             // attributes, example - the version of Crimson bundled
+             // with JDK 1.4.0
+             NamedNodeMap nnm = element.getAttributes();
+             for (int i = 0; i < nnm.getLength(); i++) {
+-                attr = (Attr) nnm.item(i);
++                Attr attr = (Attr) nnm.item(i);
+                 if (testAttr(attr, name)) {
+                     return attr;
+                 }
+             }
+             return null;
+         }
++
+         return element.getAttributeNode(name.getName());
+     }
+ 
+diff --git a/src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMAttributeIterator.java b/src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMAttributeIterator.java
+index 5f8a3fd..91a4e2f 100644
+--- a/src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMAttributeIterator.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMAttributeIterator.java
+@@ -32,6 +32,7 @@ import org.jdom.Namespace;
+  */
+ public class JDOMAttributeIterator implements NodeIterator {
+     private NodePointer parent;
++    private QName name;
+     private List attributes;
+     private int position = 0;
+ 
+@@ -39,36 +40,56 @@ public class JDOMAttributeIterator implements NodeIterator {
+         this.parent = parent;
+         if (parent.getNode() instanceof Element) {
+             Element element = (Element) parent.getNode();
++            this.name = name;
+             String prefix = name.getPrefix();
+             Namespace ns = null;
+             if (prefix != null) {
+                 if (prefix.equals("xml")) {
+                     ns = Namespace.XML_NAMESPACE;
+                 }
+                 else {
+-                        ns = element.getNamespace(prefix);
+-                        if (ns == null) {
+-                            // TBD: no attributes
+-                            attributes = Collections.EMPTY_LIST;
+-                            return;
+-                        }
++                    ns = element.getNamespace(prefix);
+                 }
+             }
+             else {
+                 ns = Namespace.NO_NAMESPACE;
+             }
+ 
+             String lname = name.getName();
++            List allAttributes = element.getAttributes();
+             if (!lname.equals("*")) {
+                 attributes = new ArrayList();
+                 if (ns != null) {
+                     Attribute attr = element.getAttribute(lname, ns);
+                     if (attr != null) {
+                         attributes.add(attr);
+                     }
++                    else {
++                        for (int i = 0; i < allAttributes.size(); i++) {
++                            attr = (Attribute) allAttributes.get(i);
++                            if (lname.equals(attr.getName())
++                                && prefix.equals(attr.getNamespacePrefix())) {
++                                attributes.add(attr);
++                                break;
++                            }
++                        }
++                    }
+                 }
++                else if (prefix != null) {
++                    for (int i = 0; i < allAttributes.size(); i++) {
++                        Attribute attr = (Attribute) allAttributes.get(i);
++                        if (lname.equals(attr.getName())
++                            && prefix.equals(attr.getNamespacePrefix())) {
++                            attributes.add(attr);
++                            break;
++                        }
++                    }
++                }
+             }
+             else {
+                 attributes = new ArrayList();
+-                List allAttributes = element.getAttributes();
+                 for (int i = 0; i < allAttributes.size(); i++) {
+                     Attribute attr = (Attribute) allAttributes.get(i);
+-                    if (attr.getNamespace().equals(ns)) {
++                    if (ns != null) {
++                        if (attr.getNamespace().equals(ns)) {
++                            attributes.add(attr);
++                        }
++                    }
++                    else if (prefix != null && prefix.equals(attr.getNamespacePrefix())) {
+                         attributes.add(attr);
+                     }
+                 }
+@@ -78,6 +99,9 @@ public class JDOMAttributeIterator implements NodeIterator {
+ 
+     public NodePointer getNodePointer() {
+         if (position == 0) {
++            if (attributes == null) {
++                return null;
++            }
+             if (!setPosition(1)) {
+                 return null;
+             }

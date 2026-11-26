@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Closure-76",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 4,
+  "duration_seconds": 52.26,
+  "input_tokens": 4387,
+  "output_tokens": 7543,
+  "patch_path": "patches/defects4j/Closure-76/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Closure-76",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "API_ERROR",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": null,
+  "duration_seconds": 132.15,
+  "input_tokens": 10100,
+  "output_tokens": 17518,
+  "patch_path": null,
+  "reason": "HTTP 503: <html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n</body>\r\n</html>\r\n"
+ }
+]

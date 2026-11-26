@@ -1,0 +1,63 @@
+```diff
+--- a/src/com/google/javascript/jscomp/parsing/IRFactory.java
++++ b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@ -197,6 +197,7 @@
+     Node processArrayLiteral(ArrayLiteral literalNode) {
+       if (literalNode.isDestructuring()) {
+         reportDestructuringAssign(literalNode);
++      }
+ 
+       Node node = newNode(Token.ARRAYLIT);
+       int skipCount = 0;
+@@ -369,6 +370,7 @@
+       if (literalNode.isDestructuring()) {
+         reportDestructuringAssign(literalNode);
+       }
++
+       Node node = newNode(Token.OBJECTLIT);
+       for (ObjectProperty el : literalNode.getElements()) {
+         if (!config.acceptES5) {
+@@ -471,6 +473,7 @@
+ 
+     @Override
+     Node processAssignment(Assignment assignmentNode) {
++      reportDestructuringAssignIfNeeded(assignmentNode.getLeft());
+       Node assign = processInfixExpression(assignmentNode);
+       return assign;
+     }
+@@ -574,6 +577,7 @@
+ 
+     @Override
+     Node processForInLoop(ForInLoop loopNode) {
++      reportDestructuringAssignIfNeeded(loopNode.getIterator());
+       return newNode(
+           Token.FOR,
+           transform(loopNode.getIterator()),
+@@ -766,6 +770,7 @@
+     @Override
+     Node processVariableInitializer(VariableInitializer initializerNode) {
++      reportDestructuringAssignIfNeeded(initializerNode.getTarget());
+       Node node = transform(initializerNode.getTarget());
+       if (initializerNode.getInitializer() != null) {
+         node.addChildToBack(transform(initializerNode.getInitializer()));
+@@ -786,6 +791,18 @@
+           node.getLineno(), "", 0);
+     }
+ 
++    private void reportDestructuringAssignIfNeeded(AstNode node) {
++      AstNode unwrappedNode = node;
++      while (unwrappedNode instanceof ParenthesizedExpression) {
++        unwrappedNode = ((ParenthesizedExpression) unwrappedNode).getExpression();
++      }
++
++      if (unwrappedNode != node &&
++          (unwrappedNode instanceof ArrayLiteral ||
++           unwrappedNode instanceof ObjectLiteral)) {
++        reportDestructuringAssign(unwrappedNode);
++      }
++    }
++
+     void reportGetter(AstNode node) {
+       errorReporter.error(
+           "getters are not supported in Internet Explorer",
+```

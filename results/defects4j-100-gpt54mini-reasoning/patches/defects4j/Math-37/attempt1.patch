@@ -1,0 +1,21 @@
+--- a/src/main/java/org/apache/commons/math/complex/Complex.java
++++ b/src/main/java/org/apache/commons/math/complex/Complex.java
+@@ -686,6 +686,16 @@ public class Complex implements FieldElement<Complex>, Serializable  {
+         if (isNaN) {
+             return NaN;
+         }
++
++        // Handle infinite values explicitly to avoid invalid intermediate
++        // operations such as INF / INF that would otherwise produce NaN.
++        if (Double.isInfinite(imaginary)) {
++            return NaN;
++        }
++        if (Double.isInfinite(real)) {
++            return createComplex(FastMath.copySign(1.0, real), 0.0);
++        }
++
+         double real2 = 2.0 * real;
+         double imaginary2 = 2.0 * imaginary;
+         double d = FastMath.cosh(real2) + FastMath.cos(imaginary2);
+ 
+         return createComplex(FastMath.sinh(real2) / d,

@@ -1,0 +1,47 @@
+*** Update File: src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@
+     Node processAssignment(Assignment assignmentNode) {
++      reportDestructuringAssignIfNeeded(assignmentNode.getLeft());
+       Node assign = processInfixExpression(assignmentNode);
+       return assign;
+     }
+@@
+     Node processForInLoop(ForInLoop loopNode) {
++      reportDestructuringAssignIfNeeded(loopNode.getIterator());
+       return newNode(
+           Token.FOR,
+           transform(loopNode.getIterator()),
+           transform(loopNode.getIteratedObject()),
+           transformBlock(loopNode.getBody()));
+@@
+     Node processVariableInitializer(VariableInitializer initializerNode) {
++      reportDestructuringAssignIfNeeded(initializerNode.getTarget());
+       Node node = transform(initializerNode.getTarget());
+       if (initializerNode.getInitializer() != null) {
+         node.addChildToBack(transform(initializerNode.getInitializer()));
+         node.setLineno(node.getLineno());
+       }
+@@
+     void reportDestructuringAssign(AstNode node) {
+       errorReporter.error(
+           "destructuring assignment forbidden",
+           sourceName,
+           node.getLineno(), "", 0);
+     }
++
++    private void reportDestructuringAssignIfNeeded(AstNode node) {
++      AstNode unwrappedNode = node;
++      while (unwrappedNode instanceof ParenthesizedExpression) {
++        unwrappedNode = ((ParenthesizedExpression) unwrappedNode).getExpression();
++      }
++
++      if (unwrappedNode instanceof ArrayLiteral ||
++          unwrappedNode instanceof ObjectLiteral) {
++        reportDestructuringAssign(unwrappedNode);
++      }
++    }
+ 
+     void reportGetter(AstNode node) {
+       errorReporter.error(
+           "getters are not supported in Internet Explorer",
+           sourceName,

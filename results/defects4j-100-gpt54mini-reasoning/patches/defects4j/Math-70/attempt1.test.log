@@ -1,0 +1,5 @@
+ Container apr-14294a90eca0 Creating 
+ Container apr-14294a90eca0 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

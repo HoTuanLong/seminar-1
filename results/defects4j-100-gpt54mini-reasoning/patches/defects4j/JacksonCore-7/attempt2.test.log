@@ -1,0 +1,5 @@
+ Container apr-bfe97f4fe70c Creating 
+ Container apr-bfe97f4fe70c Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

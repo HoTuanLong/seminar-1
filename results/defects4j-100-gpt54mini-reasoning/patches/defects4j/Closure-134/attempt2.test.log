@@ -1,0 +1,29 @@
+ Container apr-f74dfc1fc9e6 Creating 
+ Container apr-f74dfc1fc9e6 Created 
+Running ant (compile)...................................................... FAIL
+Executed command:  cd /work/repo && /benchmarks/defects4j/major/bin/ant -f /benchmarks/defects4j/framework/projects/defects4j.build.xml -Dd4j.home=/benchmarks/defects4j -Dd4j.dir.projects=/benchmarks/defects4j/framework/projects -Dbasedir=/work/repo  compile 2>&1
+Buildfile: /benchmarks/defects4j/framework/projects/defects4j.build.xml
+
+compile:
+    [javac] /work/repo/build.xml:54: warning: 'includeantruntime' was not set, defaulting to build.sysclasspath=last; set to false for repeatable builds
+    [javac] /work/repo/build.xml:59: warning: 'includeantruntime' was not set, defaulting to build.sysclasspath=last; set to false for repeatable builds
+    [javac] Compiling 2 source files to /work/repo/build/classes
+    [javac] warning: [options] bootstrap class path not set in conjunction with -source 6
+    [javac] warning: [options] source value 6 is obsolete and will be removed in a future release
+    [javac] warning: [options] target value 1.6 is obsolete and will be removed in a future release
+    [javac] warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+    [javac] /work/repo/src/com/google/javascript/jscomp/TypedScopeCreator.java:563: error: cannot find symbol
+    [javac]       for (ObjectType interfaze : ownerType.getAllImplementedInterfaces()) {
+    [javac]                                            ^
+    [javac]   symbol:   method getAllImplementedInterfaces()
+    [javac]   location: variable ownerType of type ObjectType
+    [javac] 1 error
+    [javac] 4 warnings
+
+BUILD FAILED
+/work/repo/build.xml:59: Compile failed; see the compiler error output for details.
+
+Total time: 0 seconds
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

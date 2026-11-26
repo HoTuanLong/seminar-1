@@ -1,0 +1,75 @@
+--- a/src/com/google/javascript/jscomp/NodeUtil.java
++++ b/src/com/google/javascript/jscomp/NodeUtil.java
+@@ -215,29 +215,63 @@
+    * @param defines The list of names of existing defines.
+    */
+   static boolean isValidDefineValue(Node val, Set<String> defines) {
++    if (isImmutableValue(val)) {
++      return true;
++    }
++
+     switch (val.getType()) {
+-      case Token.STRING:
+-      case Token.NUMBER:
+-      case Token.TRUE:
+-      case Token.FALSE:
+-        return true;
+-
+-      // Binary operators are only valid if both children are valid.
++      // Binary operators are only valid if both children are valid.
+       case Token.BITAND:
+-      case Token.BITNOT:
+       case Token.BITOR:
+       case Token.BITXOR:
++      case Token.LSH:
++      case Token.RSH:
++      case Token.URSH:
++      case Token.ADD:
++      case Token.SUB:
++      case Token.MUL:
++      case Token.DIV:
++      case Token.MOD:
++      case Token.EQ:
++      case Token.NE:
++      case Token.SHEQ:
++      case Token.SHNE:
++      case Token.LT:
++      case Token.GT:
++      case Token.LE:
++      case Token.GE:
++      case Token.INSTANCEOF:
++      case Token.IN:
++      case Token.AND:
++      case Token.OR:
++      case Token.COMMA:
++        return isValidDefineValue(val.getFirstChild(), defines)
++            && isValidDefineValue(val.getLastChild(), defines);
+ 
+-      // Uniary operators are valid if the child is valid.
++      // Unary operators are valid if the child is valid.
+       case Token.NOT:
+       case Token.NEG:
++      case Token.POS:
++      case Token.BITNOT:
++      case Token.TYPEOF:
++      case Token.VOID:
+         return isValidDefineValue(val.getFirstChild(), defines);
+ 
++      case Token.HOOK:
++        return isValidDefineValue(val.getFirstChild(), defines)
++            && isValidDefineValue(val.getFirstChild().getNext(), defines)
++            && isValidDefineValue(val.getLastChild(), defines);
++
+       // Names are valid if and only if they are defines themselves.
+       case Token.NAME:
+       case Token.GETPROP:
++        if (isImmutableValue(val)) {
++          return true;
++        }
+         if (val.isQualifiedName()) {
+           return defines.contains(val.getQualifiedName());
+         }
++        break;
+     }
+     return false;
+   }

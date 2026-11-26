@@ -1,0 +1,15 @@
+diff --git a/src/main/java/org/jsoup/nodes/Entities.java b/src/main/java/org/jsoup/nodes/Entities.java
+index 2d7a0a1..6e9d0d7 100644
+--- a/src/main/java/org/jsoup/nodes/Entities.java
++++ b/src/main/java/org/jsoup/nodes/Entities.java
+@@ -98,10 +98,10 @@ public class Entities {
+                     case '<':
+-                        // escape when in character data or when in a xml attribue val; not needed in html attr val
+-                        if (!inAttribute)
++                        // escape in character data, and in XML/XHTML attribute values
++                        if (!inAttribute || escapeMode == EscapeMode.xhtml)
+                             accum.append("&lt;");
+                         else
+                             accum.append(c);
+                         break;
+                     case '>':

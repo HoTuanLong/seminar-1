@@ -1,0 +1,29 @@
+--- a/src/com/google/javascript/jscomp/AbstractCommandLineRunner.java
++++ b/src/com/google/javascript/jscomp/AbstractCommandLineRunner.java
+@@ -861,18 +861,20 @@
+           if (defValue.equals("true")) {
+             options.setDefineToBooleanLiteral(defName, true);
+             continue;
+           } else if (defValue.equals("false")) {
+             options.setDefineToBooleanLiteral(defName, false);
+             continue;
+           } else if (defValue.length() > 1
+-              && ((defValue.charAt(0) == '\'' &&
+-                  defValue.charAt(defValue.length() - 1) == '\'')
+-            )) {
+-            // If the value starts and ends with a single quote,
+-            // we assume that it's a string.
++              && (defValue.charAt(0) == '\'' || defValue.charAt(0) == '"')
++              && defValue.charAt(defValue.length() - 1) == defValue.charAt(0)) {
++            // If the value starts and ends with matching quotes,
++            // we assume that it's a string.
+             String maybeStringVal =
+                 defValue.substring(1, defValue.length() - 1);
+             if (maybeStringVal.indexOf(defValue.charAt(0)) == -1) {
+               options.setDefineToStringLiteral(defName, maybeStringVal);
+               continue;
+             }
+           } else {
+             try {
+               options.setDefineToDoubleLiteral(defName,
+                   Double.parseDouble(defValue));

@@ -1,0 +1,36 @@
+--- a/src/main/java/org/apache/commons/math/distribution/NormalDistributionImpl.java
++++ b/src/main/java/org/apache/commons/math/distribution/NormalDistributionImpl.java
+@@ -120,16 +120,25 @@ public class NormalDistributionImpl extends AbstractContinuousDistribution
+      * @throws MathException if the algorithm fails to converge
+      */
+     public double cumulativeProbability(double x) throws MathException {
++        if (Double.isNaN(x)) {
++            return Double.NaN;
++        }
++        if (x == Double.NEGATIVE_INFINITY) {
++            return 0;
++        }
++        if (x == Double.POSITIVE_INFINITY) {
++            return 1;
++        }
+         final double dev = x - mean;
++        if (dev < -20 * standardDeviation) { // JDK 1.5 blows at 38
++            return 0;
++        } else if (dev > 20 * standardDeviation) {
++            return 1;
++        }
+         try {
+         return 0.5 * (1.0 + Erf.erf((dev) /
+                     (standardDeviation * FastMath.sqrt(2.0))));
+         } catch (MaxIterationsExceededException ex) {
+-            if (x < (mean - 20 * standardDeviation)) { // JDK 1.5 blows at 38
+-                return 0;
+-            } else if (x > (mean + 20 * standardDeviation)) {
+-                return 1;
+-            } else {
+-                throw ex;
+-            }
++            throw ex;
+         }
+     }
+ 

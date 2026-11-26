@@ -1,0 +1,5 @@
+ Container apr-7b1cbb885db1 Creating 
+ Container apr-7b1cbb885db1 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

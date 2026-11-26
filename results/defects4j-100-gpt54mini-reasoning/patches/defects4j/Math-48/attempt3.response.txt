@@ -1,0 +1,30 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+index 2e5f6bc..1b5f5c8 100644
+--- a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
++++ b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+@@ -149,11 +149,20 @@ public abstract class BaseSecantSolver
+             final double x = x1 - ((f1 * (x1 - x0)) / (f1 - f0));
+             final double fx = computeObjectiveValue(x);
+ 
+             // If the new approximation is the exact root, return it. Since
+             // this is not an under-approximation or an over-approximation,
+             // we can return it regardless of the allowed solutions.
+             if (fx == 0.0) {
+                 return x;
+             }
++
++            // The classic Regula Falsi method can get stuck if the newly
++            // computed approximation coincides with one of the current
++            // interval endpoints. In that case, the interval will not shrink
++            // and the solver would otherwise loop until the evaluation limit
++            // is reached.
++            if (method == Method.REGULA_FALSI && (x == x0 || x == x1)) {
++                throw new ConvergenceException();
++            }
+ 
+             // Update the bounds with the new approximation.
+             if (f1 * fx < 0) {
+                 // The value of x1 has switched to the other bound, thus inverting
+                 // the interval.
+```

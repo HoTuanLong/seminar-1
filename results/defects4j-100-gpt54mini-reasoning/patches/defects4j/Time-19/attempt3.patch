@@ -1,0 +1,50 @@
+diff --git a/src/main/java/org/joda/time/DateTimeZone.java b/src/main/java/org/joda/time/DateTimeZone.java
+index 7c6e2f1..f4e1a3b 100644
+--- a/src/main/java/org/joda/time/DateTimeZone.java
++++ b/src/main/java/org/joda/time/DateTimeZone.java
+@@ -491,7 +491,16 @@ public abstract class DateTimeZone implements Serializable {
+                 }
+             }
+-        }
++        } else if (offsetLocal >= 0) {
++            long prev = previousTransition(instantAdjusted);
++            if (prev < instantAdjusted) {
++                int offsetPrev = getOffset(prev == Long.MIN_VALUE ? prev : prev - 1);
++                int diff = offsetPrev - offsetLocal;
++                if (instantAdjusted - prev <= diff) {
++                    return offsetPrev;
++                }
++            }
++        }
+         return offsetAdjusted;
+     }
+@@ -619,8 +628,7 @@ public abstract class DateTimeZone implements Serializable {
+     public long convertLocalToUTC(long instantLocal, boolean strict, long originalInstantUTC) {
+         int offsetOriginal = getOffset(originalInstantUTC);
+         long instantUTC = instantLocal - offsetOriginal;
+-        int offsetLocalFromOriginal = getOffset(instantUTC);
+-        if (offsetLocalFromOriginal == offsetOriginal) {
++        if (getOffsetFromLocal(instantLocal) == offsetOriginal) {
+             return instantUTC;
+         }
+         return convertLocalToUTC(instantLocal, strict);
+@@ -653,6 +661,15 @@ public abstract class DateTimeZone implements Serializable {
+                         // DST gap is acceptable, but for the Western hemisphere
+                         // the offset is wrong and will result in local times
+                         // before the cutover so use the offsetLocal instead
+                         offset = offsetLocal;
+                     }
+                 }
+             }
++        } else if (offsetLocal >= 0) {
++            long prev = previousTransition(instantLocal - offsetLocal);
++            if (prev < (instantLocal - offsetLocal)) {
++                int offsetPrev = getOffset(prev == Long.MIN_VALUE ? prev : prev - 1);
++                int diff = offsetPrev - offsetLocal;
++                if ((instantLocal - offsetLocal) - prev <= diff) {
++                    offset = offsetPrev;
++                }
++            }
+         }
+         // check for overflow
+         long instantUTC = instantLocal - offset;

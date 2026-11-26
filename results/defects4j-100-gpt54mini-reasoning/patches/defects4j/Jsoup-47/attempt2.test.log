@@ -1,0 +1,5 @@
+ Container apr-b963d5264b5a Creating 
+ Container apr-b963d5264b5a Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

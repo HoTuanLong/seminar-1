@@ -1,0 +1,21 @@
+diff --git a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
+index 4ab4d5a..c8f5a62 100644
+--- a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
+@@ -189,6 +189,16 @@ public class NonLinearConjugateGradientOptimizer
+                 }
+             }
+ 
++            // If the search direction vanished, the current point is already
++            // a stationary point.  Avoid a line search with a null direction
++            // and let the convergence checker observe the current point.
++            if (delta == 0) {
++                if (checker != null) {
++                    checker.converged(iter, current, current);
++                }
++                return current;
++            }
++
+             // Find the optimal step in the search direction.
+             final UnivariateFunction lsf = new LineSearchFunction(point, searchDirection);
+             final double uB = findUpperBound(lsf, 0, initialStep);

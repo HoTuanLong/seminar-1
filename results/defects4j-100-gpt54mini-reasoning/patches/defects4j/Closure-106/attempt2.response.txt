@@ -1,0 +1,25 @@
+```diff
+diff --git a/src/com/google/javascript/rhino/JSDocInfoBuilder.java b/src/com/google/javascript/rhino/JSDocInfoBuilder.java
+index 7c1bc7f..4ef7c38 100644
+--- a/src/com/google/javascript/rhino/JSDocInfoBuilder.java
++++ b/src/com/google/javascript/rhino/JSDocInfoBuilder.java
+@@ -154,11 +154,12 @@ final public class JSDocInfoBuilder {
+   /**
+    * Records a block-level description.
+    *
+    * @return {@code true} if the description was recorded.
+    */
+   public boolean recordBlockDescription(String description) {
+-    if (parseDocumentation) {
+-    populated = true;
++    if (currentInfo.documentBlock(description)) {
++      populated = true;
++      return true;
+     }
+-    return currentInfo.documentBlock(description);
++    return false;
+   }
+ 
+   /**
+    * Records a visibility.
+```

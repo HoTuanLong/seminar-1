@@ -1,0 +1,5 @@
+ Container apr-20a9ef0a1575 Creating 
+ Container apr-20a9ef0a1575 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

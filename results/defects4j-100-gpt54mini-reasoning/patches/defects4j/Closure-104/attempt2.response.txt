@@ -1,0 +1,56 @@
+```diff
+diff --git a/src/com/google/javascript/rhino/jstype/UnionType.java b/src/com/google/javascript/rhino/jstype/UnionType.java
+index 7f6d8d1..ddc7ff6 100644
+--- a/src/com/google/javascript/rhino/jstype/UnionType.java
++++ b/src/com/google/javascript/rhino/jstype/UnionType.java
+@@ -217,10 +217,14 @@ public class UnionType extends JSType {
+       }
+     }
+     JSType result = builder.build();
+-    if (result != null) {
++    if (result != null && !result.isNoType()) {
+       return result;
+-    } else if (this.isObject() && that.isObject()) {
++    } else if (isObjectLike(this) && isObjectLike(that)) {
+       return getNativeType(JSTypeNative.NO_OBJECT_TYPE);
+     } else {
+       return getNativeType(JSTypeNative.NO_TYPE);
+     }
+   }
+@@ -446,13 +450,29 @@ public class UnionType extends JSType {
+     boolean changed = false;
+     ImmutableSet.Builder<JSType> resolvedTypes = ImmutableSet.builder();
+     for (JSType alternate : alternates) {
+       JSType newAlternate = alternate.resolve(t, scope);
+       changed |= (alternate != newAlternate);
+-      resolvedTypes.add(alternate);
++      resolvedTypes.add(newAlternate);
+     }
+     if (changed) {
+       alternates = resolvedTypes.build();
+     }
+     return this;
+   }
++
++  /**
++   * Returns true if the type is object-like: either an object type directly,
++   * or a union composed entirely of object, null, and/or void types, with at
++   * least one object alternate.
++   */
++  private static boolean isObjectLike(JSType type) {
++    if (!(type instanceof UnionType)) {
++      return type.isObject();
++    }
++
++    boolean hasObject = false;
++    for (JSType alternate : ((UnionType) type).alternates) {
++      if (alternate.isObject()) {
++        hasObject = true;
++      } else if (!alternate.isNullType() && !alternate.isVoidType()) {
++        return false;
++      }
++    }
++    return hasObject;
++  }
+ }
+```

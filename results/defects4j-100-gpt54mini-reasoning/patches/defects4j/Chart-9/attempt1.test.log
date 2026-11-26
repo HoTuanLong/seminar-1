@@ -1,0 +1,6 @@
+time="2026-11-26T09:14:58+07:00" level=warning msg="Found orphan containers (apr-bb4d6b1785a7) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container apr-a9370df93d24 Creating 
+ Container apr-a9370df93d24 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

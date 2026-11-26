@@ -1,0 +1,16 @@
+```diff
+--- a/src/java/org/apache/commons/lang/BooleanUtils.java
++++ b/src/java/org/apache/commons/lang/BooleanUtils.java
+@@ -682,6 +682,7 @@ public class BooleanUtils {
+                 if (ch == 'Y') {
+                     return 
+                         (str.charAt(1) == 'E' || str.charAt(1) == 'e') &&
+                         (str.charAt(2) == 'S' || str.charAt(2) == 's');
+                 }
++                break;
+             case 4: {
+                 char ch = str.charAt(0);
+                 if (ch == 't') {
+                     return 
+                         (str.charAt(1) == 'r' || str.charAt(1) == 'R') &&
+```

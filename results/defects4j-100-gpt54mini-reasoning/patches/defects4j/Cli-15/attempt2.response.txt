@@ -1,0 +1,44 @@
+```diff
+--- a/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
++++ b/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
+@@ -79,23 +79,28 @@
+     public List getValues(final Option option,
+                           List defaultValues) {
+         // initialize the return list
+         List valueList = (List) values.get(option);
+ 
+         // grab the correct default values
+-        if ((valueList == null) || valueList.isEmpty()) {
+-            valueList = defaultValues;
++        List defaults = defaultValues;
++        if ((defaults == null) || defaults.isEmpty()) {
++            defaults = (List) this.defaultValues.get(option);
+         }
+ 
+-        // augment the list with the default values
+-        if ((valueList == null) || valueList.isEmpty()) {
+-            valueList = (List) this.defaultValues.get(option);
++        // If there are explicit values, return them and append any defaults.
++        // Copy the list first so callers cannot mutate internal state.
++        if ((valueList != null) && !valueList.isEmpty()) {
++            if ((defaults == null) || defaults.isEmpty()) {
++                return valueList;
++            }
++
++            final List combined = new ArrayList(valueList);
++            combined.addAll(defaults);
++            return combined;
+         }
+-                // if there are more default values as specified, add them to
+-                // the list.
+-                    // copy the list first
+-        
+-        return valueList == null ? Collections.EMPTY_LIST : valueList;
++
++        return defaults == null ? Collections.EMPTY_LIST : defaults;
+     }
+ 
+     public List getUndefaultedValues(Option option) {
+       // First grab the command line values
+       List valueList = (List) values.get(option);
+```

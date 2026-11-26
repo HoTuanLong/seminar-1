@@ -1,0 +1,94 @@
+diff --git a/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java b/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
+index 8f0f03b..6c3b7c2 100644
+--- a/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
++++ b/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
+@@ -24,6 +24,7 @@ import com.google.javascript.jscomp.DataFlowAnalysis.FlowState;
+ import com.google.javascript.jscomp.LiveVariablesAnalysis.LiveVariableLattice;
+ import com.google.javascript.jscomp.NodeTraversal.AbstractPostOrderCallback;
+ import com.google.javascript.jscomp.NodeTraversal.ScopedCallback;
++import com.google.javascript.rhino.jstype.TernaryValue;
+ import com.google.javascript.jscomp.Scope.Var;
+ import com.google.javascript.jscomp.graph.DiGraph.DiGraphNode;
+ import com.google.javascript.rhino.Node;
+@@ -215,6 +216,31 @@ class DeadAssignmentsElimination extends AbstractPostOrderCallback implements
+       compiler.reportCodeChange();
+       return;
+ 
+     } else {
+       for (Node c = n.getFirstChild(); c != null;) {
+         Node next = c.getNext();
+@@ -227,6 +253,31 @@ class DeadAssignmentsElimination extends AbstractPostOrderCallback implements
+       return;
+     }
+   }
++
++  /**
++   * Returns whether the expression is known to evaluate to a truthy value.
++   */
++  private boolean isKnownTruthy(Node n) {
++    Node valueNode = n;
++    if (NodeUtil.isAssign(n)) {
++      valueNode = n.getLastChild();
++    }
++    return valueNode != null &&
++        NodeUtil.getBooleanValue(valueNode) == TernaryValue.TRUE;
++  }
++
++  /**
++   * Returns whether the expression is known to evaluate to a falsy value.
++   */
++  private boolean isKnownFalsy(Node n) {
++    Node valueNode = n;
++    if (NodeUtil.isAssign(n)) {
++      valueNode = n.getLastChild();
++    }
++    return valueNode != null &&
++        NodeUtil.getBooleanValue(valueNode) == TernaryValue.FALSE;
++  }
+ 
+   /**
+    * Given a variable, node n in the tree and a sub-tree denoted by exprRoot as
+@@ -241,6 +292,20 @@ class DeadAssignmentsElimination extends AbstractPostOrderCallback implements
+   private boolean isVariableStillLiveWithinExpression(
+       Node n, Node exprRoot, String variable) {
+     while (n != exprRoot) {
++      Node parent = n.getParent();
++      switch (parent.getType()) {
++        case Token.OR:
++          if (isKnownTruthy(n)) {
++            n = parent;
++            continue;
++          }
++          break;
++        case Token.AND:
++          if (isKnownFalsy(n)) {
++            n = parent;
++            continue;
++          }
++          break;
++      }
+       VariableLiveness state = VariableLiveness.MAYBE_LIVE;
+-      switch (n.getParent().getType()) {
++      switch (parent.getType()) {
+         case Token.OR:
+         case Token.AND:
+           // If the currently node is the first child of
+@@ -252,7 +317,7 @@ class DeadAssignmentsElimination extends AbstractPostOrderCallback implements
+           // other branch can be ignored.
+ 
+         default:
+-          for(Node sibling = n.getNext(); sibling != null;
++          for (Node sibling = n.getNext(); sibling != null;
+               sibling = sibling.getNext()) {
+             if (!ControlFlowGraph.isEnteringNewCfgNode(sibling)) {
+             state = isVariableReadBeforeKill(sibling, variable);
+@@ -264,10 +329,10 @@ class DeadAssignmentsElimination extends AbstractPostOrderCallback implements
+             return false;
+             }
+           }
+-      }
+       }
+       n = n.getParent();
+     }
+     return false;
+   }

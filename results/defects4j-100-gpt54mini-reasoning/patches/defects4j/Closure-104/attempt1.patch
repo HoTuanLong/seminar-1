@@ -1,0 +1,63 @@
+diff --git a/src/com/google/javascript/rhino/jstype/UnionType.java b/src/com/google/javascript/rhino/jstype/UnionType.java
+index 7f6d8d1..b8f5d0b 100644
+--- a/src/com/google/javascript/rhino/jstype/UnionType.java
++++ b/src/com/google/javascript/rhino/jstype/UnionType.java
+@@ -194,11 +194,15 @@ public class UnionType extends JSType {
+ 
+     return getLeastSupertype(this, that);
+   }
+ 
+   JSType meet(JSType that) {
+     UnionTypeBuilder builder = new UnionTypeBuilder(registry);
+@@ -215,10 +219,10 @@ public class UnionType extends JSType {
+     }
+     JSType result = builder.build();
+     if (result != null) {
+       return result;
+-    } else if (this.isObject() && that.isObject()) {
++    } else if (isObjectLike(this) && isObjectLike(that)) {
+       return getNativeType(JSTypeNative.NO_OBJECT_TYPE);
+     } else {
+       return getNativeType(JSTypeNative.NO_TYPE);
+     }
+   }
+@@ -441,16 +445,32 @@ public class UnionType extends JSType {
+   @Override
+   JSType resolveInternal(ErrorReporter t, StaticScope<JSType> scope) {
+     setResolvedTypeInternal(this); // for circularly defined types.
+ 
+     boolean changed = false;
+     ImmutableSet.Builder<JSType> resolvedTypes = ImmutableSet.builder();
+     for (JSType alternate : alternates) {
+       JSType newAlternate = alternate.resolve(t, scope);
+       changed |= (alternate != newAlternate);
+-      resolvedTypes.add(alternate);
++      resolvedTypes.add(newAlternate);
+     }
+     if (changed) {
+       alternates = resolvedTypes.build();
+     }
+     return this;
+   }
++
++  /**
++   * Returns true if the type is an object type, or a union made up entirely of
++   * object, null, and/or void types, with at least one object alternate.
++   */
++  private static boolean isObjectLike(JSType type) {
++    if (!(type instanceof UnionType)) {
++      return type.isObject();
++    }
++
++    UnionType union = (UnionType) type;
++    boolean hasObject = false;
++    for (JSType alternate : union.alternates) {
++      if (alternate.isObject()) {
++        hasObject = true;
++      } else if (!alternate.isNullType() && !alternate.isVoidType()) {
++        return false;
++      }
++    }
++    return hasObject;
++  }
+ }

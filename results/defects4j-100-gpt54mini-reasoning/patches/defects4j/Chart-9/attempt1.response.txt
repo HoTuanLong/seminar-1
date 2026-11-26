@@ -1,0 +1,16 @@
+```diff
+--- a/source/org/jfree/data/time/TimeSeries.java
++++ b/source/org/jfree/data/time/TimeSeries.java
+@@ -940,6 +940,10 @@
+         if (endIndex < 0) {
+             emptyRange = true;
+         }
++        if (startIndex > endIndex) {
++            // the requested range contains no items in the series
++            emptyRange = true;
++        }
+         if (emptyRange) {
+             TimeSeries copy = (TimeSeries) super.clone();
+             copy.data = new java.util.ArrayList();
+             return copy;
+```

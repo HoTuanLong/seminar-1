@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java:638
+error: src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java: patch does not apply

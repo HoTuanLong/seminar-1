@@ -1,0 +1,5 @@
+ Container apr-b42229580142 Creating 
+ Container apr-b42229580142 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

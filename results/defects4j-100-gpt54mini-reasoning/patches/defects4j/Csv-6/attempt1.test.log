@@ -1,0 +1,5 @@
+ Container apr-3799cf61cef8 Creating 
+ Container apr-3799cf61cef8 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

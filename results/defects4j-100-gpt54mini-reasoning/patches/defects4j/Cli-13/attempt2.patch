@@ -1,0 +1,46 @@
+diff --git a/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java b/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
+index 6d2a0f4..b4f0d5e 100644
+--- a/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
++++ b/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
+@@ -141,10 +141,16 @@ public class WriteableCommandLineImpl
+     }
+ 
+     public boolean looksLikeOption(final String trigger) {
++        if (nameToOption.containsKey(trigger)) {
++            return true;
++        }
++
+         for (final Iterator i = prefixes.iterator(); i.hasNext();) {
+             final String prefix = (String) i.next();
+ 
+             if (trigger.startsWith(prefix)) {
+                 return true;
+             }
+         }
+ 
+         return false;
+     }
+diff --git a/src/java/org/apache/commons/cli2/option/ArgumentImpl.java b/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+index 2d5e1e8..63a6b64 100644
+--- a/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
++++ b/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+@@ -118,13 +118,11 @@ public class ArgumentImpl
+             final String allValuesQuoted = (String) arguments.next();
+             final String allValues = stripBoundaryQuotes(allValuesQuoted);
+ 
+             // should we ignore things that look like options?
+             if (allValuesQuoted.equals(consumeRemaining)) {
+-                // consume the marker token itself so it doesn't get revisited
+-                // by the outer parser loop and cause looping/incorrect parsing.
+-                arguments.remove();
+-
+                 while (arguments.hasNext() && (argumentCount < maximum)) {
+                     ++argumentCount;
+-                    commandLine.addValue(option, arguments.next());
++                    commandLine.addValue(option,
++                                         stripBoundaryQuotes((String) arguments.next()));
+                 }
+             }
+             // does it look like an option?
+             else if (commandLine.looksLikeOption(allValuesQuoted)) {
+                 arguments.previous();

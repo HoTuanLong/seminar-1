@@ -1,0 +1,48 @@
+```diff
+*** Begin Patch
+*** Update File: src/main/java/org/jsoup/nodes/Document.java
+@@
+     public Element head() {
+-        return findFirstElementByTagName("head", this);
++        Element htmlEl = findFirstElementByTagName("html", this);
++        if (htmlEl != null) {
++            Element head = findFirstElementByTagName("head", htmlEl);
++            if (head != null)
++                return head;
++            return null;
++        }
++        return findFirstElementByTagName("head", this);
+     }
+@@
+     public Element body() {
+-        return findFirstElementByTagName("body", this);
++        Element htmlEl = findFirstElementByTagName("html", this);
++        if (htmlEl != null) {
++            Element body = findFirstElementByTagName("body", htmlEl);
++            if (body != null)
++                return body;
++            return null;
++        }
++        return findFirstElementByTagName("body", this);
+     }
+@@
+     private Element findFirstElementByTagName(String tag, Node node) {
+         if (node.nodeName().equals(tag))
+             return (Element) node;
+         else {
+             for (Node child: node.childNodes) {
+@@
+         }
+         return null;
+     }
++
++    // direct child search only
++    private Element findFirstElementByTagName(String tag, Element element) {
++        for (Node child : element.childNodes) {
++            if (child.nodeName().equals(tag))
++                return (Element) child;
++        }
++        return null;
++    }
+*** End Patch
+```

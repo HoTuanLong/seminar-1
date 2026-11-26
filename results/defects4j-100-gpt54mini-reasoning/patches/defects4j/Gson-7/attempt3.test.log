@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: gson/src/main/java/com/google/gson/stream/JsonReader.java:469
+error: gson/src/main/java/com/google/gson/stream/JsonReader.java: patch does not apply

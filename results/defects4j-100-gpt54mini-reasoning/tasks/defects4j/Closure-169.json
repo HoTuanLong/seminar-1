@@ -1,0 +1,18 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Closure-169",
+  "strategy": "direct",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "modified source files not found: ['src/com/google/javascript/rhino/jstype/EquivalenceMethod.java']"
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Closure-169",
+  "strategy": "feedback",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "modified source files not found: ['src/com/google/javascript/rhino/jstype/EquivalenceMethod.java']"
+ }
+]

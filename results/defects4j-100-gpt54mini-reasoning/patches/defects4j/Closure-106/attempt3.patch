@@ -1,0 +1,82 @@
+diff --git a/src/com/google/javascript/jscomp/GlobalNamespace.java b/src/com/google/javascript/jscomp/GlobalNamespace.java
+index 8d6d8f3..d4d36d1 100644
+--- a/src/com/google/javascript/jscomp/GlobalNamespace.java
++++ b/src/com/google/javascript/jscomp/GlobalNamespace.java
+@@ -547,18 +547,43 @@ class GlobalNamespace {
+     private static JSDocInfo getDocInfoForDeclaration(Ref ref) {
+       if (ref.node != null) {
+         Node refParent = ref.node.getParent();
++        JSDocInfo info = null;
+         switch (refParent.getType()) {
+           case Token.FUNCTION:
+           case Token.ASSIGN:
+-            return refParent.getJSDocInfo();
++            info = refParent.getJSDocInfo();
++            break;
+           case Token.VAR:
+-            return ref.node == refParent.getFirstChild() ?
+-                refParent.getJSDocInfo() : ref.node.getJSDocInfo();
++            info = ref.node == refParent.getFirstChild() ?
++                refParent.getJSDocInfo() : ref.node.getJSDocInfo();
++            break;
++          default:
++            break;
++        }
++        if (info != null && !hasUsefulDocInfo(info)) {
++          return null;
+         }
++        return info;
+       }
+ 
+       return null;
+     }
++
++    /**
++     * Returns whether a JSDocInfo contains semantic information that should be
++     * preserved for namespace analysis.
++     */
++    private static boolean hasUsefulDocInfo(JSDocInfo info) {
++      return info.isConstructor() ||
++          info.isInterface() ||
++          info.hasType() ||
++          info.hasTypedefType() ||
++          info.hasEnumParameterType() ||
++          info.hasReturnType() ||
++          info.hasBaseType() ||
++          info.hasThisType() ||
++          info.getParameterCount() > 0 ||
++          info.isConstant() ||
++          info.isDeprecated() ||
++          info.isNoSideEffects() ||
++          info.isNoTypeCheck() ||
++          info.isHidden() ||
++          info.isExport() ||
++          info.isOverride() ||
++          info.isNoAlias();
++    }
+   }
+ 
+   // -------------------------------------------------------------------------
+diff --git a/src/com/google/javascript/rhino/JSDocInfoBuilder.java b/src/com/google/javascript/rhino/JSDocInfoBuilder.java
+index 7c1bc7f..4ef7c38 100644
+--- a/src/com/google/javascript/rhino/JSDocInfoBuilder.java
++++ b/src/com/google/javascript/rhino/JSDocInfoBuilder.java
+@@ -154,11 +154,12 @@ final public class JSDocInfoBuilder {
+   /**
+    * Records a block-level description.
+    *
+    * @return {@code true} if the description was recorded.
+    */
+   public boolean recordBlockDescription(String description) {
+-    if (parseDocumentation) {
+-    populated = true;
++    if (currentInfo.documentBlock(description)) {
++      populated = true;
++      return true;
+     }
+-    return currentInfo.documentBlock(description);
++    return false;
+   }
+ 
+   /**
+    * Records a visibility.

@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/NodeUtil.java:216
+error: src/com/google/javascript/jscomp/NodeUtil.java: patch does not apply

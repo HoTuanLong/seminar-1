@@ -1,0 +1,112 @@
+```diff
+--- a/src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
++++ b/src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
+@@ -49,46 +49,41 @@ public class ArArchiveInputStream extends ArchiveInputStream {
+      * @throws IOException
+      *             if the entry could not be read
+      */
+     public ArArchiveEntry getNextArEntry() throws IOException {
+-                    // hit EOF before previous entry was complete
+-                    // TODO: throw an exception instead?
+-
+         if (offset == 0) {
+             final byte[] expected = ArArchiveEntry.HEADER.getBytes();
+-            final byte[] realized = new byte[expected.length]; 
+-            final int read = read(realized);
+-            if (read != expected.length) {
+-                throw new IOException("failed to read header");
+-            }
+-            for (int i = 0; i < expected.length; i++) {
+-                if (expected[i] != realized[i]) {
+-                    throw new IOException("invalid header " + new String(realized));
+-                }
++            final byte[] realized = new byte[expected.length];
++            readFully(realized);
++            for (int i = 0; i < expected.length; i++) {
++                if (expected[i] != realized[i]) {
++                    throw new IOException("invalid header " + new String(realized));
++                }
+             }
+         }
+ 
+-                // hit eof
+-
+-        if (input.available() == 0) {
+-            return null;
+-        }
+-
+         if (offset % 2 != 0) {
+-            read();
++            if (read() == -1) {
++                return null;
++            }
+         }
+         final byte[] name = new byte[16];
+         final byte[] lastmodified = new byte[12];
+         final byte[] userid = new byte[6];
+         final byte[] groupid = new byte[6];
+         final byte[] filemode = new byte[8];
+         final byte[] length = new byte[10];
+ 
+-        read(name);
+-        read(lastmodified);
+-        read(userid);
+-        read(groupid);
+-        read(filemode);
+-        read(length);
++        final int firstNameByte = read();
++        if (firstNameByte == -1) {
++            return null;
++        }
++        name[0] = (byte) firstNameByte;
++        readFully(name, 1, name.length - 1);
++        readFully(lastmodified);
++        readFully(userid);
++        readFully(groupid);
++        readFully(filemode);
++        readFully(length);
+ 
+         {
+             final byte[] expected = ArArchiveEntry.TRAILER.getBytes();
+-            final byte[] realized = new byte[expected.length]; 
+-            final int read = read(realized);
+-            if (read != expected.length) {
+-                throw new IOException("failed to read entry header");
+-            }
++            final byte[] realized = new byte[expected.length];
++            readFully(realized);
+             for (int i = 0; i < expected.length; i++) {
+                 if (expected[i] != realized[i]) {
+                     throw new IOException("invalid entry header. not read the content?");
+@@ -122,7 +117,7 @@ public class ArArchiveInputStream extends ArchiveInputStream {
+ 
+     public int read() throws IOException {
+         final int ret = input.read();
+-        offset += (ret > 0 ? 1 : 0);
++        offset += (ret >= 0 ? 1 : 0);
+         return ret;
+     }
+ 
+@@ -135,6 +130,21 @@ public class ArArchiveInputStream extends ArchiveInputStream {
+         return ret;
+     }
+ 
++    private void readFully(final byte[] buffer) throws IOException {
++        readFully(buffer, 0, buffer.length);
++    }
++
++    private void readFully(final byte[] buffer, final int offset, final int length) throws IOException {
++        for (int i = 0; i < length; i++) {
++            final int value = read();
++            if (value == -1) {
++                throw new IOException("Unexpected EOF");
++            }
++            buffer[offset + i] = (byte) value;
++        }
++    }
++
+     public static boolean matches(byte[] signature, int length) {
+         // 3c21 7261 6863 0a3e
+ 
+*** End Patch
+```

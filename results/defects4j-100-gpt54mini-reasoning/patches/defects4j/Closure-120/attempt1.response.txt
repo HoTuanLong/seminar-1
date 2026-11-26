@@ -1,0 +1,48 @@
+diff --git a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+index 3df3e7d..6e0a8d8 100644
+--- a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
++++ b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+@@ -287,6 +287,10 @@ class ReferenceCollectingCallback implements ScopedCallback,
+       if (ref == null) {
+         return false;
+       }
++
++      if (isRecursiveFunctionScope(ref.getScope())) {
++        return false;
++      }
+ 
+       // Make sure this assignment is not in a loop.
+       for (BasicBlock block = ref.getBasicBlock();
+@@ -307,6 +311,31 @@ class ReferenceCollectingCallback implements ScopedCallback,
+       return assignment;
+     }
+ 
++    /**
++     * Returns whether the given scope corresponds to a recursive function.
++     *
++     * Conservative detection is sufficient here; if a function references its
++     * own name in its body, we treat it as recursive.
++     */
++    private boolean isRecursiveFunctionScope(Scope scope) {
++      if (scope == null) {
++        return false;
++      }
++
++      Node root = scope.getRootNode();
++      if (root == null || !root.isFunction()) {
++        return false;
++      }
++
++      Node functionName = root.getFirstChild();
++      if (functionName == null || !functionName.isName()) {
++        return false;
++      }
++
++      Var var = scope.getVar(functionName.getString());
++      ReferenceCollection refs = var == null ? null : referenceMap.get(var);
++      return refs != null && refs.isEscaped();
++    }
++
+     /**
+      * @return Whether the variable is never assigned a value.
+      */

@@ -1,0 +1,33 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+index 2e5f6bc..0d2f8d8 100644
+--- a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
++++ b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+@@ -141,12 +141,12 @@ public abstract class BaseSecantSolver
+         // Keep finding better approximations.
+         while (true) {
+             // Calculate the next approximation.
+-            //
+-            // For the classic Regula Falsi method, it is possible for the
+-            // approximation to become equal to one of the interval endpoints
+-            // and then remain unchanged forever. In that case the algorithm is
+-            // stuck and should fail fast instead of exhausting the evaluation
+-            // budget.
+-            if (method == Method.REGULA_FALSI && x1 == x0) {
+-                throw new ConvergenceException();
+-            }
+             final double x = x1 - ((f1 * (x1 - x0)) / (f1 - f0));
+             final double fx = computeObjectiveValue(x);
++
++            // The classic Regula Falsi method can get stuck when the newly
++            // computed approximation coincides with one of the interval
++            // endpoints without having found a root. In that case, further
++            // iterations will repeat the same value indefinitely, so fail
++            // fast rather than exhausting the evaluation budget.
++            if (method == Method.REGULA_FALSI && (x == x0 || x == x1)) {
++                throw new ConvergenceException();
++            }
+ 
+             // If the new approximation is the exact root, return it. Since
+             // this is not an under-approximation or an over-approximation,
+```

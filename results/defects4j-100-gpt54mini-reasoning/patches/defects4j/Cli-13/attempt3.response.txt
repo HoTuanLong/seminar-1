@@ -1,0 +1,50 @@
+```diff
+diff --git a/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java b/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
+index 6d2a0f4..7b5f6f1 100644
+--- a/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
++++ b/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
+@@ -141,10 +141,15 @@ public class WriteableCommandLineImpl
+     }
+ 
+     public boolean looksLikeOption(final String trigger) {
++        if (nameToOption.containsKey(trigger)) {
++            return true;
++        }
++
+         for (final Iterator i = prefixes.iterator(); i.hasNext();) {
+             final String prefix = (String) i.next();
+ 
+             if (trigger.startsWith(prefix)) {
+                 return true;
+             }
+         }
+ 
+         return false;
+     }
+diff --git a/src/java/org/apache/commons/cli2/option/ArgumentImpl.java b/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+index 2d5e1e8..3fbbf88 100644
+--- a/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
++++ b/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+@@ -118,13 +118,18 @@ public class ArgumentImpl
+             final String allValuesQuoted = (String) arguments.next();
+             final String allValues = stripBoundaryQuotes(allValuesQuoted);
+ 
+             // should we ignore things that look like options?
+             if (allValuesQuoted.equals(consumeRemaining)) {
++                arguments.remove();
++
+                 while (arguments.hasNext() && (argumentCount < maximum)) {
+                     ++argumentCount;
+-                    commandLine.addValue(option, arguments.next());
++                    commandLine.addValue(option,
++                                         stripBoundaryQuotes((String) arguments.next()));
+                 }
+             }
+             // does it look like an option?
+             else if (commandLine.looksLikeOption(allValuesQuoted)) {
+                 arguments.previous();
+ 
+                 break;
+             }
+*** End Patch
+```

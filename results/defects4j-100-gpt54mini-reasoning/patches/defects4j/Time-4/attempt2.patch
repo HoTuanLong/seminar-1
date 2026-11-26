@@ -1,0 +1,28 @@
+diff --git a/src/main/java/org/joda/time/Partial.java b/src/main/java/org/joda/time/Partial.java
+index 5c2a4d8..4be64b0 100644
+--- a/src/main/java/org/joda/time/Partial.java
++++ b/src/main/java/org/joda/time/Partial.java
+@@ -235,10 +235,20 @@ public final class Partial
+                     if (unitField.isSupported()) {
+                 for (; i < iTypes.length; i++) {
+                     DateTimeFieldType loopType = iTypes[i];
+                     DurationField loopUnitField = loopType.getDurationType().getField(iChronology);
+                     if (loopUnitField.isSupported()) {
+                         int compare = unitField.compareTo(loopUnitField);
+                         if (compare > 0) {
+                             break;
+                         } else if (compare == 0) {
+                             DurationField rangeField = fieldType.getRangeDurationType().getField(iChronology);
+                             DurationField loopRangeField = loopType.getRangeDurationType().getField(iChronology);
+-                            if (rangeField.compareTo(loopRangeField) > 0) {
++                            int rangeCompare = rangeField.compareTo(loopRangeField);
++                            if (rangeCompare > 0) {
+                                 break;
++                            } else if (rangeCompare == 0) {
++                                throw new IllegalArgumentException("Types array must not contain duplicate: " +
++                                        loopType.getName());
+                             }
+                         }
+                     }
+                 }
+             }

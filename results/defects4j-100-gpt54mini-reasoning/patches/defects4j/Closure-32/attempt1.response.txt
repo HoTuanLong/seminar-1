@@ -1,0 +1,44 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+index 7d7f1b5..b4a9f89 100644
+--- a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
++++ b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+@@ -638,7 +638,8 @@ public final class JsDocInfoParser {
+             state = State.SEARCHING_ANNOTATION;
+ 
+               // All tokens must be separated by a space.
+-
++          if (builder.length() > 0 &&
++              builder.charAt(builder.length() - 1) != '\n') {
+           if (token == JsDocToken.EOC ||
+               token == JsDocToken.EOF ||
+               // When we're capturing a license block, annotations
+@@ -658,7 +659,9 @@ public final class JsDocInfoParser {
+ 
+           if (builder.length() > 0) {
+             builder.append(' ');
+           }
++          }
++
+           builder.append(toString(token));
+ 
+           line = stream.getRemainingJSDocLine();
+@@ -720,7 +723,9 @@ public final class JsDocInfoParser {
+       switch (token) {
+         case ANNOTATION:
+         case EOC:
+-        case EOF:
++        case EOF:
+           return new ExtractionInfo(builder.toString().trim(), token);
+ 
+         case STAR:
+@@ -745,7 +750,8 @@ public final class JsDocInfoParser {
+ 
+         default:
+-          if (!ignoreStar && builder.length() > 0) {
++          if (!ignoreStar && builder.length() > 0 &&
++              builder.charAt(builder.length() - 1) != '\n') {
+             builder.append(' ');
+           }
+ 
+```

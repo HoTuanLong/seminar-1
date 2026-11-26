@@ -1,0 +1,41 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java b/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
+index 8f0f03b..2c8c4c5 100644
+--- a/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
++++ b/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
+@@ -26,6 +26,7 @@ import com.google.javascript.jscomp.DataFlowAnalysis.FlowState;
+ import com.google.javascript.jscomp.LiveVariablesAnalysis.LiveVariableLattice;
+ import com.google.javascript.jscomp.NodeTraversal.AbstractPostOrderCallback;
+ import com.google.javascript.jscomp.NodeTraversal.ScopedCallback;
++import com.google.javascript.rhino.jstype.TernaryValue;
+ import com.google.javascript.jscomp.Scope.Var;
+ import com.google.javascript.jscomp.graph.DiGraph.DiGraphNode;
+ import com.google.javascript.rhino.Node;
+@@ -223,6 +224,24 @@ class DeadAssignmentsElimination extends AbstractPostOrderCallback implements
+       Node n, Node exprRoot, String variable) {
+     while (n != exprRoot) {
+       VariableLiveness state = VariableLiveness.MAYBE_LIVE;
++
++      // Short-circuiting boolean operators may make later siblings unreachable.
++      // If the current expression's value is known to force short-circuiting,
++      // then we must not treat following siblings as potentially live.
++      switch (n.getParent().getType()) {
++        case Token.OR:
++          if (n == n.getParent().getFirstChild() &&
++              NodeUtil.getBooleanValue(n) == TernaryValue.TRUE) {
++            n = n.getParent();
++            continue;
++          }
++          break;
++        case Token.AND:
++          if (n == n.getParent().getFirstChild() &&
++              NodeUtil.getBooleanValue(n) == TernaryValue.FALSE) {
++            n = n.getParent();
++            continue;
++          }
++          break;
++      }
+       switch (n.getParent().getType()) {
+         case Token.OR:
+         case Token.AND:
+```

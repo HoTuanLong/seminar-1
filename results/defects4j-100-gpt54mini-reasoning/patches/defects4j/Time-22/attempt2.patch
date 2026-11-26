@@ -1,0 +1,13 @@
+--- a/src/main/java/org/joda/time/base/BasePeriod.java
++++ b/src/main/java/org/joda/time/base/BasePeriod.java
+@@ -164,7 +164,9 @@ public abstract class BasePeriod
+     protected BasePeriod(long duration, PeriodType type, Chronology chrono) {
+         super();
+         type = checkPeriodType(type);
+-        chrono = DateTimeUtils.getChronology(chrono);
++        // A duration is an absolute length of time and should not be
++        // affected by the chronology's time zone.
++        chrono = DateTimeUtils.getChronology(chrono).withUTC();
+         iType = type;
+         iValues = chrono.get(this, duration);
+     }

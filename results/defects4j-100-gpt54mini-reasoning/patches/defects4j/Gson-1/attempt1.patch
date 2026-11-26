@@ -1,0 +1,30 @@
+--- a/gson/src/main/java/com/google/gson/TypeInfoFactory.java
++++ b/gson/src/main/java/com/google/gson/TypeInfoFactory.java
+@@ -67,6 +67,7 @@
+       } else if (typeToEvaluate instanceof TypeVariable<?>) {
+       if (parentType instanceof ParameterizedType) {
+         // The class definition has the actual types used for the type variables.
++        // Find the matching actual type for the Type Variable used for the field.
+         // Find the matching actual type for the Type Variable used for the field.
+         // For example, class Foo<A> { A a; }
+         // new Foo<Integer>(); defines the actual type of A to be Integer.
+@@ -80,12 +81,12 @@
+         Type[] actualTypeArguments = objParameterizedType.getActualTypeArguments();
+         return actualTypeArguments[indexOfActualTypeArgument];
+ 
+-
++      }
+ 
+-      }
+-
+-      throw new UnsupportedOperationException("Expecting parameterized type, got " + parentType
+-          + ".\n Are you missing the use of TypeToken idiom?\n See "
++      // If the type variable cannot be resolved from a parameterized parent type, fall back to
++      // its erasure. This handles raw types, where the best available information is the first
++      // bound of the type variable (or Object for unbounded type variables).
++      return TypeUtils.toRawClass(((TypeVariable<?>) typeToEvaluate).getBounds()[0]);
++    throw new UnsupportedOperationException("Expecting parameterized type, got " + parentType
++          + ".\n Are you missing the use of TypeToken idiom?\n See "
+           + "http://sites.google.com/site/gson/gson-user-guide#TOC-Serializing-and-Deserializing-Gener");
+     } else if (typeToEvaluate instanceof WildcardType) {
+       WildcardType castedType = (WildcardType) typeToEvaluate;

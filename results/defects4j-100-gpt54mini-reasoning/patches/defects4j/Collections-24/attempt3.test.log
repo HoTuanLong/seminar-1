@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/org/apache/commons/collections4/collection/UnmodifiableBoundedCollection.java:46
+error: src/main/java/org/apache/commons/collections4/collection/UnmodifiableBoundedCollection.java: patch does not apply

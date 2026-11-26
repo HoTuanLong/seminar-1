@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "JxPath-12",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 56.12,
+  "input_tokens": 5893,
+  "output_tokens": 9513,
+  "patch_path": "patches/defects4j/JxPath-12/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "JxPath-12",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": null,
+  "tests_failed": 0,
+  "duration_seconds": 100.82,
+  "input_tokens": 19220,
+  "output_tokens": 14487,
+  "patch_path": "patches/defects4j/JxPath-12/attempt3.patch",
+  "reason": ""
+ }
+]

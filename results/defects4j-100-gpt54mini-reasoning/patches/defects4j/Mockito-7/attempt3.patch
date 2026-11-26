@@ -1,0 +1,30 @@
+diff --git a/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java b/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
+index 8cce0f4..9f1d1b2 100644
+--- a/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
++++ b/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
+@@ -404,7 +404,11 @@ public abstract class GenericMetadataSupport {
+                  * If type is a TypeVariable, then it is needed to gather data elsewhere. Usually TypeVariables are declared
+                  * on the class definition, such as such as List<E>.
+                  */
+-                return extractRawTypeOf(contextualActualTypeParameters.get(type));
++                Type actualType = contextualActualTypeParameters.get(type);
++                if (actualType == null) {
++                    return extractRawTypeOf(boundsOf((TypeVariable) type));
++                }
++                return extractRawTypeOf(actualType);
+             }
+             throw new MockitoException("Raw extraction not supported for : '" + type + "'");
+         }
+@@ -438,7 +442,11 @@ public abstract class GenericMetadataSupport {
+                 If type is a TypeVariable, then it is needed to gather data elsewhere. Usually TypeVariables are declared
+                 on the class definition, such as such as List<E>.
+                 */
+-                return extractActualBoundedTypeOf(contextualActualTypeParameters.get(type));
++                Type actualType = contextualActualTypeParameters.get(type);
++                if (actualType == null) {
++                    return boundsOf((TypeVariable) type);
++                }
++                return extractActualBoundedTypeOf(actualType);
+             }
+             if (type instanceof BoundedType) {
+                 Type actualFirstBound = extractActualBoundedTypeOf(((BoundedType) type).firstBound());

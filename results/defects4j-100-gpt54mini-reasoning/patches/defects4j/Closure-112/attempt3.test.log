@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/TypeInference.java:619
+error: src/com/google/javascript/jscomp/TypeInference.java: patch does not apply

@@ -1,0 +1,29 @@
+```diff
+--- a/src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java
+@@ -81,12 +81,20 @@
+             if (wildcard
+                 || testName.getName()
+                         .equals(DOMNodePointer.getLocalName(node))) {
+                 String nodeNS = DOMNodePointer.getNamespaceURI(node);
+-                return equalStrings(namespaceURI, nodeNS);
++                if (equalStrings(namespaceURI, nodeNS)) {
++                    return true;
++                }
++                /*
++                 * Some DOM implementations expose namespace declarations only
++                 * lexically, so the namespace URI may not be available even
++                 * though the element name carries a prefix. In that case, fall
++                 * back to comparing prefixes to allow prefixed XPath tests to
++                 * match such nodes.
++                 */
++                if (testPrefix != null && (namespaceURI == null || nodeNS == null)) {
++                    return equalStrings(testPrefix, DOMNodePointer.getPrefix(node));
++                }
++                return false;
+             }
+             return false;
+         }
+         if (test instanceof NodeTypeTest) {
+             int nodeType = node.getNodeType();
+```

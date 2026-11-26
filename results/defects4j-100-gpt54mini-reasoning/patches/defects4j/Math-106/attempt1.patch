@@ -1,0 +1,26 @@
+diff --git a/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java b/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
+index 7f1c4f2..2f9a3a1 100644
+--- a/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
++++ b/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
+@@ -111,8 +111,16 @@ public class ProperFractionFormat extends FractionFormat {
+      */
+     public Fraction parse(String source, ParsePosition pos) {
+         // try to parse improper fraction
++        int initialIndex = pos.getIndex();
+         Fraction ret = super.parse(source, pos);
+         if (ret != null) {
++            // Proper fractions do not allow negative signs in the numerator
++            // or denominator; only the whole part may be signed.  Reject
++            // improperly formatted fractions such as "-1/2" or "1/-2".
++            if (source.substring(initialIndex, pos.getIndex()).indexOf('-') >= 0) {
++                pos.setIndex(initialIndex);
++                return null;
++            }
+             return ret;
+         }
+         
+-        int initialIndex = pos.getIndex();
+-
+         // parse whitespace
+         parseAndIgnoreWhitespace(source, pos);
+ 

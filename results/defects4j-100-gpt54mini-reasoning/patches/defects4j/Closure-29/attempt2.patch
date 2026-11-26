@@ -1,0 +1,44 @@
+diff --git a/src/com/google/javascript/jscomp/InlineObjectLiterals.java b/src/com/google/javascript/jscomp/InlineObjectLiterals.java
+index 4c1b7e4..6a3f9ad 100644
+--- a/src/com/google/javascript/jscomp/InlineObjectLiterals.java
++++ b/src/com/google/javascript/jscomp/InlineObjectLiterals.java
+@@ -114,8 +114,22 @@ class InlineObjectLiterals implements CompilerPass {
+      */
+     private boolean isInlinableObject(List<Reference> refs) {
++      // Collect all property names that are ever defined on object literals
++      // assigned to this variable. If we later see a property access for a key
++      // that is never defined, then inlining would change prototype-chain
++      // lookup semantics (for example, x.c would become a direct reference to
++      // an inlined variable initialized to undefined).
++      Set<String> objectKeys = Sets.newHashSet();
++      for (Reference ref : refs) {
++        Node val = ref.getAssignedValue();
++        if (val != null && val.isObjectLit()) {
++          for (Node child = val.getFirstChild(); child != null;
++               child = child.getNext()) {
++            objectKeys.add(child.getString());
++          }
++        }
++      }
++
+       boolean ret = false;
+       for (Reference ref : refs) {
+         Node name = ref.getNode();
+         Node parent = ref.getParent();
+         Node gramps = ref.getGrandparent();
+@@ -134,6 +148,14 @@ class InlineObjectLiterals implements CompilerPass {
+           //
+           continue;
+         }
++
++        // Only inline properties that are actually defined on at least one of
++        // the object literals assigned to this variable.
++        String key = parent.getLastChild().getString();
++        if (!objectKeys.contains(key)) {
++          return false;
++        }
+ 
+         // Only rewrite VAR declarations or simple assignment statements
+         if (!isVarOrAssignExprLhs(name)) {
+            return false;
+         }

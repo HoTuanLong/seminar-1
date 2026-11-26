@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java:81
+error: src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java: patch does not apply

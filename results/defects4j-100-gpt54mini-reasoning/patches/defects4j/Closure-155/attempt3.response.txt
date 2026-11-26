@@ -1,0 +1,517 @@
+```diff
+diff --git a/a/src/com/google/javascript/jscomp/Scope.java b/b/src/com/google/javascript/jscomp/Scope.java
+index 1f7a3d7..f6a0dc1 100644
+--- a/a/src/com/google/javascript/jscomp/Scope.java
++++ b/b/src/com/google/javascript/jscomp/Scope.java
+@@ -121,6 +121,15 @@ public class Scope implements StaticScope<JSType> {
+       return NodeUtil.isFunctionExpression(getParentNode());
+     }
+ 
++    /**
++     * Returns whether this variable is a function parameter.
++     */
++    boolean isParameter() {
++      Node parentNode = getParentNode();
++      return parentNode != null && parentNode.getType() == Token.LP;
++    }
++
+     /**
+      * Gets the scope where this variable is declared.
+      */
+diff --git a/a/src/com/google/javascript/jscomp/InlineVariables.java b/b/src/com/google/javascript/jscomp/InlineVariables.java
+index c7d9e41..a4e9ca8 100644
+--- a/a/src/com/google/javascript/jscomp/InlineVariables.java
++++ b/b/src/com/google/javascript/jscomp/InlineVariables.java
+@@ -223,6 +223,16 @@ class InlineVariables implements CompilerPass {
+         if (canInline(declaration, init, reference)) {
+           inline(v, declaration, init, reference);
+           staleVars.add(v);
+@@ -289,6 +299,17 @@ class InlineVariables implements CompilerPass {
+       }
+     }
+ 
++    /**
++     * Returns whether an alias to a parameter can be inlined across a mutation
++     * of the arguments object.
++     */
++    private boolean isUnsafeParameterAlias(
++        Reference initialization, Reference reference) {
++      Node value = initialization.getAssignedValue();
++      if (value == null || value.getType() != Token.NAME) {
++        return false;
++      }
++
++      Scope sourceScope = initialization.getScope();
++      Var sourceVar = sourceScope.getVar(value.getString());
++      if (sourceVar == null || !sourceVar.isParameter() ||
++          sourceVar.getScope() != sourceScope) {
++        return false;
++      }
++
++      Iterator<Node> it;
++      if (initialization.getParent().getType() == Token.VAR) {
++        it = NodeIterators.LocalVarMotion.forVar(
++            initialization.getNameNode(),     // NAME
++            initialization.getParent(),       // VAR
++            initialization.getGrandparent()); // VAR container
++      } else if (initialization.getParent().getType() == Token.ASSIGN) {
++        Preconditions.checkState(
++            initialization.getGrandparent().getType() == Token.EXPR_RESULT);
++        it = NodeIterators.LocalVarMotion.forAssign(
++            initialization.getNameNode(),     // NAME
++            initialization.getParent(),       // ASSIGN
++            initialization.getGrandparent(),  // EXPR_RESULT
++            initialization.getGrandparent().getParent()); // EXPR container
++      } else {
++        throw new IllegalStateException("Unexpected initialization parent " +
++            initialization.getParent().toStringTree());
++      }
++
++      Node targetName = reference.getNameNode();
++      while (it.hasNext()) {
++        Node curNode = it.next();
++        if (isArgumentsMutation(curNode)) {
++          return true;
++        }
++        if (curNode == targetName) {
++          return false;
++        }
++      }
++
++      return false;
++    }
++
++    /**
++     * Returns whether any reference in the collection would be unsafe to inline
++     * because it crosses a mutation of the arguments object.
++     */
++    private boolean isUnsafeParameterAlias(ReferenceCollection refInfo) {
++      Reference init = refInfo.getInitializingReference();
++      if (init == null) {
++        return false;
++      }
++
++      for (int i = 1; i < refInfo.references.size(); i++) {
++        if (isUnsafeParameterAlias(init, refInfo.references.get(i))) {
++          return true;
++        }
++      }
++
++      return false;
++    }
++
++    /**
++     * Returns whether the given node mutates the arguments object.
++     */
++    private boolean isArgumentsMutation(Node n) {
++      if (n == null) {
++        return false;
++      }
++
++      switch (n.getType()) {
++        case Token.EXPR_RESULT:
++          return isArgumentsMutation(n.getFirstChild());
++
++        case Token.ASSIGN:
++        case Token.INC:
++        case Token.DEC:
++          return isArgumentsMutationTarget(n.getFirstChild());
++
++        default:
++          return false;
++      }
++    }
++
++    /**
++     * Returns whether the given node is the target of a mutation of the
++     * arguments object.
++     */
++    private boolean isArgumentsMutationTarget(Node n) {
++      while (n != null) {
++        if (n.getType() == Token.NAME) {
++          return "arguments".equals(n.getString());
++        } else if (n.getType() == Token.GETELEM ||
++            n.getType() == Token.GETPROP) {
++          n = n.getFirstChild();
++        } else {
++          return false;
++        }
++      }
++      return false;
++    }
++
+     /**
+      * If there are any variable references in the given node tree, blacklist
+      * them to prevent the pass from trying to inline the variable.
+@@ -356,6 +377,11 @@ class InlineVariables implements CompilerPass {
+       Node value = initialization.getAssignedValue();
+       Preconditions.checkState(value != null);
+       // Check for function declarations before the value is moved in the AST.
+       boolean isFunctionDeclaration = NodeUtil.isFunctionDeclaration(value);
++
++      if (isUnsafeParameterAlias(initialization, reference)) {
++        return false;
++      }
+ 
+       inlineValue(v, reference, value.detachFromParent());
+       if (declaration != init) {
+@@ -373,6 +399,10 @@ class InlineVariables implements CompilerPass {
+       }
+     }
+ 
++    private boolean canMoveModerately(
++        Reference initialization,
++        Reference reference) {
++      // Check if declaration can be inlined without passing
++      // any side-effect causing nodes.
++      Iterator<Node> it;
++      if (initialization.getParent().getType() == Token.VAR) {
++        it = NodeIterators.LocalVarMotion.forVar(
++            initialization.getNameNode(),     // NAME
++            initialization.getParent(),       // VAR
++            initialization.getGrandparent()); // VAR container
++      } else if (initialization.getParent().getType() == Token.ASSIGN) {
++        Preconditions.checkState(
++            initialization.getGrandparent().getType() == Token.EXPR_RESULT);
++        it = NodeIterators.LocalVarMotion.forAssign(
++            initialization.getNameNode(),     // NAME
++            initialization.getParent(),       // ASSIGN
++            initialization.getGrandparent(),  // EXPR_RESULT
++            initialization.getGrandparent().getParent()); // EXPR container
++      } else {
++        throw new IllegalStateException("Unexpected initialization parent " +
++            initialization.getParent().toStringTree());
++      }
++      Node targetName = reference.getNameNode();
++      while (it.hasNext()) {
++        Node curNode = it.next();
++        if (curNode == targetName) {
++          return true;
++        }
++      }
++
++      return false;
++    }
++
+     /**
+      * Inline an immutable variable into all of its references.
+      */
+@@ -458,35 +488,6 @@ class InlineVariables implements CompilerPass {
+       return false;
+     }
+ 
+-    /**
+-     * If there are any variable references in the given node tree, blacklist
+-     * them to prevent the pass from trying to inline the variable.
+-     */
+-    private void blacklistVarReferencesInTree(Node root, Scope scope) {
+-      for (Node c = root.getFirstChild(); c != null; c = c.getNext()) {
+-        blacklistVarReferencesInTree(c, scope);
+-      }
+-
+-      if (root.getType() == Token.NAME) {
+-        staleVars.add(scope.getVar(root.getString()));
+-      }
+-    }
+-
+-    /**
+-     * Whether the given variable is forbidden from being inlined.
+-     */
+-    private boolean isVarInlineForbidden(Var var) {
+-      // A variable may not be inlined if:
+-      // 1) The variable is exported,
+-      // 2) A reference to the variable has been inlined. We're downstream
+-      //    of the mechanism that creates variable references, so we don't
+-      //    have a good way to update the reference. Just punt on it.
+-      // 3) Don't inline the special RENAME_PROPERTY_FUNCTION_NAME
+-      return compiler.getCodingConvention().isExported(var.name)
+-          || RenameProperties.RENAME_PROPERTY_FUNCTION_NAME.equals(var.name)
+-          || staleVars.contains(var);
+-    }
+-
+-    /**
+-     * Do the actual work of inlining a single declaration into a single
+-     * reference.
+-     */
+-    private void inline(Var v, Reference declaration,
+-                        Reference init, Reference reference) {
+-      Node value = init.getAssignedValue();
+-      Preconditions.checkState(value != null);
+-      // Check for function declarations before the value is moved in the AST.
+-      boolean isFunctionDeclaration = NodeUtil.isFunctionDeclaration(value);
+-
+-      inlineValue(v, reference, value.detachFromParent());
+-      if (declaration != init) {
+-        Node expressRoot = init.getGrandparent();
+-        Preconditions.checkState(expressRoot.getType() == Token.EXPR_RESULT);
+-        NodeUtil.removeChild(expressRoot.getParent(), expressRoot);
+-      }
+-
+-      // Function declarations have already been removed.
+-      if (!isFunctionDeclaration) {
+-        removeDeclaration(declaration);
+-      } else {
+-        compiler.reportCodeChange();
+-      }
+-    }
+-
+     /**
+      * Inline an immutable variable into all of its references.
+      */
+@@ -552,31 +553,6 @@ class InlineVariables implements CompilerPass {
+       return false;
+     }
+ 
+-    /**
+-     * If there are any variable references in the given node tree, blacklist
+-     * them to prevent the pass from trying to inline the variable.
+-     */
+-    private void blacklistVarReferencesInTree(Node root, Scope scope) {
+-      for (Node c = root.getFirstChild(); c != null; c = c.getNext()) {
+-        blacklistVarReferencesInTree(c, scope);
+-      }
+-
+-      if (root.getType() == Token.NAME) {
+-        staleVars.add(scope.getVar(root.getString()));
+-      }
+-    }
+-
+-    /**
+-     * Whether the given variable is forbidden from being inlined.
+-     */
+-    private boolean isVarInlineForbidden(Var var) {
+-      // A variable may not be inlined if:
+-      // 1) The variable is exported,
+-      // 2) A reference to the variable has been inlined. We're downstream
+-      //    of the mechanism that creates variable references, so we don't
+-      //    have a good way to update the reference. Just punt on it.
+-      // 3) Don't inline the special RENAME_PROPERTY_FUNCTION_NAME
+-      return compiler.getCodingConvention().isExported(var.name)
+-          || RenameProperties.RENAME_PROPERTY_FUNCTION_NAME.equals(var.name)
+-          || staleVars.contains(var);
+-    }
+-
+-    /**
+-     * Do the actual work of inlining a single declaration into a single
+-     * reference.
+-     */
+-    private void inline(Var v, Reference declaration,
+-                        Reference init, Reference reference) {
+-      Node value = init.getAssignedValue();
+-      Preconditions.checkState(value != null);
+-      // Check for function declarations before the value is moved in the AST.
+-      boolean isFunctionDeclaration = NodeUtil.isFunctionDeclaration(value);
+-
+-      inlineValue(v, reference, value.detachFromParent());
+-      if (declaration != init) {
+-        Node expressRoot = init.getGrandparent();
+-        Preconditions.checkState(expressRoot.getType() == Token.EXPR_RESULT);
+-        NodeUtil.removeChild(expressRoot.getParent(), expressRoot);
+-      }
+-
+-      // Function declarations have already been removed.
+-      if (!isFunctionDeclaration) {
+-        removeDeclaration(declaration);
+-      } else {
+-        compiler.reportCodeChange();
+-      }
+-    }
+-
+     /**
+      * Inline an immutable variable into all of its references.
+      */
+@@ -634,6 +610,35 @@ class InlineVariables implements CompilerPass {
+       return false;
+     }
+ 
++    /**
++     * If there are any variable references in the given node tree, blacklist
++     * them to prevent the pass from trying to inline the variable.
++     */
++    private void blacklistVarReferencesInTree(Node root, Scope scope) {
++      for (Node c = root.getFirstChild(); c != null; c = c.getNext()) {
++        blacklistVarReferencesInTree(c, scope);
++      }
++
++      if (root.getType() == Token.NAME) {
++        staleVars.add(scope.getVar(root.getString()));
++      }
++    }
++
++    /**
++     * Whether the given variable is forbidden from being inlined.
++     */
++    private boolean isVarInlineForbidden(Var var) {
++      // A variable may not be inlined if:
++      // 1) The variable is exported,
++      // 2) A reference to the variable has been inlined. We're downstream
++      //    of the mechanism that creates variable references, so we don't
++      //    have a good way to update the reference. Just punt on it.
++      // 3) Don't inline the special RENAME_PROPERTY_FUNCTION_NAME
++      return compiler.getCodingConvention().isExported(var.name)
++          || RenameProperties.RENAME_PROPERTY_FUNCTION_NAME.equals(var.name)
++          || staleVars.contains(var);
++    }
++
++    /**
++     * Do the actual work of inlining a single declaration into a single
++     * reference.
++     */
++    private void inline(Var v, Reference declaration,
++                        Reference init, Reference reference) {
++      Node value = init.getAssignedValue();
++      Preconditions.checkState(value != null);
++      // Check for function declarations before the value is moved in the AST.
++      boolean isFunctionDeclaration = NodeUtil.isFunctionDeclaration(value);
++
++      inlineValue(v, reference, value.detachFromParent());
++      if (declaration != init) {
++        Node expressRoot = init.getGrandparent();
++        Preconditions.checkState(expressRoot.getType() == Token.EXPR_RESULT);
++        NodeUtil.removeChild(expressRoot.getParent(), expressRoot);
++      }
++
++      // Function declarations have already been removed.
++      if (!isFunctionDeclaration) {
++        removeDeclaration(declaration);
++      } else {
++        compiler.reportCodeChange();
++      }
++    }
++
+     /**
+      * Remove the given VAR declaration.
+      */
+@@ -711,36 +716,6 @@ class InlineVariables implements CompilerPass {
+       return false;
+     }
+ 
+-    /**
+-     * If there are any variable references in the given node tree, blacklist
+-     * them to prevent the pass from trying to inline the variable.
+-     */
+-    private void blacklistVarReferencesInTree(Node root, Scope scope) {
+-      for (Node c = root.getFirstChild(); c != null; c = c.getNext()) {
+-        blacklistVarReferencesInTree(c, scope);
+-      }
+-
+-      if (root.getType() == Token.NAME) {
+-        staleVars.add(scope.getVar(root.getString()));
+-      }
+-    }
+-
+-    /**
+-     * Whether the given variable is forbidden from being inlined.
+-     */
+-    private boolean isVarInlineForbidden(Var var) {
+-      // A variable may not be inlined if:
+-      // 1) The variable is exported,
+-      // 2) A reference to the variable has been inlined. We're downstream
+-      //    of the mechanism that creates variable references, so we don't
+-      //    have a good way to update the reference. Just punt on it.
+-      // 3) Don't inline the special RENAME_PROPERTY_FUNCTION_NAME
+-      return compiler.getCodingConvention().isExported(var.name)
+-          || RenameProperties.RENAME_PROPERTY_FUNCTION_NAME.equals(var.name)
+-          || staleVars.contains(var);
+-    }
+-
+-    /**
+-     * Do the actual work of inlining a single declaration into a single
+-     * reference.
+-     */
+-    private void inline(Var v, Reference declaration,
+-                        Reference init, Reference reference) {
+-      Node value = init.getAssignedValue();
+-      Preconditions.checkState(value != null);
+-      // Check for function declarations before the value is moved in the AST.
+-      boolean isFunctionDeclaration = NodeUtil.isFunctionDeclaration(value);
+-
+-      inlineValue(v, reference, value.detachFromParent());
+-      if (declaration != init) {
+-        Node expressRoot = init.getGrandparent();
+-        Preconditions.checkState(expressRoot.getType() == Token.EXPR_RESULT);
+-        NodeUtil.removeChild(expressRoot.getParent(), expressRoot);
+-      }
+-
+-      // Function declarations have already been removed.
+-      if (!isFunctionDeclaration) {
+-        removeDeclaration(declaration);
+-      } else {
+-        compiler.reportCodeChange();
+-      }
+-    }
+-
+     /**
+      * Inline an immutable variable into all of its references.
+      */
+@@ -798,6 +773,35 @@ class InlineVariables implements CompilerPass {
+       return false;
+     }
+ 
++    /**
++     * If there are any variable references in the given node tree, blacklist
++     * them to prevent the pass from trying to inline the variable.
++     */
++    private void blacklistVarReferencesInTree(Node root, Scope scope) {
++      for (Node c = root.getFirstChild(); c != null; c = c.getNext()) {
++        blacklistVarReferencesInTree(c, scope);
++      }
++
++      if (root.getType() == Token.NAME) {
++        staleVars.add(scope.getVar(root.getString()));
++      }
++    }
++
++    /**
++     * Whether the given variable is forbidden from being inlined.
++     */
++    private boolean isVarInlineForbidden(Var var) {
++      // A variable may not be inlined if:
++      // 1) The variable is exported,
++      // 2) A reference to the variable has been inlined. We're downstream
++      //    of the mechanism that creates variable references, so we don't
++      //    have a good way to update the reference. Just punt on it.
++      // 3) Don't inline the special RENAME_PROPERTY_FUNCTION_NAME
++      return compiler.getCodingConvention().isExported(var.name)
++          || RenameProperties.RENAME_PROPERTY_FUNCTION_NAME.equals(var.name)
++          || staleVars.contains(var);
++    }
++
++    /**
++     * Do the actual work of inlining a single declaration into a single
++     * reference.
++     */
++    private void inline(Var v, Reference declaration,
++                        Reference init, Reference reference) {
++      Node value = init.getAssignedValue();
++      Preconditions.checkState(value != null);
++      // Check for function declarations before the value is moved in the AST.
++      boolean isFunctionDeclaration = NodeUtil.isFunctionDeclaration(value);
++
++      inlineValue(v, reference, value.detachFromParent());
++      if (declaration != init) {
++        Node expressRoot = init.getGrandparent();
++        Preconditions.checkState(expressRoot.getType() == Token.EXPR_RESULT);
++        NodeUtil.removeChild(expressRoot.getParent(), expressRoot);
++      }
++
++      // Function declarations have already been removed.
++      if (!isFunctionDeclaration) {
++        removeDeclaration(declaration);
++      } else {
++        compiler.reportCodeChange();
++      }
++    }
++
+     /**
+      * Remove the given VAR declaration.
+      */
+@@ -868,6 +872,8 @@ class InlineVariables implements CompilerPass {
+       return false;
+     }
+ 
++    }
++
+   }
+ }
+```

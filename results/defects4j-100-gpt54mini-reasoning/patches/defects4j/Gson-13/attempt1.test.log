@@ -1,0 +1,5 @@
+ Container apr-9f19f1f88bf3 Creating 
+ Container apr-9f19f1f88bf3 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

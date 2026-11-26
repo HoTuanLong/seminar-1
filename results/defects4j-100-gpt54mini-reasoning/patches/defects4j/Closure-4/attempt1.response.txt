@@ -1,0 +1,18 @@
+```diff
+diff --git a/src/com/google/javascript/rhino/jstype/NamedType.java b/src/com/google/javascript/rhino/jstype/NamedType.java
+index 1b7c8c1..c8f6c4d 100644
+--- a/src/com/google/javascript/rhino/jstype/NamedType.java
++++ b/src/com/google/javascript/rhino/jstype/NamedType.java
+@@ -240,10 +240,10 @@ class NamedType extends ProxyObjectType {
+   JSType getTypedefType(ErrorReporter t, StaticSlot<JSType> slot, String name) {
+     JSType type = slot.getType();
+     if (type != null) {
+       return type;
+     }
+-    handleUnresolvedType(t, true);
+     return null;
+   }
+ 
+   @Override
+   public boolean setValidator(Predicate<JSType> validator) {
+```

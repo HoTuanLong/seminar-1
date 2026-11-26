@@ -1,0 +1,27 @@
+```diff
+--- a/src/main/java/org/apache/commons/math/optimization/MultiStartUnivariateRealOptimizer.java
++++ b/src/main/java/org/apache/commons/math/optimization/MultiStartUnivariateRealOptimizer.java
+@@ -69,12 +69,18 @@ public class MultiStartUnivariateRealOptimizer implements UnivariateRealOptimizer
+ 
+     /** {@inheritDoc} */
+     public double getFunctionValue() {
+-        return optimizer.getFunctionValue();
++        if (optima == null) {
++            return optimizer.getFunctionValue();
++        }
++        return optimaValues[0];
+     }
+ 
+     /** {@inheritDoc} */
+     public double getResult() {
+-        return optimizer.getResult();
++        if (optima == null) {
++            return optimizer.getResult();
++        }
++        return optima[0];
+     }
+ 
+     /** {@inheritDoc} */
+     public double getAbsoluteAccuracy() {
+         return optimizer.getAbsoluteAccuracy();
+```

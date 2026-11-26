@@ -1,0 +1,5 @@
+ Container apr-d77cabdc2dfc Creating 
+ Container apr-d77cabdc2dfc Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

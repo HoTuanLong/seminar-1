@@ -1,0 +1,5 @@
+ Container apr-ab87b09a2136 Creating 
+ Container apr-ab87b09a2136 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

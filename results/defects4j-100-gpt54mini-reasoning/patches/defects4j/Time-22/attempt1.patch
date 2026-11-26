@@ -1,0 +1,12 @@
+--- a/src/main/java/org/joda/time/base/BasePeriod.java
++++ b/src/main/java/org/joda/time/base/BasePeriod.java
+@@ -372,7 +372,7 @@ public abstract class BasePeriod
+                  if (index == -1) {
+                      throw new IllegalArgumentException(
+                          "Period does not support field '" + type.getName() + "'");
+                  } else {
+-                     values[index] = FieldUtils.safeAdd(getValue(index), value);
++                     values[index] = FieldUtils.safeAdd(values[index], value);
+                  }
+              }
+          }

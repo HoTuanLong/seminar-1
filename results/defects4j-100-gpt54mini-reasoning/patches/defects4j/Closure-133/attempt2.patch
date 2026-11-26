@@ -1,0 +1,41 @@
+diff --git a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+index 9d1a7f1..2b6fd67 100644
+--- a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
++++ b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+@@ -228,9 +228,17 @@ public final class JsDocInfoParser {
+             String annotationName = stream.getString();
+             Annotation annotation = annotationNames.get(annotationName);
+             if (annotation == null) {
+-              parser.addParserWarning("msg.bad.jsdoc.tag", annotationName,
+-                  stream.getLineno(), stream.getCharno());
++              // Some malformed annotations are actually plain text that starts
++              // with "@ " (for example in text-extents tests). Do not warn on
++              // those, since they should be treated like ordinary text.
++              if (annotationName.length() == 0 ||
++                  Character.isWhitespace(annotationName.charAt(0))) {
++                token = eatTokensUntilEOL();
++                continue retry;
++              }
++
++              parser.addParserWarning("msg.bad.jsdoc.tag", annotationName,
++                  stream.getLineno(), stream.getCharno());
+             } else {
+               // Mark the beginning of the annotation.
+               jsdocBuilder.markAnnotation(annotationName, lineno, charno);
+@@ -1497,8 +1505,13 @@ public final class JsDocInfoParser {
+             int endLineno = stream.getLineno();
+             int endCharno = stream.getCharno();
+ 
+             if (multilineText.length() > 0) {
+-              jsdocBuilder.markText(multilineText, startLineno, startCharno,
+-                  endLineno, endCharno);
++              // In some cases the tokenizer can report an end position that
++              // precedes the computed start position on the same line.
++              // Clamp the end position so we never record an invalid range.
++              if (endLineno == startLineno && endCharno < startCharno) {
++                endCharno = startCharno;
++              }
++              jsdocBuilder.markText(multilineText, startLineno, startCharno, endLineno, endCharno);
+             }
+ 
+             return new ExtractionInfo(multilineText, token);

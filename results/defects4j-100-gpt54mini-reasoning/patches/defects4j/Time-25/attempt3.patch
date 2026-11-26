@@ -1,0 +1,129 @@
+--- a/src/main/java/org/joda/time/DateTimeZone.java
++++ b/src/main/java/org/joda/time/DateTimeZone.java
+@@ -503,12 +503,13 @@
+      * @throws ArithmeticException if the result overflows a long
+      * @throws IllegalArgumentException if the zone has no equivalent local time
+      * @since 2.0
+      */
+     public long convertLocalToUTC(long instantLocal, boolean strict, long originalInstantUTC) {
+         int offsetOriginal = getOffset(originalInstantUTC);
+         long instantUTC = instantLocal - offsetOriginal;
+         int offsetLocalFromOriginal = getOffset(instantUTC);
+         if (offsetLocalFromOriginal == offsetOriginal) {
+             return instantUTC;
+         }
+         return convertLocalToUTC(instantLocal, strict);
+@@ -522,39 +523,22 @@
+      * @throws ArithmeticException if the result overflows a long
+      * @throws IllegalArgumentException if the zone has no equivalent local time
+      * @since 1.5
+      */
+     public long convertLocalToUTC(long instantLocal, boolean strict) {
+-        // get the offset at instantLocal (first estimate)
+-        int offsetLocal = getOffset(instantLocal);
+-        // adjust instantLocal using the estimate and recalc the offset
+-        int offset = getOffset(instantLocal - offsetLocal);
+-        // if the offsets differ, we must be near a DST boundary
+-        if (offsetLocal != offset) {
+-            // if strict then always check if in DST gap
+-            // otherwise only check if zone in Western hemisphere (as the
+-            // value of offset is already correct for Eastern hemisphere)
+-            if (strict || offsetLocal < 0) {
+-                // determine if we are in the DST gap
+-                long nextLocal = nextTransition(instantLocal - offsetLocal);
+-                if (nextLocal == (instantLocal - offsetLocal)) {
+-                    nextLocal = Long.MAX_VALUE;
+-                }
+-                long nextAdjusted = nextTransition(instantLocal - offset);
+-                if (nextAdjusted == (instantLocal - offset)) {
+-                    nextAdjusted = Long.MAX_VALUE;
+-                }
+-                if (nextLocal != nextAdjusted) {
+-                    // yes we are in the DST gap
+-                    if (strict) {
+-                        // DST gap is not acceptable
+-                        throw new IllegalArgumentException("Illegal instant due to time zone offset transition: " +
+-                                DateTimeFormat.forPattern("yyyy-MM-dd'T'HH:mm:ss.SSS").print(new Instant(instantLocal)) +
+-                                " (" + getID() + ")");
+-                    } else {
+-                        // DST gap is acceptable, but for the Western hemisphere
+-                        // the offset is wrong and will result in local times
+-                        // before the cutover so use the offsetLocal instead
+-                        offset = offsetLocal;
+-                    }
++        if (strict) {
++            // determine if we are in the DST gap
++            int offsetLocal = getOffset(instantLocal);
++            int offset = getOffset(instantLocal - offsetLocal);
++            if (offsetLocal != offset) {
++                long nextLocal = nextTransition(instantLocal - offsetLocal);
++                if (nextLocal == (instantLocal - offsetLocal)) {
++                    nextLocal = Long.MAX_VALUE;
++                }
++                long nextAdjusted = nextTransition(instantLocal - offset);
++                if (nextAdjusted == (instantLocal - offset)) {
++                    nextAdjusted = Long.MAX_VALUE;
++                }
++                if (nextLocal != nextAdjusted) {
++                    throw new IllegalArgumentException("Illegal instant due to time zone offset transition: " +
++                            DateTimeFormat.forPattern("yyyy-MM-dd'T'HH:mm:ss.SSS").print(new Instant(instantLocal)) +
++                            " (" + getID() + ")");
+                 }
+             }
+         }
++        int offset = getOffsetFromLocal(instantLocal);
+         // check for overflow
+         long instantUTC = instantLocal - offset;
+         // If there is a sign change, but the two values have different signs...
+         if ((instantLocal ^ instantUTC) < 0 && (instantLocal ^ offset) < 0) {
+             throw new ArithmeticException("Subtracting time zone offset caused overflow");
+@@ -598,22 +582,39 @@
+      * @param instantLocal  the millisecond instant, relative to this time zone, to get the offset for
+      * @return the millisecond offset to subtract from local time to get UTC time
+      */
+     public int getOffsetFromLocal(long instantLocal) {
+         // get the offset at instantLocal (first estimate)
+         final int offsetLocal = getOffset(instantLocal);
+         // adjust instantLocal using the estimate and recalc the offset
+         final long instantAdjusted = instantLocal - offsetLocal;
+         final int offsetAdjusted = getOffset(instantAdjusted);
+         // if the offsets differ, we must be near a DST boundary
+         if (offsetLocal != offsetAdjusted) {
+             // we need to ensure that time is always after the DST gap
+             // this happens naturally for positive offsets, but not for negative
+             if ((offsetLocal - offsetAdjusted) < 0) {
+                 // if we just return offsetAdjusted then the time is pushed
+                 // back before the transition, whereas it should be
+                 // on or after the transition
+                 long nextLocal = nextTransition(instantAdjusted);
+                 long nextAdjusted = nextTransition(instantLocal - offsetAdjusted);
+                 if (nextLocal != nextAdjusted) {
+                     return offsetLocal;
+                 }
+             }
++            // In overlaps, favour the earlier instant by choosing the larger
++            // offset. This also handles eastern hemisphere transitions where
++            // the first estimate can land on the later side of the overlap.
++            return Math.max(offsetLocal, offsetAdjusted);
++        }
++
++        // The two offsets can still be equal during an overlap if the first
++        // estimate lands on the later side. Check the previous transition and
++        // prefer the larger offset when the local instant is in the overlap.
++        long previous = previousTransition(instantAdjusted);
++        if (previous < instantAdjusted) {
++            int offsetBefore = getOffset(previous - 1);
++            int offsetAfter = getOffset(previous + 1);
++            if (offsetBefore > offsetAfter) {
++                long localBefore = previous + offsetBefore;
++                long localAfter = previous + offsetAfter;
++                if (instantLocal >= localAfter && instantLocal < localBefore) {
++                    return offsetBefore;
++                }
++            }
+         }
+         return offsetAdjusted;
+     }
+ 
+     /**
+      * Converts a standard UTC instant to a local instant with the same

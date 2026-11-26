@@ -1,0 +1,24 @@
+```diff
+diff --git a/gson/src/main/java/com/google/gson/stream/JsonReader.java b/gson/src/main/java/com/google/gson/stream/JsonReader.java
+index 1c1a8d8..5b2f1be 100644
+--- a/gson/src/main/java/com/google/gson/stream/JsonReader.java
++++ b/gson/src/main/java/com/google/gson/stream/JsonReader.java
+@@ -469,7 +469,7 @@ public class JsonReader implements Closeable {
+     if (p == PEEKED_NUMBER) {
+       peekedString = new String(buffer, pos, peekedNumberLength);
+       pos += peekedNumberLength;
+-    } else if (p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED) {
++    } else if (p == PEEKED_UNQUOTED || p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED) {
+       peekedString = nextQuotedValue(p == PEEKED_SINGLE_QUOTED ? '\'' : '"');
+       try {
+         long result = Long.parseLong(peekedString);
+@@ -614,7 +614,7 @@ public class JsonReader implements Closeable {
+     if (p == PEEKED_NUMBER) {
+       peekedString = new String(buffer, pos, peekedNumberLength);
+       pos += peekedNumberLength;
+-    } else if (p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED) {
++    } else if (p == PEEKED_UNQUOTED || p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED) {
+         peekedString = nextQuotedValue(p == PEEKED_SINGLE_QUOTED ? '\'' : '"');
+       try {
+         result = Integer.parseInt(peekedString);
+```

@@ -1,0 +1,43 @@
+```diff
+diff --git a/src/main/java/org/jsoup/nodes/Document.java b/src/main/java/org/jsoup/nodes/Document.java
+index 8d8c3a4..d7f6b63 100644
+--- a/src/main/java/org/jsoup/nodes/Document.java
++++ b/src/main/java/org/jsoup/nodes/Document.java
+@@ -35,7 +35,7 @@ public class Document extends Element {
+      * Accessor to the document's {@code head} element.
+      * @return {@code head}
+      */
+     public Element head() {
+-        return findFirstElementByTagName("head", this);
++        return findFirstElementByTagName("head", htmlEl());
+     }
+ 
+     /**
+@@ -44,7 +44,7 @@ public class Document extends Element {
+      * Accessor to the document's {@code body} element.
+      * @return {@code body}
+      */
+     public Element body() {
+-        return findFirstElementByTagName("body", this);
++        return findFirstElementByTagName("body", htmlEl());
+     }
+ 
+     /**
+@@ -144,6 +144,15 @@ public class Document extends Element {
+         }
+         return null;
+     }
++
++    private Element htmlEl() {
++        Element htmlEl = findFirstElementByTagName("html", this);
++        return htmlEl != null ? htmlEl : this;
++    }
++
++    // direct child search only
++    private Element findFirstElementByTagName(String tag, Element element) {
++        return element != null ? element.getElementsByTag(tag).first() : null;
++    }
+ 
+     @Override
+     public String outerHtml() {
+```

@@ -1,0 +1,67 @@
+diff --git a/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java b/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
+index 2d5fa1a..8c4a3e4 100644
+--- a/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
+@@ -18,6 +18,7 @@ package org.apache.commons.jxpath.ri.model.beans;
+ 
+ import org.apache.commons.jxpath.JXPathContext;
+ import org.apache.commons.jxpath.JXPathInvalidAccessException;
++import org.apache.commons.jxpath.JXPathAbstractFactoryException;
+ import org.apache.commons.jxpath.ri.QName;
+ import org.apache.commons.jxpath.ri.model.NodePointer;
+ 
+@@ -74,7 +75,7 @@ public class NullPropertyPointer extends PropertyPointer {
+     }
+ 
+     public NodePointer createPath(JXPathContext context) {
+-        NodePointer newParent = parent.createPath(context);
++        NodePointer newParent = verifyCreatedPointer(parent.createPath(context));
+         if (isAttribute()) {
+-            return newParent.createAttribute(context, getName());
++            return verifyCreatedPointer(newParent.createAttribute(context, getName()));
+         }
+         else {
+             // Consider these two use cases:
+@@ -89,15 +90,15 @@ public class NullPropertyPointer extends PropertyPointer {
+             if (newParent instanceof PropertyOwnerPointer) {
+                 PropertyOwnerPointer pop = (PropertyOwnerPointer) newParent;
+                 newParent = pop.getPropertyPointer();
+             }
+-            return newParent.createChild(context, getName(), getIndex());
++            return verifyCreatedPointer(newParent.createChild(context, getName(), getIndex()));
+         }
+     }
+ 
+     public NodePointer createPath(JXPathContext context, Object value) {
+-        NodePointer newParent = parent.createPath(context);
++        NodePointer newParent = verifyCreatedPointer(parent.createPath(context));
+         if (isAttribute()) {
+-            NodePointer pointer = newParent.createAttribute(context, getName());
++            NodePointer pointer = verifyCreatedPointer(newParent.createAttribute(context, getName()));
+             pointer.setValue(value);
+             return pointer;
+         }
+@@ -106,7 +107,7 @@ public class NullPropertyPointer extends PropertyPointer {
+                 PropertyOwnerPointer pop = (PropertyOwnerPointer) newParent;
+                 newParent = pop.getPropertyPointer();
+             }
+-            return newParent.createChild(context, getName(), index, value);
++            return verifyCreatedPointer(newParent.createChild(context, getName(), index, value));
+         }
+     }
+     
+@@ -171,6 +172,15 @@ public class NullPropertyPointer extends PropertyPointer {
+             return buffer.toString();
+         }
+     }
++
++    private NodePointer verifyCreatedPointer(NodePointer pointer) {
++        if (pointer == null || !pointer.isActual()) {
++            throw new JXPathAbstractFactoryException(
++                "Factory could not create object for path "
++                    + asPath());
++        }
++        return pointer;
++    }
+ }
+ 

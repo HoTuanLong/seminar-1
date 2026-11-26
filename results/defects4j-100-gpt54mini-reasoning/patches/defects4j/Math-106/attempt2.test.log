@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/java/org/apache/commons/math/fraction/ProperFractionFormat.java:111
+error: src/java/org/apache/commons/math/fraction/ProperFractionFormat.java: patch does not apply

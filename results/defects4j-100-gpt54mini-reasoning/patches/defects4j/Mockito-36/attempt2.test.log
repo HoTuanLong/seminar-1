@@ -1,0 +1,5 @@
+ Container apr-0991ec3a1803 Creating 
+ Container apr-0991ec3a1803 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

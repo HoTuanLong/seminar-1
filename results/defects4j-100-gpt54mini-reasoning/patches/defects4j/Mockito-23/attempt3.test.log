@@ -1,0 +1,50 @@
+ Container apr-af09d788ad91 Creating 
+ Container apr-af09d788ad91 Created 
+                  result.add(service.cast(loader.loadClass(name).newInstance()));
+    [javac]                                                                       ^
+    [javac]   where T is a type-variable:
+    [javac]     T extends Object declared in class Class
+    [javac] /work/repo/src/org/mockito/internal/configuration/DefaultAnnotationEngine.java:34: warning: [deprecation] Mock in MockitoAnnotations has been deprecated
+    [javac]         registerAnnotationProcessor(MockitoAnnotations.Mock.class, new MockitoAnnotationsMockAnnotationProcessor());
+    [javac]                                                       ^
+    [javac] /work/repo/src/org/mockito/internal/configuration/SpyAnnotationEngine.java:41: warning: [deprecation] createMockFor(Annotation,Field) in AnnotationEngine has been deprecated
+    [javac]     public Object createMockFor(Annotation annotation, Field field) {
+    [javac]                   ^
+    [javac] /work/repo/src/org/mockito/internal/configuration/injection/scanner/MockScanner.java:82: warning: [deprecation] Mock in MockitoAnnotations has been deprecated
+    [javac]                 || null != field.getAnnotation(MockitoAnnotations.Mock.class);
+    [javac]                                                                  ^
+    [javac] /work/repo/src/org/mockito/internal/runners/JUnit45AndHigherRunnerImpl.java:24: warning: [deprecation] withBefores(FrameworkMethod,Object,Statement) in BlockJUnit4ClassRunner has been deprecated
+    [javac]             protected Statement withBefores(FrameworkMethod method, Object target,
+    [javac]                                 ^
+    [javac] /work/repo/src/org/mockito/internal/runners/JUnit45AndHigherRunnerImpl.java:28: warning: [deprecation] withBefores(FrameworkMethod,Object,Statement) in BlockJUnit4ClassRunner has been deprecated
+    [javac]                 return super.withBefores(method, target, statement);
+    [javac]                             ^
+    [javac] /work/repo/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java:73: error: method createNewDeepStubMock in class ReturnsDeepStubs cannot be applied to given types;
+    [javac]         return recordDeepStubMock(createNewDeepStubMock(returnTypeGenericMetadata), container);
+    [javac]                                   ^
+    [javac]   required: GenericMetadataSupport,Object
+    [javac]   found: GenericMetadataSupport
+    [javac]   reason: actual and formal argument lists differ in length
+    [javac] /work/repo/src/org/mockito/internal/util/reflection/AccessibilityChanger.java:29: warning: [deprecation] isAccessible() in AccessibleObject has been deprecated
+    [javac]         wasAccessible = accessibleObject.isAccessible();
+    [javac]                                         ^
+    [javac] /work/repo/src/org/mockito/verification/Timeout.java:39: warning: [deprecation] atMost(int) in VerificationWithTimeout has been deprecated
+    [javac]     public VerificationMode atMost(int maxNumberOfInvocations) {
+    [javac]                             ^
+    [javac] /work/repo/src/org/mockito/verification/Timeout.java:44: warning: [deprecation] never() in VerificationWithTimeout has been deprecated
+    [javac]     public VerificationMode never() {
+    [javac]                             ^
+    [javac] Note: Some input files use unchecked or unsafe operations.
+    [javac] Note: Recompile with -Xlint:unchecked for details.
+    [javac] 1 error
+    [javac] 20 warnings
+
+BUILD FAILED
+/benchmarks/defects4j/framework/projects/Mockito/Mockito.build.xml:144: The following error occurred while executing this line:
+/benchmarks/defects4j/framework/projects/Mockito/Mockito.build.xml:65: The following error occurred while executing this line:
+/work/repo/build.xml:82: Compile failed; see the compiler error output for details.
+
+Total time: 1 second
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

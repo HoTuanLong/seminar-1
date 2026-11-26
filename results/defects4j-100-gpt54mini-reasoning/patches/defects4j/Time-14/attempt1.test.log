@@ -1,0 +1,5 @@
+ Container apr-f6640a3ac072 Creating 
+ Container apr-f6640a3ac072 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

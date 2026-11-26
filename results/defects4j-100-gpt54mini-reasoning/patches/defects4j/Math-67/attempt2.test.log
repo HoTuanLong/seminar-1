@@ -1,0 +1,5 @@
+ Container apr-a3aabcab5e41 Creating 
+ Container apr-a3aabcab5e41 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

@@ -1,0 +1,65 @@
+```diff
+diff --git a/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java b/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java
+index 0ad6a3d..fd5619a 100644
+--- a/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java
++++ b/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java
+@@ -72,13 +72,27 @@ public class ReturnsDeepStubs implements Answer<Object>, Serializable {
+     }
+ 
+     private ReturnsDeepStubs returnsDeepStubsAnswerUsing(final GenericMetadataSupport returnTypeGenericMetadata) {
+-        return new ReturnsDeepStubs() {
+-            @Override
+-            protected GenericMetadataSupport actualParameterizedType(Object mock) {
+-                return returnTypeGenericMetadata;
+-            }
+-        };
++        return new DeeplyStubbedAnswer(returnTypeGenericMetadata);
++    }
++
++    private static class DeeplyStubbedAnswer extends ReturnsDeepStubs implements Serializable {
++
++        private static final long serialVersionUID = 1L;
++
++        private final GenericMetadataSupport returnTypeGenericMetadata;
++
++        DeeplyStubbedAnswer(GenericMetadataSupport returnTypeGenericMetadata) {
++            this.returnTypeGenericMetadata = returnTypeGenericMetadata;
++        }
++
++        @Override
++        protected GenericMetadataSupport actualParameterizedType(Object mock) {
++            return returnTypeGenericMetadata;
++        }
+     }
+ 
+     private Object recordDeepStubMock(final Object mock, InvocationContainerImpl container) throws Throwable {
+ 
+-        container.addAnswer(new Answer<Object>() {
+-            public Object answer(InvocationOnMock invocation) throws Throwable {
+-                return mock;
+-            }
+-        }, false);
++        container.addAnswer(new SerializableAnswer(mock), false);
+ 
+         return mock;
+     }
++
++    private static class SerializableAnswer implements Answer<Object>, Serializable {
++
++        private static final long serialVersionUID = 1L;
++
++        private final Object mock;
++
++        SerializableAnswer(Object mock) {
++            this.mock = mock;
++        }
++
++        public Object answer(InvocationOnMock invocation) throws Throwable {
++            return mock;
++        }
++    }
+ 	
+ 		
+ 	
+*** End Patch
+```

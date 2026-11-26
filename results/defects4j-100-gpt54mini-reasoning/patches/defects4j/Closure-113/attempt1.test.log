@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/ProcessClosurePrimitives.java:220
+error: src/com/google/javascript/jscomp/ProcessClosurePrimitives.java: patch does not apply

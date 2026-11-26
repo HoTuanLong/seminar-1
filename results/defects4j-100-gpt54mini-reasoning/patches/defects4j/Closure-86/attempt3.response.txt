@@ -1,0 +1,55 @@
+```diff
+--- a/src/com/google/javascript/jscomp/NodeUtil.java
++++ b/src/com/google/javascript/jscomp/NodeUtil.java
+@@ -1198,7 +1198,7 @@
+       case Token.GETELEM:
+       case Token.GETPROP:
+         // There is no information about the locality of object properties.
+         return locals.apply(value);
+       case Token.CALL:
+         return callHasLocalResult(value)
++            || isToStringMethodCall(value)
+             || locals.apply(value);
+       case Token.NEW:
+         // TODO(nicksantos): This needs to be changed so that it
+         // returns true iff we're sure the value was never aliased from inside
+         // the constructor (similar to callHasLocalResult)
+@@ -1488,10 +1488,32 @@
+   private static boolean isToStringMethodCall(Node call) {
+     Node getNode = call.getFirstChild();
+     if (isGet(getNode)) {
+       Node propNode = getNode.getLastChild();
+-      return isString(propNode) && "toString".equals(propNode.getString());
++      if (isString(propNode) && "toString".equals(propNode.getString())) {
++        Node target = getNode.getFirstChild();
++        switch (target.getType()) {
++          case Token.STRING:
++          case Token.NUMBER:
++          case Token.TRUE:
++          case Token.FALSE:
++            return true;
++
++          case Token.ARRAYLIT:
++          case Token.REGEXP:
++            return true;
++
++          case Token.OBJECTLIT:
++            // Be conservative for object literals that define their own
++            // toString implementation, since that method may return an
++            // arbitrary value.
++            for (Node key = target.getFirstChild(); key != null;
++                 key = key.getNext()) {
++              Node nameNode = key.getFirstChild();
++              if (nameNode != null && isString(nameNode)
++                  && "toString".equals(nameNode.getString())) {
++                return false;
++              }
++            }
++            return true;
++        }
++      }
+     }
+     return false;
+   }
+ }
+```

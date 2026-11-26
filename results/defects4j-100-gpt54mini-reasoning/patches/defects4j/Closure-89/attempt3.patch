@@ -1,0 +1,20 @@
+diff --git a/src/com/google/javascript/jscomp/GlobalNamespace.java b/src/com/google/javascript/jscomp/GlobalNamespace.java
+index 0d3adf4..f1d9a2b 100644
+--- a/src/com/google/javascript/jscomp/GlobalNamespace.java
++++ b/src/com/google/javascript/jscomp/GlobalNamespace.java
+@@ -570,9 +570,11 @@ class GlobalNamespace {
+       if (parent != null && parent.shouldKeepKeys()) {
+         return false;
+       }
+ 
+-      // If this is aliased, then its properties can't be collapsed either.
+-      if (type != Type.FUNCTION && aliasingGets > 0) {
++      // A top-level function that is aliased can't safely have its children
++      // collapsed, because those properties may be accessed through the
++      // alias. Function-valued properties can still have their children
++      // collapsed.
++      if (parent == null && type == Type.FUNCTION && aliasingGets > 0) {
+         return false;
+       }
+ 
+       return (parent == null || parent.canCollapseUnannotatedChildNames());

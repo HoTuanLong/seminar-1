@@ -1,0 +1,36 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+index 7d7f1b5..5f1a2e4 100644
+--- a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
++++ b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+@@ -642,7 +642,8 @@ public final class JsDocInfoParser {
+             default:
+             state = State.SEARCHING_ANNOTATION;
+ 
+               // All tokens must be separated by a space.
+-          if (builder.length() > 0) {
++          if (builder.length() > 0 &&
++              option != WhitespaceOption.PRESERVE) {
+             builder.append(' ');
+           }
+           builder.append(toString(token));
+@@ -721,7 +722,7 @@ public final class JsDocInfoParser {
+       switch (token) {
+         case ANNOTATION:
+         case EOC:
+         case EOF:
+-          return new ExtractionInfo(builder.toString().trim(), token);
++          return new ExtractionInfo(trimEnd(builder.toString()), token);
+ 
+         case STAR:
+           if (!ignoreStar) {
+@@ -745,7 +746,8 @@ public final class JsDocInfoParser {
+ 
+         default:
+-          if (!ignoreStar && builder.length() > 0) {
++          if (!ignoreStar && builder.length() > 0 &&
++              builder.charAt(builder.length() - 1) != '\n') {
+             builder.append(' ');
+           }
+ 
+```

@@ -1,0 +1,47 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/parsing/IRFactory.java b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+index 4d8d2db..d3fdb8a 100644
+--- a/src/com/google/javascript/jscomp/parsing/IRFactory.java
++++ b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@ -468,6 +468,7 @@ public class IRFactory {
+     @Override
+     Node processAssignment(Assignment assignmentNode) {
++      reportDestructuringAssignIfNeeded(assignmentNode.getLeft());
+       Node assign = processInfixExpression(assignmentNode);
+       return assign;
+     }
+@@ -571,6 +572,7 @@ public class IRFactory {
+     @Override
+     Node processForInLoop(ForInLoop loopNode) {
++      reportDestructuringAssignIfNeeded(loopNode.getIterator());
+       return newNode(
+           Token.FOR,
+           transform(loopNode.getIterator()),
+@@ -763,6 +765,7 @@ public class IRFactory {
+     @Override
+     Node processVariableInitializer(VariableInitializer initializerNode) {
++      reportDestructuringAssignIfNeeded(initializerNode.getTarget());
+       Node node = transform(initializerNode.getTarget());
+       if (initializerNode.getInitializer() != null) {
+         node.addChildToBack(transform(initializerNode.getInitializer()));
+@@ -783,6 +786,18 @@ public class IRFactory {
+           node.getLineno(), "", 0);
+     }
+ 
++    private void reportDestructuringAssignIfNeeded(AstNode node) {
++      AstNode unwrappedNode = node;
++      while (unwrappedNode instanceof ParenthesizedExpression) {
++        unwrappedNode = ((ParenthesizedExpression) unwrappedNode).getExpression();
++      }
++
++      if (unwrappedNode != node &&
++          (unwrappedNode instanceof ArrayLiteral ||
++           unwrappedNode instanceof ObjectLiteral)) {
++        reportDestructuringAssign(unwrappedNode);
++      }
++    }
++
+     void reportGetter(AstNode node) {
+       errorReporter.error(
+           "getters are not supported in Internet Explorer",
+```

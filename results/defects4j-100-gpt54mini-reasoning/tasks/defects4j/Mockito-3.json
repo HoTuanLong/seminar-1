@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Mockito-3",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "INVALID_PATCH",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": null,
+  "duration_seconds": 26.88,
+  "input_tokens": 1991,
+  "output_tokens": 5931,
+  "patch_path": "patches/defects4j/Mockito-3/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Mockito-3",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "INVALID_PATCH",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": null,
+  "duration_seconds": 62.28,
+  "input_tokens": 7182,
+  "output_tokens": 13818,
+  "patch_path": "patches/defects4j/Mockito-3/attempt3.patch",
+  "reason": ""
+ }
+]

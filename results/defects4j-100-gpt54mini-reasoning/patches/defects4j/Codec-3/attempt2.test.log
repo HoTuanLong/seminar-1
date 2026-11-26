@@ -1,0 +1,5 @@
+ Container apr-f27ce2b20fa9 Creating 
+ Container apr-f27ce2b20fa9 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

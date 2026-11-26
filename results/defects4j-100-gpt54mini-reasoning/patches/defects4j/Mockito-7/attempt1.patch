@@ -1,0 +1,38 @@
+diff --git a/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java b/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
+index 8cce0f4..d8e3f8c 100644
+--- a/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
++++ b/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
+@@ -361,7 +361,10 @@ public abstract class GenericMetadataSupport {
+         private void readTypeVariables() {
+             for (Type type : typeVariable.getBounds()) {
+                 registerTypeVariablesOn(type);
+             }
+-            registerTypeVariablesOn(getActualTypeArgumentFor(typeVariable));
++            Type actualTypeArgument = getActualTypeArgumentFor(typeVariable);
++            if (actualTypeArgument != null) {
++                registerTypeVariablesOn(actualTypeArgument);
++            }
+         }
+ 
+         @Override
+@@ -391,6 +394,9 @@ public abstract class GenericMetadataSupport {
+         }
+ 
+         private Class<?> extractRawTypeOf(Type type) {
++            if (type == null) {
++                return Object.class;
++            }
+             if (type instanceof Class) {
+                 return (Class<?>) type;
+             }
+@@ -404,6 +410,10 @@ public abstract class GenericMetadataSupport {
+                  * If type is a TypeVariable, then it is needed to gather data elsewhere. Usually TypeVariables are declared
+                  * on the class definition, such as such as List<E>.
+                  */
++                Type actualType = contextualActualTypeParameters.get(type);
++                if (actualType == null) {
++                    actualType = boundsOf((TypeVariable) type);
++                }
+                 return extractRawTypeOf(contextualActualTypeParameters.get(type));
+             }
+             throw new MockitoException("Raw extraction not supported for : '" + type + "'");

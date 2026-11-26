@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Collections-24",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 2,
+  "duration_seconds": 19.88,
+  "input_tokens": 2136,
+  "output_tokens": 3972,
+  "patch_path": "patches/defects4j/Collections-24/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Collections-24",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "INVALID_PATCH",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": null,
+  "duration_seconds": 58.24,
+  "input_tokens": 8560,
+  "output_tokens": 12164,
+  "patch_path": "patches/defects4j/Collections-24/attempt3.patch",
+  "reason": ""
+ }
+]

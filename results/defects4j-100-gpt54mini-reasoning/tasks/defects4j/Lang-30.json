@@ -1,0 +1,18 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Lang-30",
+  "strategy": "direct",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "baseline: reference fix does not pass the tests (FAILED)"
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Lang-30",
+  "strategy": "feedback",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "baseline: reference fix does not pass the tests (FAILED)"
+ }
+]

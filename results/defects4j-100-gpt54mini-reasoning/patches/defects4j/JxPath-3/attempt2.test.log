@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java:95
+error: src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java: patch does not apply

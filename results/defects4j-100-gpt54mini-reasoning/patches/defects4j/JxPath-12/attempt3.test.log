@@ -1,0 +1,5 @@
+ Container apr-464aab34c0e9 Creating 
+ Container apr-464aab34c0e9 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

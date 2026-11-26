@@ -1,0 +1,24 @@
+diff --git a/src/com/google/javascript/jscomp/Compiler.java b/src/com/google/javascript/jscomp/Compiler.java
+index 8b7e9a1..d5b4c9c 100644
+--- a/src/com/google/javascript/jscomp/Compiler.java
++++ b/src/com/google/javascript/jscomp/Compiler.java
+@@ -196,11 +196,10 @@ public class Compiler extends AbstractCompiler {
+           options.setWarningLevel(
+               DiagnosticGroup.forType(
+                   RhinoErrorReporter.TYPE_PARSE_ERROR),
+               CheckLevel.OFF);
+     }
+ 
+-    if (options.checkGlobalThisLevel.isOn()) {
+-      options.setWarningLevel(
+-          DiagnosticGroups.GLOBAL_THIS,
+-          options.checkGlobalThisLevel);
+-    }
++    options.setWarningLevel(
++        DiagnosticGroups.GLOBAL_THIS,
++        options.checkGlobalThisLevel);
+ 
+     if (options.getLanguageIn() == LanguageMode.ECMASCRIPT5_STRICT) {
+       options.setWarningLevel(
+           DiagnosticGroups.ES5_STRICT,
+           CheckLevel.ERROR);

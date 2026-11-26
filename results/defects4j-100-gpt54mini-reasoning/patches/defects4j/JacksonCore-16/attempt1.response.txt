@@ -1,0 +1,56 @@
+```diff
+diff --git a/src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java b/src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java
+index 2c6d9a5..a1ef0d2 100644
+--- a/src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java
++++ b/src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java
+@@ -22,13 +22,14 @@ public class JsonParserSequence extends JsonParserDelegate
+      * Index of the next parser in {@link #_parsers}.
+      */
+     protected int _nextParser;
++
++    /**
++     * Flag used to indicate that `JsonParser.nextToken()` should not be called,
++     * due to parser already pointing to a token.
++     *
++     * @since 2.8
++     */
++    protected boolean _checkForExistingToken;
+ 
+-    /**
+-     * Flag used to indicate that `JsonParser.nextToken()` should not be called,
+-     * due to parser already pointing to a token.
+-     *
+-     * @since 2.8
+-     */
+-    
+     /*
+      *******************************************************
+      * Construction
+@@ -40,6 +41,7 @@ public class JsonParserSequence extends JsonParserDelegate
+         super(parsers[0]);
+         _parsers = parsers;
+         _nextParser = 1;
++        _checkForExistingToken = (delegate.getCurrentToken() != null);
+     }
+ 
+     /**
+@@ -85,6 +87,10 @@ public class JsonParserSequence extends JsonParserDelegate
+     @Override
+     public JsonToken nextToken() throws IOException, JsonParseException
+     {
++        if (_checkForExistingToken) {
++            _checkForExistingToken = false;
++            return delegate.getCurrentToken();
++        }
+         JsonToken t = delegate.nextToken();
+         if (t != null) return t;
+         while (switchToNext()) {
+@@ -129,6 +135,7 @@ public class JsonParserSequence extends JsonParserDelegate
+             return false;
+         }
+         delegate = _parsers[_nextParser++];
++        _checkForExistingToken = (delegate.getCurrentToken() != null);
+         return true;
+     }
+ }
+```

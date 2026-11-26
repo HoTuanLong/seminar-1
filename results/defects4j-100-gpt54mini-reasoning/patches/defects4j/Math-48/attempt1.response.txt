@@ -1,0 +1,22 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+index 2e5f6bc..8d3e9b2 100644
+--- a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
++++ b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+@@ -141,6 +141,14 @@ public abstract class BaseSecantSolver
+         // Keep finding better approximations.
+         while (true) {
+             // Calculate the next approximation.
++            //
++            // For the classic Regula Falsi method, it is possible for the
++            // approximation to become equal to one of the interval endpoints
++            // and then remain unchanged forever. In that case the algorithm is
++            // stuck and should fail fast instead of exhausting the evaluation
++            // budget.
++            if (method == Method.REGULA_FALSI && x1 == x0) {
++                throw new ConvergenceException();
++            }
+             final double x = x1 - ((f1 * (x1 - x0)) / (f1 - f0));
+             final double fx = computeObjectiveValue(x);
+ 
+```

@@ -1,0 +1,5 @@
+ Container apr-2fd18ef80dcd Creating 
+ Container apr-2fd18ef80dcd Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

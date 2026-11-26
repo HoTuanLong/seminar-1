@@ -1,0 +1,5 @@
+ Container apr-9dcb0da012ac Creating 
+ Container apr-9dcb0da012ac Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

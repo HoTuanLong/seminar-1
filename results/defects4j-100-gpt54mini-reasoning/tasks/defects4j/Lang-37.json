@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Lang-37",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 29.08,
+  "input_tokens": 46605,
+  "output_tokens": 4623,
+  "patch_path": "patches/defects4j/Lang-37/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Lang-37",
+  "strategy": "feedback",
+  "attempts": 2,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": null,
+  "tests_failed": 0,
+  "duration_seconds": 64.0,
+  "input_tokens": 94468,
+  "output_tokens": 5353,
+  "patch_path": "patches/defects4j/Lang-37/attempt2.patch",
+  "reason": ""
+ }
+]

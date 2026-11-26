@@ -1,0 +1,38 @@
+diff --git a/src/com/google/javascript/rhino/jstype/NamedType.java b/src/com/google/javascript/rhino/jstype/NamedType.java
+index 1b7c8c1..a9f63f3 100644
+--- a/src/com/google/javascript/rhino/jstype/NamedType.java
++++ b/src/com/google/javascript/rhino/jstype/NamedType.java
+@@ -176,7 +176,15 @@ class NamedType extends ProxyObjectType {
+   private void setReferencedAndResolvedType(JSType type, ErrorReporter t,
+       StaticScope<JSType> enclosing) {
+-    if (validator != null) {
++    if (validator != null &&
++        type != null &&
++        !type.isUnknownType() &&
++        !type.isNoResolvedType()) {
+       validator.apply(type);
+     }
+     setReferencedType(type);
+     checkEnumElementCycle(t);
+     setResolvedTypeInternal(getReferencedType());
+@@ -184,7 +192,7 @@ class NamedType extends ProxyObjectType {
+ 
+   private void handleTypeCycle(ErrorReporter t) {
+     setReferencedType(
+-        registry.getNativeObjectType(JSTypeNative.UNKNOWN_TYPE));
++        registry.getNativeObjectType(JSTypeNative.NO_RESOLVED_TYPE));
+     t.warning("Cycle detected in inheritance chain of type " + reference,
+         sourceName, lineno, charno);
+     setResolvedTypeInternal(getReferencedType());
+@@ -216,8 +224,6 @@ class NamedType extends ProxyObjectType {
+       } else {
+         setReferencedType(
+             registry.getNativeObjectType(
+                 JSTypeNative.NO_RESOLVED_TYPE));
+-
+-        if (registry.isLastGeneration() && validator != null) {
+-          validator.apply(getReferencedType());
+-        }
+       }
+ 
+       setResolvedTypeInternal(getReferencedType());

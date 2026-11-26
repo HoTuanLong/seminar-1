@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/org/joda/time/DateTimeZone.java:491
+error: src/main/java/org/joda/time/DateTimeZone.java: patch does not apply

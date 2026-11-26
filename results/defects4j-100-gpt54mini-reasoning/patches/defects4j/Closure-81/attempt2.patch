@@ -1,0 +1,84 @@
+diff --git a/src/com/google/javascript/jscomp/parsing/IRFactory.java b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+index 5d5de8a..3b29f7a 100644
+--- a/src/com/google/javascript/jscomp/parsing/IRFactory.java
++++ b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@ -324,12 +324,16 @@ public class IRFactory {
+     @Override
+     Node processFunctionNode(FunctionNode functionNode) {
+       Name name = functionNode.getFunctionName();
+       Boolean isUnnamedFunction = false;
+       if (name == null) {
+-        // Anonymous function statements are not allowed.
+-        // Anonymous function expressions are fine, but in statement position
+-        // Rhino represents them the same way, so detect statement context by
+-        // looking at the parent node.
+-        if (!(functionNode.getParent() instanceof ExpressionStatement)) {
++        // Anonymous function statements are not allowed.
++        // Anonymous function expressions are fine. Rhino represents both with
++        // a null name, so detect statement position by checking whether the
++        // function node is used as a statement child rather than an
++        // expression child of its parent.
++        if (isUnnamedFunctionStatement(functionNode)) {
+           errorReporter.error(
+               "unnamed function statement",
+               sourceName,
+               functionNode.getLineno(), "", 0);
+         }
+@@ -381,6 +385,52 @@ public class IRFactory {
+       node.addChildToBack(bodyNode);
+      return node;
+     }
++
++    /**
++     * Returns true if an unnamed function node is being used as a statement.
++     *
++     * Rhino uses the same AST node for function declarations and function
++     * expressions. Unnamed function declarations are invalid, but unnamed
++     * function expressions are valid. We distinguish them by checking whether
++     * the node is attached in a statement position.
++     */
++    private boolean isUnnamedFunctionStatement(FunctionNode functionNode) {
++      AstNode parent = functionNode.getParent();
++      if (parent == null) {
++        return false;
++      }
++
++      if (parent instanceof AstRoot || parent instanceof Block ||
++          parent instanceof LabeledStatement || parent instanceof Scope) {
++        return true;
++      }
++      if (parent instanceof IfStatement) {
++        return ((IfStatement) parent).getCondition() != functionNode;
++      }
++      if (parent instanceof DoLoop) {
++        return ((DoLoop) parent).getCondition() != functionNode;
++      }
++      if (parent instanceof WhileLoop) {
++        return ((WhileLoop) parent).getCondition() != functionNode;
++      }
++      if (parent instanceof WithStatement) {
++        return ((WithStatement) parent).getExpression() != functionNode;
++      }
++      if (parent instanceof ForLoop) {
++        ForLoop loop = (ForLoop) parent;
++        return loop.getInitializer() != functionNode &&
++            loop.getCondition() != functionNode &&
++            loop.getIncrement() != functionNode;
++      }
++      if (parent instanceof ForInLoop) {
++        ForInLoop loop = (ForInLoop) parent;
++        return loop.getIterator() != functionNode &&
++            loop.getIteratedObject() != functionNode;
++      }
++      if (parent instanceof SwitchCase) {
++        return ((SwitchCase) parent).getExpression() != functionNode;
++      }
++      if (parent instanceof CatchClause) {
++        return ((CatchClause) parent).getVarName() != functionNode;
++      }
++      return false;
++    }
+ 
+     @Override
+     Node processIfStatement(IfStatement statementNode) {
+       Node node = newNode(Token.IF);

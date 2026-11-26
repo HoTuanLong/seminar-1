@@ -1,0 +1,51 @@
+```diff
+--- a/src/java/org/apache/commons/lang/Entities.java
++++ b/src/java/org/apache/commons/lang/Entities.java
+@@ -535,14 +535,17 @@ class Entities {
+                     }
+                 } else {
+                     entityValue = this.entityValue(entityName);
+                 }
+-                if (entityValue == -1) {
++                if (entityValue == -1 || entityValue > Character.MAX_VALUE || entityValue < Character.MIN_VALUE) {
+                     buf.append('&');
+                     buf.append(entityName);
+                     buf.append(';');
+                 } else {
+                     buf.append((char) (entityValue));
+@@ -607,21 +610,26 @@ class Entities {
+                 String entityContent = string.substring(nextIdx, semiColonIdx);
+                 int entityValue = -1;
+                 int entityContentLen = entityContent.length();
+                 if (entityContentLen > 0) {
+                     if (entityContent.charAt(0) == '#') { //escaped value content is an integer (decimal or hexidecimal)
+                         if (entityContentLen > 1) {  
+                             char isHexChar = entityContent.charAt(1);
+                             try {
+                                 switch (isHexChar) {
+                                     case 'X' :
+                                     case 'x' : {
+                                         entityValue = Integer.parseInt(entityContent.substring(2), 16);
++                                        break;
+                                     }
+                                     default : {
+                                         entityValue = Integer.parseInt(entityContent.substring(1), 10);
+                                     }
+                                 }
+                             } catch (NumberFormatException e) {
+                             }
+                         }
+                     } else { //escaped value content is an entity name
+                         entityValue = this.entityValue(entityContent);
+                     }
+                 }
+-                
+-                if (entityValue == -1) {
++
++                if (entityValue == -1 || entityValue > Character.MAX_VALUE || entityValue < Character.MIN_VALUE) {
+                     writer.write('&');
+                     writer.write(entityContent);
+                     writer.write(';');
+                 } else {
+                     writer.write(entityValue);
+```

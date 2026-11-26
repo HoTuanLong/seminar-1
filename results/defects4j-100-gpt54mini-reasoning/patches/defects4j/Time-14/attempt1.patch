@@ -1,0 +1,21 @@
+--- a/src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java
++++ b/src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java
+@@ -148,10 +148,15 @@ class BasicMonthOfYearDateTimeField extends ImpreciseDateTimeField {
+         // overridden as superclass algorithm can't handle
+         // 2004-02-29 + 48 months -> 2008-02-29 type dates
+         if (valueToAdd == 0) {
+             return values;
+         }
+-            // month is largest field and being added to, such as month-day
++        // month is largest field and being added to, such as month-day
+         if (DateTimeUtils.isContiguous(partial)) {
+-            long instant = 0L;
++            // Use a leap year so that partials containing February 29 can be
++            // safely converted to an instant before the month addition is
++            // applied.
++            long instant = iChronology.getYearMonthDayMillis(2000, 1, 1);
+             for (int i = 0, isize = partial.size(); i < isize; i++) {
+                 instant = partial.getFieldType(i).getField(iChronology).set(instant, values[i]);
+             }
+             instant = add(instant, valueToAdd);
+             return iChronology.get(partial, instant);

@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java:141
+error: src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java: patch does not apply

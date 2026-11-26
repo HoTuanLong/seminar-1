@@ -1,0 +1,13 @@
+--- a/src/com/google/javascript/jscomp/TypeInference.java
++++ b/src/com/google/javascript/jscomp/TypeInference.java
+@@ -447,7 +447,7 @@ class TypeInference
+           Var var = syntacticScope.getVar(qKeyName);
+           JSType oldType = var == null ? null : var.getType();
+           if (var != null && var.isTypeInferred()) {
+             var.setType(oldType == null ?
+-                valueType : oldType.getLeastSupertype(oldType));
++                valueType : oldType.getLeastSupertype(valueType));
+           }
+ 
+           scope.inferQualifiedSlot(name, qKeyName,
+               oldType == null ? unknownType : oldType,

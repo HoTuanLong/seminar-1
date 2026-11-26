@@ -1,0 +1,47 @@
+--- a/src/com/google/javascript/jscomp/TypeInference.java
++++ b/src/com/google/javascript/jscomp/TypeInference.java
+@@ -113,20 +113,28 @@ class TypeInference
+       if (parameterTypes != null) {
+         Node parameterTypeNode = parameterTypes.getFirstChild();
+         for (Node astParameter : astParameters.children()) {
+           Var var = functionScope.getVar(astParameter.getString());
+           Preconditions.checkNotNull(var);
+-          if (var.isTypeInferred() &&
+-              var.getType() == unknownType) {
++          if (var.isTypeInferred()) {
+             JSType newType = null;
+ 
+             if (iifeArgumentNode != null) {
+               newType = iifeArgumentNode.getJSType();
+             } else if (parameterTypeNode != null) {
+               newType = parameterTypeNode.getJSType();
+             }
+ 
+             if (newType != null) {
+-              var.setType(newType);
+-              astParameter.setJSType(newType);
++              JSType oldType = var.getType();
++              JSType inferredType;
++              if (oldType == null || oldType.isUnknownType()) {
++                inferredType = newType;
++              } else {
++                inferredType = oldType.getLeastSupertype(newType);
++              }
++              var.setType(inferredType);
++              astParameter.setJSType(inferredType);
+             }
+           }
+ 
+           if (parameterTypeNode != null) {
+             parameterTypeNode = parameterTypeNode.getNext();
+@@ -447,7 +455,7 @@ class TypeInference
+           Var var = syntacticScope.getVar(qKeyName);
+           JSType oldType = var == null ? null : var.getType();
+           if (var != null && var.isTypeInferred()) {
+             var.setType(oldType == null ?
+-                valueType : oldType.getLeastSupertype(oldType));
++                valueType : oldType.getLeastSupertype(valueType));
+           }
+ 
+           scope.inferQualifiedSlot(name, qKeyName,
+               oldType == null ? unknownType : oldType,

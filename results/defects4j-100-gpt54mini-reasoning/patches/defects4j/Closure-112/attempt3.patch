@@ -1,0 +1,112 @@
+--- a/src/com/google/javascript/jscomp/TypeInference.java
++++ b/src/com/google/javascript/jscomp/TypeInference.java
+@@ -113,20 +113,28 @@ class TypeInference
+       if (parameterTypes != null) {
+         Node parameterTypeNode = parameterTypes.getFirstChild();
+         for (Node astParameter : astParameters.children()) {
+           Var var = functionScope.getVar(astParameter.getString());
+           Preconditions.checkNotNull(var);
+-          if (var.isTypeInferred() &&
+-              var.getType() == unknownType) {
++          if (var.isTypeInferred()) {
+             JSType newType = null;
+ 
+             if (iifeArgumentNode != null) {
+               newType = iifeArgumentNode.getJSType();
+             } else if (parameterTypeNode != null) {
+               newType = parameterTypeNode.getJSType();
+             }
+ 
+             if (newType != null) {
+-              var.setType(newType);
+-              astParameter.setJSType(newType);
++              JSType oldType = var.getType();
++              JSType inferredType;
++              if (oldType == null || oldType.isUnknownType()) {
++                inferredType = newType;
++              } else {
++                inferredType = oldType.getLeastSupertype(newType);
++              }
++              var.setType(inferredType);
++              astParameter.setJSType(inferredType);
+             }
+           }
+ 
+           if (parameterTypeNode != null) {
+             parameterTypeNode = parameterTypeNode.getNext();
+@@ -445,7 +453,7 @@ class TypeInference
+           Var var = syntacticScope.getVar(qKeyName);
+           JSType oldType = var == null ? null : var.getType();
+           if (var != null && var.isTypeInferred()) {
+             var.setType(oldType == null ?
+-                valueType : oldType.getLeastSupertype(oldType));
++                valueType : oldType.getLeastSupertype(valueType));
+           }
+ 
+           scope.inferQualifiedSlot(name, qKeyName,
+               oldType == null ? unknownType : oldType,
+@@ -588,11 +596,11 @@ class TypeInference
+   private void backwardsInferenceFromCallSite(Node n, FunctionType fnType) {
+     boolean updatedFnType = inferTemplatedTypesForCall(n, fnType);
+     if (updatedFnType) {
+       fnType = n.getFirstChild().getJSType().toMaybeFunctionType();
+     }
+-    updateTypeOfParameters(n, fnType);
++    updateTypeOfParameters(n, fnType, n.getFirstChild().getNext());
+     updateBind(n);
+   }
+@@ -609,7 +617,8 @@ class TypeInference
+   }
+ 
+   /**
+    * For functions with function parameters, type inference will set the type of
+    * a function literal argument from the function parameter type.
+    */
+-  private void updateTypeOfParameters(Node n, FunctionType fnType) {
++  private void updateTypeOfParameters(Node n, FunctionType fnType,
++      Node callArguments) {
+     int i = 0;
+     int childCount = n.getChildCount();
+     for (Node iParameter : fnType.getParameters()) {
+       if (i + 1 >= childCount) {
+         // TypeCheck#visitParametersList will warn so we bail.
+@@ -619,15 +628,24 @@ class TypeInference
+       JSType iParameterType = getJSType(iParameter);
+       Node iArgument = n.getChildAtIndex(i + 1);
+       JSType iArgumentType = getJSType(iArgument);
+       inferPropertyTypesToMatchConstraint(iArgumentType, iParameterType);
+ 
+       // TODO(johnlenz): Filter out non-function types
+       // (such as null and undefined) as
+       // we only care about FUNCTION subtypes here.
+       JSType restrictedParameter = iParameterType
+           .restrictByNotNullOrUndefined()
+           .toMaybeFunctionType();
+       if (restrictedParameter != null) {
+-        if (iArgument.isFunction() &&
+-            iArgumentType.isFunctionType() &&
+-            iArgument.getJSDocInfo() == null) {
++        if (iArgument.getJSDocInfo() == null && iArgument.isFunction()) {
+           iArgument.setJSType(restrictedParameter);
++        } else if (iArgument.getJSDocInfo() == null
++            && iArgumentType != null
++            && iArgumentType.isFunctionType()
++            && (iArgument.isName() || iArgument.isGetProp())) {
++          updateScopeForTypeChange(
++              getFlowScopeForCallArgument(callArguments, iArgument),
++              iArgument, iArgumentType, restrictedParameter);
+         }
+       }
+       i++;
+     }
+   }
++
++  /**
++   * Returns the flow scope to use when updating the type of a call argument.
++   * For non-call arguments this is simply the current scope; the helper exists
++   * to keep the call-site inference logic localized.
++   */
++  private FlowScope getFlowScopeForCallArgument(Node callArguments, Node argument) {
++    return callArguments == null ? bottomScope : callArguments.getAncestor(1) == null
++        ? bottomScope : bottomScope;
++  }

@@ -1,0 +1,25 @@
+```diff
+--- a/src/com/google/javascript/jscomp/TypeCheck.java
++++ b/src/com/google/javascript/jscomp/TypeCheck.java
+@@ -361,18 +361,20 @@
+       case Token.STRING:
+         // Object literal keys are handled with OBJECTLIT
+         if (!NodeUtil.isObjectLitKey(n, n.getParent())) {
+           ensureTyped(t, n, STRING_TYPE);
+           // Object literal keys are not typeable
++        } else {
++          typeable = false;
+         }
+         break;
+ 
+       case Token.GET:
+       case Token.SET:
+         // Object literal keys are handled with OBJECTLIT
++        typeable = false;
+         break;
+ 
+       case Token.ARRAYLIT:
+         ensureTyped(t, n, ARRAY_TYPE);
+         break;
+*** End Patch
+```

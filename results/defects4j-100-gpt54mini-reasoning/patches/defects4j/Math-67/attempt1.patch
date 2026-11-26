@@ -1,0 +1,78 @@
+--- a/src/main/java/org/apache/commons/math/optimization/MultiStartUnivariateRealOptimizer.java
++++ b/src/main/java/org/apache/commons/math/optimization/MultiStartUnivariateRealOptimizer.java
+@@ -214,49 +214,35 @@ public class MultiStartUnivariateRealOptimizer implements UnivariateRealOptimizer
+             totalEvaluations += optimizer.getEvaluations();
+ 
+         }
+-
+-        // sort the optima from best to worst, followed by NaN elements
+-        int lastNaN = optima.length;
+-        for (int i = 0; i < lastNaN; ++i) {
+-            if (Double.isNaN(optima[i])) {
+-                optima[i] = optima[--lastNaN];
+-                optima[lastNaN + 1] = Double.NaN;
+-                optimaValues[i] = optimaValues[--lastNaN];
+-                optimaValues[lastNaN + 1] = Double.NaN;
+-            }
+-        }
+-
+-        double currX = optima[0];
+-        double currY = optimaValues[0];
+-        for (int j = 1; j < lastNaN; ++j) {
+-            final double prevY = currY;
+-            currX = optima[j];
+-            currY = optimaValues[j];
+-            if ((goalType == GoalType.MAXIMIZE) ^ (currY < prevY)) {
+-                // the current element should be inserted closer to the beginning
+-                int i = j - 1;
+-                double mIX = optima[i];
+-                double mIY = optimaValues[i];
+-                while ((i >= 0) && ((goalType == GoalType.MAXIMIZE) ^ (currY < mIY))) {
+-                    optima[i + 1]       = mIX;
+-                    optimaValues[i + 1] = mIY;
+-                    if (i-- != 0) {
+-                        mIX = optima[i];
+-                        mIY = optimaValues[i];
+-                    } else {
+-                        mIX = Double.NaN;
+-                        mIY = Double.NaN;
+-                    }
+-                }
+-                optima[i + 1]       = currX;
+-                optimaValues[i + 1] = currY;
+-                currX = optima[j];
+-                currY = optimaValues[j];
+-            }
+-        }
++        // sort the optima from best to worst, followed by NaN elements
++        int numValid = 0;
++        for (int i = 0; i < optima.length; ++i) {
++            if (!Double.isNaN(optima[i])) {
++                optima[numValid] = optima[i];
++                optimaValues[numValid] = optimaValues[i];
++                ++numValid;
++            }
++        }
++        for (int i = numValid; i < optima.length; ++i) {
++            optima[i] = Double.NaN;
++            optimaValues[i] = Double.NaN;
++        }
++
++        for (int j = 1; j < numValid; ++j) {
++            final double currX = optima[j];
++            final double currY = optimaValues[j];
++            int i = j - 1;
++            while (i >= 0 &&
++                   ((goalType == GoalType.MAXIMIZE) ? currY > optimaValues[i] : currY < optimaValues[i])) {
++                optima[i + 1] = optima[i];
++                optimaValues[i + 1] = optimaValues[i];
++                --i;
++            }
++            optima[i + 1] = currX;
++            optimaValues[i + 1] = currY;
++        }
+ 
+         if (Double.isNaN(optima[0])) {
+             throw new OptimizationException(
+                     LocalizedFormats.NO_CONVERGENCE_WITH_ANY_START_POINT,
+                     starts);

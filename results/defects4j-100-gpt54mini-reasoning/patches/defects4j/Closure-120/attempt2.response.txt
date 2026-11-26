@@ -1,0 +1,84 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+index 3df3e7d..0f6c7a2 100644
+--- a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
++++ b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+@@ -287,6 +287,12 @@ class ReferenceCollectingCallback implements ScopedCallback,
+       if (ref == null) {
+         return false;
+       }
++
++      // A recursive function can re-enter before a later reference is reached,
++      // so we conservatively avoid treating variables in such scopes as being
++      // assigned only once for their lifetime.
++      if (isRecursiveFunctionScope(ref.getScope())) {
++        return false;
++      }
+ 
+       // Make sure this assignment is not in a loop.
+       for (BasicBlock block = ref.getBasicBlock();
+@@ -307,6 +313,49 @@ class ReferenceCollectingCallback implements ScopedCallback,
+       return assignment;
+     }
+ 
++    /**
++     * Returns whether the given scope belongs to a recursive function.
++     *
++     * This is a conservative check that looks for a direct reference to the
++     * function's own name inside its body. Nested functions are ignored.
++     */
++    private boolean isRecursiveFunctionScope(Scope scope) {
++      if (scope == null) {
++        return false;
++      }
++
++      Node root = scope.getRootNode();
++      if (root == null || !root.isFunction()) {
++        return false;
++      }
++
++      Node functionName = root.getFirstChild();
++      if (functionName == null || !functionName.isName()) {
++        return false;
++      }
++
++      String name = functionName.getString();
++      if (name.length() == 0) {
++        return false;
++      }
++
++      Node body = root.getLastChild();
++      return body != null && containsNamedReference(body, name);
++    }
++
++    /**
++     * Returns true if the subtree contains a non-declaration reference to the
++     * provided name. Nested functions are not traversed.
++     */
++    private boolean containsNamedReference(Node n, String name) {
++      if (n.isFunction()) {
++        return false;
++      }
++      if (n.isName() && name.equals(n.getString())) {
++        Node parent = n.getParent();
++        int parentType = parent == null ? -1 : parent.getType();
++        if (parentType != Token.VAR
++            && parentType != Token.FUNCTION
++            && parentType != Token.CATCH
++            && parentType != Token.PARAM_LIST
++            && parentType != Token.LABEL) {
++          return true;
++        }
++      }
++      for (Node child = n.getFirstChild(); child != null; child = child.getNext()) {
++        if (containsNamedReference(child, name)) {
++          return true;
++        }
++      }
++      return false;
++    }
++
+     /**
+      * @return Whether the variable is never assigned a value.
+      */
+```

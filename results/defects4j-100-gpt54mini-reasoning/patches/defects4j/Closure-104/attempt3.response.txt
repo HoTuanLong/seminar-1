@@ -1,0 +1,44 @@
+```diff
+--- a/src/com/google/javascript/rhino/jstype/UnionType.java
++++ b/src/com/google/javascript/rhino/jstype/UnionType.java
+@@ -217,10 +217,10 @@ public class UnionType extends JSType {
+       }
+     }
+     JSType result = builder.build();
+-    if (result != null) {
++    if (result != null && !result.isNoType()) {
+       return result;
+-    } else if (this.isObject() && that.isObject()) {
+-      return getNativeType(JSTypeNative.NO_OBJECT_TYPE);
++    } else if (isObjectLike(this) && isObjectLike(that)) {
++      return getNativeType(JSTypeNative.NO_OBJECT_TYPE);
+     } else {
+       return getNativeType(JSTypeNative.NO_TYPE);
+     }
+@@ -472,4 +472,22 @@ public class UnionType extends JSType {
+   public <T> T visit(Visitor<T> visitor) {
+     return visitor.caseUnionType(this);
+   }
++
++  /**
++   * Returns whether the type is object-like: a non-union object type, or a
++   * union type composed only of object, null, and/or void alternates with at
++   * least one object alternate.
++   */
++  private static boolean isObjectLike(JSType type) {
++    if (!(type instanceof UnionType)) {
++      return type.isObject();
++    }
++
++    boolean hasObject = false;
++    for (JSType alternate : ((UnionType) type).alternates) {
++      if (alternate.isObject()) {
++        hasObject = true;
++      } else if (!alternate.isNullType() && !alternate.isVoidType()) {
++        return false;
++      }
++    }
++    return hasObject;
++  }
+ }
+```

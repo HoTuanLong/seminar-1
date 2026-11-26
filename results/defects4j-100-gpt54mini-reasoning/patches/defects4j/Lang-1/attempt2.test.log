@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/org/apache/commons/lang3/math/NumberUtils.java:459
+error: src/main/java/org/apache/commons/lang3/math/NumberUtils.java: patch does not apply

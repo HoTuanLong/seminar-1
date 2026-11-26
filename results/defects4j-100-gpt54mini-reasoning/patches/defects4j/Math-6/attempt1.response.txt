@@ -1,0 +1,22 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
+index 4ab4d5a..e8c4f4d 100644
+--- a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
+@@ -173,6 +173,13 @@ public class NonLinearConjugateGradientOptimizer
+         for (int i = 0; i < n; ++i) {
+             delta += r[i] * searchDirection[i];
+         }
++
++        // If the initial point is already an optimum, the search direction
++        // is null and there is nothing to do.  In particular, attempting a
++        // line search with a null direction would fail to bracket a root.
++        if (delta == 0) {
++            return new PointValuePair(point, computeObjectiveValue(point));
++        }
+ 
+         PointValuePair current = null;
+         int iter = 0;
+         int maxEval = getMaxEvaluations();
+         while (true) {
+```

@@ -1,0 +1,14 @@
+*** Update File: a/src/com/google/javascript/jscomp/NodeUtil.java
+@@ -1198,8 +1198,7 @@
+       case Token.GETELEM:
+       case Token.GETPROP:
+         // There is no information about the locality of object properties.
+         return locals.apply(value);
+       case Token.CALL:
+         return callHasLocalResult(value)
+-            || isToStringMethodCall(value)
+             || locals.apply(value);
+       case Token.NEW:
+         // TODO(nicksantos): This needs to be changed so that it
+         // returns true iff we're sure the value was never aliased from inside
+         // the constructor (similar to callHasLocalResult)

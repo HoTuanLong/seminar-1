@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Math-6",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 28,
+  "duration_seconds": 35.97,
+  "input_tokens": 33907,
+  "output_tokens": 3613,
+  "patch_path": "patches/defects4j/Math-6/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Math-6",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 152,
+  "duration_seconds": 157.31,
+  "input_tokens": 103742,
+  "output_tokens": 25214,
+  "patch_path": "patches/defects4j/Math-6/attempt3.patch",
+  "reason": ""
+ }
+]

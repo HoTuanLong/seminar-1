@@ -1,0 +1,34 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/math3/stat/inference/MannWhitneyUTest.java b/src/main/java/org/apache/commons/math3/stat/inference/MannWhitneyUTest.java
+index 3f0a0a7..5d0f4d1 100644
+--- a/src/main/java/org/apache/commons/math3/stat/inference/MannWhitneyUTest.java
++++ b/src/main/java/org/apache/commons/math3/stat/inference/MannWhitneyUTest.java
+@@ -116,11 +116,11 @@ public class MannWhitneyUTest {
+         /*
+          * U1 = R1 - (n1 * (n1 + 1)) / 2 where R1 is sum of ranks for sample 1,
+          * e.g. x, n1 is the number of observations in sample 1.
+          */
+         final double U1 = sumRankX - (x.length * (x.length + 1)) / 2;
+ 
+         /*
+          * It can be shown that U1 + U2 = n1 * n2
+          */
+-        final double U2 = x.length * y.length - U1;
++        final double U2 = (double) x.length * (double) y.length - U1;
+ 
+         return FastMath.max(U1, U2);
+     }
+@@ -137,10 +137,10 @@ public class MannWhitneyUTest {
+     private double calculateAsymptoticPValue(final double Umin,
+                                              final int n1,
+                                              final int n2)
+         throws ConvergenceException, MaxCountExceededException {
+ 
+-        final int n1n2prod = n1 * n2;
++        final double n1n2prod = (double) n1 * (double) n2;
+ 
+         // http://en.wikipedia.org/wiki/Mann%E2%80%93Whitney_U#Normal_approximation
+         final double EU = n1n2prod / 2.0;
+         final double VarU = n1n2prod * (n1 + n2 + 1) / 12.0;
+ 
+```

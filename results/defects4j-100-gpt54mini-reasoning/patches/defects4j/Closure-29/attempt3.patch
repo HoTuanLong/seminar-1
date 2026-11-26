@@ -1,0 +1,47 @@
+diff --git a/src/com/google/javascript/jscomp/InlineObjectLiterals.java b/src/com/google/javascript/jscomp/InlineObjectLiterals.java
+index 4c1b7e4..8cead29 100644
+--- a/src/com/google/javascript/jscomp/InlineObjectLiterals.java
++++ b/src/com/google/javascript/jscomp/InlineObjectLiterals.java
+@@ -117,6 +117,19 @@ class InlineObjectLiterals implements CompilerPass {
+      * <pre>
+      *   x;
+      *   x.fn();
+      * </pre>
+      */
+     private boolean isInlinableObject(List<Reference> refs) {
++      // Collect all property names that are ever defined on object literals
++      // assigned to this variable. If a property access is seen for a name
++      // that is never defined, inlining would change prototype-chain lookup
++      // semantics by replacing the property access with a local variable that
++      // is initialized to undefined.
++      Set<String> objectKeys = Sets.newHashSet();
++      for (Reference ref : refs) {
++        Node val = ref.getAssignedValue();
++        if (val != null && val.isObjectLit()) {
++          for (Node child = val.getFirstChild(); child != null;
++               child = child.getNext()) {
++            objectKeys.add(child.getString());
++          }
++        }
++      }
++
+       boolean ret = false;
+       for (Reference ref : refs) {
+         Node name = ref.getNode();
+@@ -135,6 +148,14 @@ class InlineObjectLiterals implements CompilerPass {
+           // isn't a perfect algorithm, but it should catch most cases.
+           continue;
+         }
++
++        // Don't inline property accesses for properties that are never defined
++        // on any of the object literals assigned to this variable.
++        // This avoids changing semantics when the property would otherwise be
++        // resolved through the prototype chain.
++        if (!objectKeys.contains(parent.getLastChild().getString())) {
++          return false;
++        }
+ 
+         // Only rewrite VAR declarations or simple assignment statements
+         if (!isVarOrAssignExprLhs(name)) {
+            return false;
+         }

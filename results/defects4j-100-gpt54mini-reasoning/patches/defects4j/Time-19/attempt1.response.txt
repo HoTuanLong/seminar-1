@@ -1,0 +1,36 @@
+```diff
+--- a/src/main/java/org/joda/time/DateTimeZone.java
++++ b/src/main/java/org/joda/time/DateTimeZone.java
+@@ -497,7 +497,7 @@ public abstract class DateTimeZone implements Serializable {
+                 }
+             }
+         } else if (offsetLocal > 0) {
+             long prev = previousTransition(instantAdjusted);
+             if (prev < instantAdjusted) {
+-                int offsetPrev = getOffset(prev);
++                int offsetPrev = getOffset(prev == Long.MIN_VALUE ? prev : prev - 1);
+                 int diff = offsetPrev - offsetLocal;
+                 if (instantAdjusted - prev <= diff) {
+                     return offsetPrev;
+                 }
+@@ -626,6 +626,19 @@ public abstract class DateTimeZone implements Serializable {
+                     }
+                 }
+             }
++        } else {
++            // When the local time is in an overlap, choose the earlier offset.
++            long prev = previousTransition(instantLocal - offset);
++            if (prev < (instantLocal - offset)) {
++                int offsetPrev = getOffset(prev == Long.MIN_VALUE ? prev : prev - 1);
++                int diff = offsetPrev - offset;
++                if (instantLocal - offset - prev <= diff) {
++                    offset = offsetPrev;
++                }
++            }
+         }
+         // check for overflow
+         long instantUTC = instantLocal - offset;
+         // If there is a sign change, but the two values have different signs...
+         if ((instantLocal ^ instantUTC) < 0 && (instantLocal ^ offset) < 0) {
+*** End Patch
+```

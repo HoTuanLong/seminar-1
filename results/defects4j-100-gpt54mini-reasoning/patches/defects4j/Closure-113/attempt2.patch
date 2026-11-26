@@ -1,0 +1,13 @@
+diff --git a/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java b/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+index 7b9d8c1..d5cf4b1 100644
+--- a/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
++++ b/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+@@ -220,7 +220,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+       // Some clients run closure pass multiple times, first with the checks for broken requires turned off. In these cases, we
+       // allow broken requires to be preserved by the first run to
+       // let them be caught in the subsequent run.
+-      if (provided != null) {
++      if (provided != null || requiresLevel.isOn()) {
+         parent.detachFromParent();
+         compiler.reportCodeChange();
+       }

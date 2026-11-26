@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/java/org/apache/commons/lang/BooleanUtils.java:682
+error: src/java/org/apache/commons/lang/BooleanUtils.java: patch does not apply

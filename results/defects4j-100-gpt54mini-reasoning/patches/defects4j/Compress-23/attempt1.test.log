@@ -1,0 +1,5 @@
+ Container apr-f3c576bfcb5e Creating 
+ Container apr-f3c576bfcb5e Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

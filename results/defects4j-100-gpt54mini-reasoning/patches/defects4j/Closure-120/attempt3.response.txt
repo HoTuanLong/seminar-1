@@ -1,0 +1,150 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+index 3df3e7d..f7d2d42 100644
+--- a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
++++ b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+@@ -193,7 +193,7 @@ class ReferenceCollectingCallback implements ScopedCallback,
+   }
+ 
+   /**
+-   * A collection of references. Can be subclassed to apply checks or
++   * A collection of references. Can be subclassed to apply checks or
+    * store additional state when adding.
+    */
+   static class ReferenceCollection implements Iterable<Reference> {
+@@ -206,6 +206,16 @@ class ReferenceCollectingCallback implements ScopedCallback,
+     @Override
+     public Iterator<Reference> iterator() {
+       return references.iterator();
++    }
++
++    /**
++     * Returns true if this collection contains a recursive-function alias
++     * assignment that is unsafe to inline. This conservatively avoids
++     * propagating a value from an outer scope into a recursive function when
++     * that outer-scope variable is reassigned within the recursive scope.
++     */
++    private boolean hasUnsafeAliasInRecursiveScope(Reference ref) {
++      if (!isRecursiveFunctionScope(ref.getScope())) {
++        return false;
++      }
++
++      Node assignedValue = ref.getAssignedValue();
++      if (assignedValue == null || !assignedValue.isName()) {
++        return false;
++      }
++
++      Var assignedVar = ref.getScope().getVar(assignedValue.getString());
++      if (assignedVar == null || assignedVar.scope == ref.getScope()) {
++        return false;
++      }
++
++      ReferenceCollection assignedRefs = referenceMap.get(assignedVar);
++      if (assignedRefs == null) {
++        return false;
++      }
++
++      for (Reference assignedRef : assignedRefs) {
++        if (assignedRef.getScope() == ref.getScope()
++            && (assignedRef.isLvalue() || assignedRef.isInitializingDeclaration())) {
++          return true;
++        }
++      }
++      return false;
+     }
+ 
+     void add(Reference reference) {
+       references.add(reference);
+@@ -230,6 +240,11 @@ class ReferenceCollectingCallback implements ScopedCallback,
+       if (init == null) {
+         return false;
+       }
++
++      if (hasUnsafeAliasInRecursiveScope(init)) {
++        return false;
++      }
+ 
+       Preconditions.checkState(references.get(0).isDeclaration());
+       BasicBlock initBlock = init.getBasicBlock();
+@@ -290,6 +305,11 @@ class ReferenceCollectingCallback implements ScopedCallback,
+       if (ref == null) {
+         return false;
+       }
++
++      if (hasUnsafeAliasInRecursiveScope(ref)) {
++        return false;
++      }
+ 
+       // Make sure this assignment is not in a loop.
+       for (BasicBlock block = ref.getBasicBlock();
+@@ -317,6 +337,40 @@ class ReferenceCollectingCallback implements ScopedCallback,
+       }
+       return assignment;
+     }
++
++    /**
++     * Returns whether the given scope belongs to a recursive function.
++     */
++    private boolean isRecursiveFunctionScope(Scope scope) {
++      if (scope == null) {
++        return false;
++      }
++
++      Node root = scope.getRootNode();
++      if (root == null || !root.isFunction()) {
++        return false;
++      }
++
++      Node functionName = root.getFirstChild();
++      if (functionName == null || !functionName.isName()) {
++        return false;
++      }
++
++      String name = functionName.getString();
++      if (name.length() == 0) {
++        return false;
++      }
++
++      Node body = root.getLastChild();
++      return body != null && containsNamedReference(body, name);
++    }
++
++    /**
++     * Returns true if the subtree contains a non-declaration reference to the
++     * provided name. Nested functions are not traversed.
++     */
++    private boolean containsNamedReference(Node n, String name) {
++      if (n.isFunction()) {
++        return false;
++      }
++      if (n.isName() && name.equals(n.getString())) {
++        Node parent = n.getParent();
++        int parentType = parent == null ? -1 : parent.getType();
++        if (parentType != Token.VAR
++            && parentType != Token.FUNCTION
++            && parentType != Token.CATCH
++            && parentType != Token.PARAM_LIST
++            && parentType != Token.LABEL) {
++          return true;
++        }
++      }
++      for (Node child = n.getFirstChild(); child != null; child = child.getNext()) {
++        if (containsNamedReference(child, name)) {
++          return true;
++        }
++      }
++      return false;
++    }
+ 
+     /**
+      * @return Whether the variable is never assigned a value.
+@@ -487,7 +541,7 @@ class ReferenceCollectingCallback implements ScopedCallback,
+     private final BasicBlock parent;
+ 
+     /**
+-     * Determines whether the block may not be part of the normal control flow,
++     * Determines whether the block may not be part of the normal control flow,
+      * but instead "hoisted" to the top of the scope.
+      */
+     private final boolean isHoisted;
+```

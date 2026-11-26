@@ -1,0 +1,20 @@
+diff --git a/src/com/google/javascript/jscomp/PeepholeOptimizationsPass.java b/src/com/google/javascript/jscomp/PeepholeOptimizationsPass.java
+index 8a3c7c2..d9b7b1a 100644
+--- a/src/com/google/javascript/jscomp/PeepholeOptimizationsPass.java
++++ b/src/com/google/javascript/jscomp/PeepholeOptimizationsPass.java
+@@ -114,11 +114,10 @@ class PeepholeOptimizationsPass
+     if (node.getParent() != null && node.isFunction() || node.isScript()) {
+       ScopeState state = traversalState.peek();
+       if (state.changed) {
+-        // prepare to re-visit the scope:
+-        // when revisiting, only visit the immediate scope
+-        // this reduces the cost of getting to a fixed
+-        // point in global scope.
++        // Prepare to re-visit the scope. Child scopes are revisited as well
++        // so that optimizations exposed by changes in the enclosing scope are
++        // not missed.
+         state.changed = false;
+-        state.traverseChildScopes = false;
+         return true;
+       }
+     }

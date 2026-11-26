@@ -1,0 +1,16 @@
+--- a/src/main/java/org/joda/time/base/BasePeriod.java
++++ b/src/main/java/org/joda/time/base/BasePeriod.java
+@@ -150,8 +150,11 @@ public abstract class BasePeriod
+      * @param duration  the duration, in milliseconds
+      */
+     protected BasePeriod(long duration) {
+-        this(duration, null, null);
+-        // bug [3264409]
++        // A duration has no associated time zone, so convert it using UTC.
++        // The duration-based constructor is intended to produce a time-based
++        // period, avoiding day/month calculations that depend on a chronology.
++        this(duration, PeriodType.time(), ISOChronology.getInstanceUTC());
++        // bug [3264409]
+     }
+ 
+     /**

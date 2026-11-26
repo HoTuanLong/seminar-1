@@ -1,0 +1,14 @@
+```diff
+diff --git a/src/java/org/apache/commons/codec/language/DoubleMetaphone.java b/src/java/org/apache/commons/codec/language/DoubleMetaphone.java
+index 8a2a5bf..6c4db9d 100644
+--- a/src/java/org/apache/commons/codec/language/DoubleMetaphone.java
++++ b/src/java/org/apache/commons/codec/language/DoubleMetaphone.java
+@@ -313,7 +313,7 @@ public class DoubleMetaphone implements StringEncoder {
+                 result.append('K');
+             } else if (contains(value, index + 1, 4, "IER")) {
+-                result.append('J');
++                result.append('J');
+             } else {
+                 result.append('J', 'K');
+             }
+```

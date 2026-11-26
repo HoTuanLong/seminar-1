@@ -1,0 +1,5 @@
+ Container apr-6b81e9f9fb89 Creating 
+ Container apr-6b81e9f9fb89 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

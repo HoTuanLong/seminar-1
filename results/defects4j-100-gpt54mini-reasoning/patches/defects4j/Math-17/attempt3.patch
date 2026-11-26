@@ -1,0 +1,19 @@
+diff --git a/src/main/java/org/apache/commons/math3/dfp/Dfp.java b/src/main/java/org/apache/commons/math3/dfp/Dfp.java
+index 6f3b0f1..d5c7e7f 100644
+--- a/src/main/java/org/apache/commons/math3/dfp/Dfp.java
++++ b/src/main/java/org/apache/commons/math3/dfp/Dfp.java
+@@ -969,6 +969,13 @@ public class Dfp implements FieldElement<Dfp> {
+ 
+         /* handle special cases */
+         if (nans != FINITE || x.nans != FINITE) {
++            if (nans == SNAN || x.nans == SNAN) {
++                field.setIEEEFlagsBits(DfpField.FLAG_INVALID);
++                result = newInstance(getZero());
++                result.nans = QNAN;
++                result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);
++                return result;
++            }
++
+             if (isNaN()) {
+                 return this;
+             }
