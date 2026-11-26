@@ -1,0 +1,8 @@
+ Container apr-70cad2196adc Creating 
+ Container apr-70cad2196adc Created 
+@@RUN python -m unittest -q test.test_jsinterp.TestJSInterpreter.test_call
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK
+@@PASS

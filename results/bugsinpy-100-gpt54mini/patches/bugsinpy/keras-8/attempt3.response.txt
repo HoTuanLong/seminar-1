@@ -1,0 +1,45 @@
+```diff
+--- a/keras/engine/network.py
++++ b/keras/engine/network.py
+@@ -611,7 +611,7 @@
+         # It acts as a queue that maintains any unprocessed
+         # layer call until it becomes possible to process it
+         # (i.e. until the input tensors to the call all exist).
+-        unprocessed_nodes = {}
++        unprocessed_nodes = []
+ 
+         def add_unprocessed_node(layer, node_data):
+             if layer not in unprocessed_nodes:
+                 unprocessed_nodes[layer] = [node_data]
+@@ -657,7 +657,7 @@
+             inbound_nodes_data = layer_data['inbound_nodes']
+             for node_data in inbound_nodes_data:
+                 # We don't process nodes (i.e. make layer calls)
+                 # on the fly because the inbound node may not yet exist,
+                 # in case of layer shared at different topological depths
+                 # (e.g. a model such as A(B(A(B(x)))))
+-                add_unprocessed_node(layer, node_data)
++                unprocessed_nodes.append((layer, node_data))
+ 
+         # First, we create all layers and enqueue nodes to be processed
+         for layer_data in config['layers']:
+             process_layer(layer_data)
+@@ -666,11 +666,14 @@
+         # Nodes that cannot yet be processed (if the inbound node
+         # does not yet exist) are re-enqueued, and the process
+         # is repeated until all nodes are processed.
+         while unprocessed_nodes:
++            current_unprocessed_nodes = unprocessed_nodes
++            unprocessed_nodes = []
+             for layer_data in config['layers']:
+                 layer = created_layers[layer_data['name']]
+-                if layer in unprocessed_nodes:
+-                    for node_data in unprocessed_nodes.pop(layer):
++                for unprocessed_layer, node_data in current_unprocessed_nodes:
++                    if unprocessed_layer is layer:
+                         process_node(layer, node_data)
+ 
+         name = config.get('name')
+         input_tensors = []
+         output_tensors = []
+```

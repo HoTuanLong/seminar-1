@@ -1,0 +1,22 @@
+--- a/src/java/org/apache/commons/cli/OptionBuilder.java
++++ b/src/java/org/apache/commons/cli/OptionBuilder.java
+@@ -228,6 +228,7 @@ public final class OptionBuilder
+     public static Option create() throws IllegalArgumentException
+     {
+         if (longopt == null)
+         {
+             OptionBuilder.reset();
+             throw new IllegalArgumentException("must specify longopt");
+         }
+ 
+-        return create(null);
++        try
++        {
++            return create(null);
++        }
++        catch (RuntimeException e)
++        {
++            OptionBuilder.reset();
++            throw e;
++        }
+     }

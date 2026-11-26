@@ -1,0 +1,4 @@
+git apply failed: error: patch failed: keras/engine/training_utils.py:392
+error: keras/engine/training_utils.py: patch does not apply
+error: patch failed: keras/utils/data_utils.py:560
+error: keras/utils/data_utils.py: patch does not apply

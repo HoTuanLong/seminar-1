@@ -1,0 +1,76 @@
+ Container apr-93af3a2edccf Creating 
+ Container apr-93af3a2edccf Created 
+@@RUN pytest pandas/tests/extension/decimal/test_decimal.py::test_indexing_no_materialize 
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/pandas, inifile: setup.cfg
+plugins: hypothesis-5.16.0
+collected 1 item
+
+pandas/tests/extension/decimal/test_decimal.py F                         [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_indexing_no_materialize _________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7932cc5151c0>
+
+    def test_indexing_no_materialize(monkeypatch):
+        # See https://github.com/pandas-dev/pandas/issues/29708
+        # Ensure that indexing operations do not materialize (convert to a numpy
+        # array) the ExtensionArray unnecessary
+    
+        def DecimalArray__array__(self, dtype=None):
+            raise Exception("tried to convert a DecimalArray to a numpy array")
+    
+        monkeypatch.setattr(DecimalArray, "__array__", DecimalArray__array__, raising=False)
+    
+        data = make_data()
+        s = pd.Series(DecimalArray(data))
+        df = pd.DataFrame({"a": s, "b": range(len(s))})
+    
+        # ensure the following operations do not raise an error
+        s[s > 0.5]
+        df[s > 0.5]
+>       s.at[0]
+
+pandas/tests/extension/decimal/test_decimal.py:500: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pandas/core/indexing.py:2160: in __getitem__
+    return self.obj._get_value(*key, takeable=self._takeable)
+pandas/core/series.py:994: in _get_value
+    return self.index.get_value(self._values, label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RangeIndex(start=0, stop=100, step=1)
+series = <DecimalArray>
+[  Decimal('0.421083118004534906475555544602684676647186279296875'),
+ Decimal('0.9620461832804508839345...3826923370361328125'),
+    Decimal('0.60909007054898278710197701002471148967742919921875')]
+Length: 100, dtype: decimal
+key = 0
+
+    @Appender(_index_shared_docs["get_value"] % _index_doc_kwargs)
+    def get_value(self, series, key):
+    
+        # if we have something that is Index-like, then
+        # use this, e.g. DatetimeIndex
+        # Things like `Series._get_value` (via .at) pass the EA directly here.
+        s = getattr(series, "_values", series)
+        if isinstance(s, (ExtensionArray, Index)) and is_scalar(key):
+            # GH 20882, 21257
+            # Unify Index and ExtensionArray treatment
+            # First try to convert the key to a location.
+            #
+            # Avoid materializing the underlying Series values here, since
+            # boolean indexing can pass an ExtensionArray-backed boolean
+            # Series as `key`. In that case, using `series._values` preserves
+            # the array without forcing a numpy conversion of the data.
+>           s = series._values
+E           AttributeError: 'DecimalArray' object has no attribute '_values'
+
+pandas/core/indexes/base.py:4502: AttributeError
+=========================== short test summary info ============================
+FAILED pandas/tests/extension/decimal/test_decimal.py::test_indexing_no_materialize
+============================== 1 failed in 0.62s ===============================
+@@FAIL
+

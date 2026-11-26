@@ -1,0 +1,52 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/TypedScopeCreator.java b/src/com/google/javascript/jscomp/TypedScopeCreator.java
+index 7f4f2d1..d8f7f4a 100644
+--- a/src/com/google/javascript/jscomp/TypedScopeCreator.java
++++ b/src/com/google/javascript/jscomp/TypedScopeCreator.java
+@@ -1,6 +1,7 @@
+ /*
+  * Copyright 2004 Google Inc.
+  *
++ *
+  * Licensed under the Apache License, Version 2.0 (the "License");
+  * you may not use this file except in compliance with the License.
+  * You may obtain a copy of the License at
+@@ -18,6 +19,7 @@
+ import static com.google.javascript.rhino.jstype.JSTypeNative.VOID_TYPE;
+ 
+ import com.google.common.annotations.VisibleForTesting;
++import com.google.common.base.Preconditions;
+ import javax.annotation.Nullable;
+ import com.google.common.base.Preconditions;
+ import com.google.common.collect.Lists;
+@@ -742,7 +744,7 @@ final class TypedScopeCreator implements ScopeCreator {
+         JSType jsType = getDeclaredTypeInAnnotation(t, member, info);
+         Node name = member.getLastChild();
+         if (jsType != null &&
+-            (name.getType() == Token.NAME || name.getType() == Token.STRING)) {
++            (name.getType() == Token.NAME || name.getType() == Token.STRING) && !name.isQuotedString()) {
+           thisType.defineDeclaredProperty(
+               name.getString(),
+               jsType,
+diff --git a/src/com/google/javascript/jscomp/AmbiguateProperties.java b/src/com/google/javascript/jscomp/AmbiguateProperties.java
+index 2f8f0f1..f3d2a1c 100644
+--- a/src/com/google/javascript/jscomp/AmbiguateProperties.java
++++ b/src/com/google/javascript/jscomp/AmbiguateProperties.java
+@@ -1,6 +1,7 @@
+ /*
+  * Copyright 2008 Google Inc.
+  *
++ *
+  * Licensed under the Apache License, Version 2.0 (the "License");
+  * you may not use this file except in compliance with the License.
+  * You may obtain a copy of the License at
+@@ -286,7 +287,7 @@ class AmbiguateProperties implements CompilerPass {
+             // We only want keys that are strings (not numbers), and only keys
+             // that were unquoted.
+             if (key.getType() == Token.STRING) {
+-              if (!key.isQuotedString()) {
++              if (!key.isQuotedString() && !isInvalidatingType(getJSType(n.getFirstChild()))) {
+                 JSType jstype = getJSType(n.getFirstChild());
+                 maybeMarkCandidate(key, jstype, t);
+               } else {
+```

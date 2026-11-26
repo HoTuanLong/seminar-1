@@ -1,0 +1,48 @@
+```diff
+--- a/pandas/core/internals/concat.py
++++ b/pandas/core/internals/concat.py
+@@ -1,6 +1,7 @@
+ # TODO: Needs a better name; too many modules are already called "concat"
+ from collections import defaultdict
+ import copy
++from functools import reduce
+ 
+ import numpy as np
+ 
+@@ -247,6 +248,18 @@
+     if _is_uniform_reindex(join_units):
+         # FIXME: integrate property
+         empty_dtype = join_units[0].block.dtype
++
++        # When all join units are extension blocks with the same dtype, but
++        # some are missing, we still want to preserve the extension dtype
++        # rather than falling back to object. This is especially important for
++        # datetime-like extension blocks in merge operations.
++        if (
++            is_datetime64_dtype(empty_dtype)
++            or is_datetime64tz_dtype(empty_dtype)
++            or is_timedelta64_dtype(empty_dtype)
++        ):
++            upcasted_na = join_units[0].block.fill_value
++            return empty_dtype, upcasted_na
++
+         upcasted_na = join_units[0].block.fill_value
+         return empty_dtype, upcasted_na
+ 
+@@ -286,6 +299,15 @@
+         elif is_extension_array_dtype(dtype):
+             upcast_cls = "object"
+         elif is_float_dtype(dtype) or is_numeric_dtype(dtype):
+             upcast_cls = dtype.name
++        elif is_datetime64_dtype(dtype) or is_datetime64tz_dtype(dtype):
++            # Datetime-like dtypes should be grouped together so that missing
++            # values do not force an object upcast when concatenating with
++            # non-missing datetime blocks.
++            upcast_cls = "datetime"
++        elif is_timedelta64_dtype(dtype):
++            upcast_cls = "timedelta"
+         else:
+             upcast_cls = "float"
+ 
+*** End Patch
+```

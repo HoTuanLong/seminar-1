@@ -1,0 +1,30 @@
+diff --git a/gson/src/main/java/com/google/gson/stream/JsonReader.java b/gson/src/main/java/com/google/gson/stream/JsonReader.java
+--- a/gson/src/main/java/com/google/gson/stream/JsonReader.java
++++ b/gson/src/main/java/com/google/gson/stream/JsonReader.java
+@@ -676,7 +676,7 @@ public class JsonReader implements Closeable {
+     } else if (p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED) {
+         peekedString = nextQuotedValue(p == PEEKED_SINGLE_QUOTED ? '\'' : '"');
+       try {
+-        long result = Long.parseLong(peekedString);
++        long result = Long.parseLong(peekedString.trim());
+         peeked = PEEKED_NONE;
+         pathIndices[stackSize - 1]++;
+         return result;
+@@ -689,7 +689,7 @@ public class JsonReader implements Closeable {
+     }
+ 
+     peeked = PEEKED_BUFFERED;
+-    double asDouble = Double.parseDouble(peekedString); // don't catch this NumberFormatException.
++    double asDouble = Double.parseDouble(peekedString.trim()); // don't catch this NumberFormatException.
+     long result = (long) asDouble;
+     if (result != asDouble) { // Make sure no precision was lost casting to 'long'.
+       throw new NumberFormatException("Expected a long but was " + peekedString
+@@ -769,7 +769,7 @@ public class JsonReader implements Closeable {
+     }
+ 
+     peeked = PEEKED_BUFFERED;
+-    double asDouble = Double.parseDouble(peekedString); // don't catch this NumberFormatException.
++    double asDouble = Double.parseDouble(peekedString.trim()); // don't catch this NumberFormatException.
+     result = (int) asDouble;
+     if (result != asDouble) { // Make sure no precision was lost casting to 'int'.
+       throw new NumberFormatException("Expected an int but was " + peekedString

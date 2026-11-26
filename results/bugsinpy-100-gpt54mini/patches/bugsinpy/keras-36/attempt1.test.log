@@ -1,0 +1,266 @@
+ Container apr-ea341f96ab48 Creating 
+ Container apr-ea341f96ab48 Created 
+@@RUN pytest tests/keras/layers/convolutional_test.py::test_separable_conv_1d
+============================= test session starts ==============================
+platform linux -- Python 3.7.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1 -- /work/keras/env/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/keras, inifile: pytest.ini
+plugins: xdist-1.32.0, forked-1.1.3
+gw0 I / gw1 I
+[gw0] linux Python 3.7.3 cwd: /work/keras
+[gw1] linux Python 3.7.3 cwd: /work/keras
+[gw1] Python 3.7.3 | packaged by conda-forge | (default, Dec  6 2019, 08:54:18)  -- [GCC 7.3.0]
+[gw0] Python 3.7.3 | packaged by conda-forge | (default, Dec  6 2019, 08:54:18)  -- [GCC 7.3.0]
+gw0 [1] / gw1 [1]
+
+scheduling tests via LoadScheduling
+
+tests/keras/layers/convolutional_test.py::test_separable_conv_1d 
+[gw1] [100%] FAILED tests/keras/layers/convolutional_test.py::test_separable_conv_1d 
+
+=================================== FAILURES ===================================
+____________________________ test_separable_conv_1d ____________________________
+[gw1] linux -- Python 3.7.3 /work/keras/env/bin/python3
+TypeError: int() argument must be a string, a bytes-like object or a number, not 'tuple'
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.mark.skipif(K.backend() != 'tensorflow', reason='Requires TF backend')
+    @keras_test
+    def test_separable_conv_1d():
+        num_samples = 2
+        filters = 6
+        stack_size = 3
+        num_step = 9
+    
+        for padding in _convolution_paddings:
+            for strides in [1, 2]:
+                for multiplier in [1, 2]:
+                    for dilation_rate in [1, 2]:
+                        if padding == 'same' and strides != 1:
+                            continue
+                        if dilation_rate != 1 and strides != 1:
+                            continue
+    
+                        layer_test(convolutional.SeparableConv1D,
+                                   kwargs={'filters': filters,
+                                           'kernel_size': 3,
+                                           'padding': padding,
+                                           'strides': strides,
+                                           'depth_multiplier': multiplier,
+                                           'dilation_rate': dilation_rate},
+>                                  input_shape=(num_samples, num_step, stack_size))
+
+tests/keras/layers/convolutional_test.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+keras/utils/test_utils.py:89: in layer_test
+    y = layer(x)
+keras/engine/topology.py:617: in __call__
+    output = self.call(inputs, **kwargs)
+keras/layers/convolutional.py:1222: in call
+    dilation_rate=self.dilation_rate)
+keras/backend/tensorflow_backend.py:3433: in separable_conv1d
+    data_format=tf_data_format)
+env/lib/python3.7/site-packages/tensorflow/python/ops/nn_impl.py:674: in separable_conv2d
+    op=op)
+env/lib/python3.7/site-packages/tensorflow/python/ops/nn_ops.py:434: in with_space_to_batch
+    data_format=data_format)
+env/lib/python3.7/site-packages/tensorflow/python/ops/nn_ops.py:466: in __init__
+    dilation_rate, dtypes.int32, name="dilation_rate")
+env/lib/python3.7/site-packages/tensorflow/python/framework/ops.py:1039: in convert_to_tensor
+    return convert_to_tensor_v2(value, dtype, preferred_dtype, name)
+env/lib/python3.7/site-packages/tensorflow/python/framework/ops.py:1097: in convert_to_tensor_v2
+    as_ref=False)
+env/lib/python3.7/site-packages/tensorflow/python/framework/ops.py:1175: in internal_convert_to_tensor
+    ret = conversion_func(value, dtype=dtype, name=name, as_ref=as_ref)
+env/lib/python3.7/site-packages/tensorflow/python/framework/constant_op.py:304: in _constant_tensor_conversion_function
+    return constant(v, dtype=dtype, name=name)
+env/lib/python3.7/site-packages/tensorflow/python/framework/constant_op.py:245: in constant
+    allow_broadcast=True)
+env/lib/python3.7/site-packages/tensorflow/python/framework/constant_op.py:283: in _constant_impl
+    allow_broadcast=allow_broadcast))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+values = (1, (1,)), dtype = tf.int32, shape = None, verify_shape = False
+allow_broadcast = True
+
+    @tf_export(v1=["make_tensor_proto"])
+    def make_tensor_proto(values, dtype=None, shape=None, verify_shape=False,
+                          allow_broadcast=False):
+      """Create a TensorProto.
+    
+      Args:
+        values:         Values to put in the TensorProto.
+        dtype:          Optional tensor_pb2 DataType value.
+        shape:          List of integers representing the dimensions of tensor.
+        verify_shape:   Boolean that enables verification of a shape of values.
+        allow_broadcast:Boolean that enables allowing scalars and 1 length vector
+            broadcasting. Cannot be true when verify_shape is true.
+    
+      Returns:
+        A `TensorProto`. Depending on the type, it may contain data in the
+        "tensor_content" attribute, which is not directly useful to Python programs.
+        To access the values you should convert the proto back to a numpy ndarray
+        with `tf.make_ndarray(proto)`.
+    
+        If `values` is a `TensorProto`, it is immediately returned; `dtype` and
+        `shape` are ignored.
+    
+      Raises:
+        TypeError:  if unsupported types are provided.
+        ValueError: if arguments have inappropriate values or if verify_shape is
+         True and shape of values is not equals to a shape from the argument.
+    
+      make_tensor_proto accepts "values" of a python scalar, a python list, a
+      numpy ndarray, or a numpy scalar.
+    
+      If "values" is a python scalar or a python list, make_tensor_proto
+      first convert it to numpy ndarray. If dtype is None, the
+      conversion tries its best to infer the right numpy data
+      type. Otherwise, the resulting numpy array has a compatible data
+      type with the given dtype.
+    
+      In either case above, the numpy ndarray (either the caller provided
+      or the auto converted) must have the compatible type with dtype.
+    
+      make_tensor_proto then converts the numpy array to a tensor proto.
+    
+      If "shape" is None, the resulting tensor proto represents the numpy
+      array precisely.
+    
+      Otherwise, "shape" specifies the tensor's shape and the numpy array
+      can not have more elements than what "shape" specifies.
+    
+      """
+      if allow_broadcast and verify_shape:
+        raise ValueError("allow_broadcast and verify_shape are not both allowed.")
+      if isinstance(values, tensor_pb2.TensorProto):
+        return values
+    
+      if dtype:
+        dtype = dtypes.as_dtype(dtype)
+    
+      is_quantized = (
+          dtype in [
+              dtypes.qint8, dtypes.quint8, dtypes.qint16, dtypes.quint16,
+              dtypes.qint32
+          ])
+    
+      # We first convert value to a numpy array or scalar.
+      if isinstance(values, (np.ndarray, np.generic)):
+        if dtype:
+          nparray = values.astype(dtype.as_numpy_dtype)
+        else:
+          nparray = values
+      elif callable(getattr(values, "__array__", None)) or isinstance(
+          getattr(values, "__array_interface__", None), dict):
+        # If a class has the __array__ method, or __array_interface__ dict, then it
+        # is possible to convert to numpy array.
+        nparray = np.asarray(values, dtype=dtype)
+    
+        # This is the preferred way to create an array from the object, so replace
+        # the `values` with the array so that _FlattenToStrings is not run.
+        values = nparray
+      else:
+        if values is None:
+          raise ValueError("None values not supported.")
+        # if dtype is provided, forces numpy array to be the type
+        # provided if possible.
+        if dtype and dtype.is_numpy_compatible:
+          np_dt = dtype.as_numpy_dtype
+        else:
+          np_dt = None
+        # If shape is None, numpy.prod returns None when dtype is not set, but raises
+        # exception when dtype is set to np.int64
+        if shape is not None and np.prod(shape, dtype=np.int64) == 0:
+          nparray = np.empty(shape, dtype=np_dt)
+        else:
+          _AssertCompatible(values, dtype)
+>         nparray = np.array(values, dtype=np_dt)
+E         ValueError: setting an array element with a sequence.
+
+env/lib/python3.7/site-packages/tensorflow/python/framework/tensor_util.py:467: ValueError
+----------------------------- Captured stderr call -----------------------------
+WARNING:tensorflow:From /work/keras/env/lib/python3.7/site-packages/tensorflow/python/framework/op_def_library.py:263: colocate_with (from tensorflow.python.framework.ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Colocations handled automatically by placer.
+------------------------------ Captured log call -------------------------------
+WARNING  tensorflow:deprecation.py:323 From /work/keras/env/lib/python3.7/site-packages/tensorflow/python/framework/op_def_library.py:263: colocate_with (from tensorflow.python.framework.ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Colocations handled automatically by placer.
+=============================== warnings summary ===============================
+env/lib/python3.7/site-packages/tensorflow/python/pywrap_tensorflow_internal.py:15
+env/lib/python3.7/site-packages/tensorflow/python/pywrap_tensorflow_internal.py:15
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/pywrap_tensorflow_internal.py:15: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    import imp
+
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:526
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:526
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:526: FutureWarning: Passing (type, 1) or '1type' as a synonym of type is deprecated; in a future version of numpy, it will be understood as (type, (1,)) / '(1,)type'.
+    _np_qint8 = np.dtype([("qint8", np.int8, 1)])
+
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:527
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:527
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:527: FutureWarning: Passing (type, 1) or '1type' as a synonym of type is deprecated; in a future version of numpy, it will be understood as (type, (1,)) / '(1,)type'.
+    _np_quint8 = np.dtype([("quint8", np.uint8, 1)])
+
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:528
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:528
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:528: FutureWarning: Passing (type, 1) or '1type' as a synonym of type is deprecated; in a future version of numpy, it will be understood as (type, (1,)) / '(1,)type'.
+    _np_qint16 = np.dtype([("qint16", np.int16, 1)])
+
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:529
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:529
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:529: FutureWarning: Passing (type, 1) or '1type' as a synonym of type is deprecated; in a future version of numpy, it will be understood as (type, (1,)) / '(1,)type'.
+    _np_quint16 = np.dtype([("quint16", np.uint16, 1)])
+
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:530
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:530
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:530: FutureWarning: Passing (type, 1) or '1type' as a synonym of type is deprecated; in a future version of numpy, it will be understood as (type, (1,)) / '(1,)type'.
+    _np_qint32 = np.dtype([("qint32", np.int32, 1)])
+
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:535
+env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:535
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/framework/dtypes.py:535: FutureWarning: Passing (type, 1) or '1type' as a synonym of type is deprecated; in a future version of numpy, it will be understood as (type, (1,)) / '(1,)type'.
+    np_resource = np.dtype([("resource", np.ubyte, 1)])
+
+env/lib/python3.7/site-packages/tensorflow/python/util/nest.py:823
+env/lib/python3.7/site-packages/tensorflow/python/util/nest.py:823
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/util/nest.py:823: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working
+    _pywrap_tensorflow.RegisterType("Mapping", _collections.Mapping)
+
+env/lib/python3.7/site-packages/tensorflow/python/util/nest.py:824
+env/lib/python3.7/site-packages/tensorflow/python/util/nest.py:824
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/util/nest.py:824: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working
+    _pywrap_tensorflow.RegisterType("Sequence", _collections.Sequence)
+
+env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/data_structures.py:312
+env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/data_structures.py:312
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/data_structures.py:312: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working
+    class _ListWrapper(List, collections.MutableSequence,
+
+env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/data_structures.py:546
+env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/data_structures.py:546
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/data_structures.py:546: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working
+    class _DictWrapper(Mapping, collections.MutableMapping):
+
+env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448
+env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448
+  /work/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working
+    class _ObjectIdentitySet(collections.MutableSet):
+
+keras/callbacks.py:18
+keras/callbacks.py:18
+  /work/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working
+    from collections import Iterable
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+========================== slowest 10 test durations ===========================
+0.13s call     tests/keras/layers/convolutional_test.py::test_separable_conv_1d
+
+(0.00 durations hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/keras/layers/convolutional_test.py::test_separable_conv_1d - Val...
+======================== 1 failed, 26 warnings in 7.29s ========================
+@@FAIL
+

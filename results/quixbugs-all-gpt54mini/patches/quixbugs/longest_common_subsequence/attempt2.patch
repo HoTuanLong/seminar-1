@@ -1,0 +1,30 @@
+--- a/python_programs/longest_common_subsequence.py
++++ b/python_programs/longest_common_subsequence.py
+@@ -1,13 +1,17 @@
+ def longest_common_subsequence(a, b):
+     if not a or not b:
+         return ''
+ 
+     elif a[0] == b[0]:
+         return a[0] + longest_common_subsequence(a[1:], b)
+ 
+     else:
+-        return max(
+-            longest_common_subsequence(a, b[1:]),
+-            longest_common_subsequence(a[1:], b),
+-            key=len
+-        )
++        left = longest_common_subsequence(a, b[1:])
++        right = longest_common_subsequence(a[1:], b)
++
++        if len(left) > len(right):
++            return left
++        elif len(right) > len(left):
++            return right
++        else:
++            return left if left <= right else right
+ 
+ 
+ 
+ """
+ Longest Common Subsequence

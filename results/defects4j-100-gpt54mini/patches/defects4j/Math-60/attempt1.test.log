@@ -1,0 +1,5 @@
+ Container apr-1e88ced870dc Creating 
+ Container apr-1e88ced870dc Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

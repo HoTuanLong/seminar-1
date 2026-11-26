@@ -1,0 +1,35 @@
+```diff
+--- a/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
++++ b/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
+@@ -398,6 +398,13 @@
+         private Class<?> extractRawTypeOf(Type type) {
++            if (type == null) {
++                /*
++                 * When a type variable cannot be resolved from the current context,
++                 * deep stubs should gracefully fall back to Object rather than fail.
++                 */
++                return Object.class;
++            }
+             if (type instanceof Class) {
+                 return (Class<?>) type;
+             }
+@@ -423,6 +430,10 @@
+         }
+ 
+         private Type extractActualBoundedTypeOf(Type type) {
++            if (type == null) {
++                return Object.class;
++            }
+             if (type instanceof TypeVariable) {
+                 /*
+                 If type is a TypeVariable, then it is needed to gather data elsewhere. Usually TypeVariables are declared
+@@ -430,7 +441,7 @@
+                 */
+                 return extractActualBoundedTypeOf(contextualActualTypeParameters.get(type));
+             }
+-            if (type instanceof BoundedType) {
++            if (type instanceof BoundedType) {
+                 Type actualFirstBound = extractActualBoundedTypeOf(((BoundedType) type).firstBound());
+                 if (!(actualFirstBound instanceof BoundedType)) {
+                     return type; // avoid going one step further, ie avoid : O(TypeVar) -> K(TypeVar) -> Some ParamType
+```

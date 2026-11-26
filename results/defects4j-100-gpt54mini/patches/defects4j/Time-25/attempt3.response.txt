@@ -1,0 +1,23 @@
+```diff
+--- a/src/main/java/org/joda/time/DateTimeZone.java
++++ b/src/main/java/org/joda/time/DateTimeZone.java
+@@ -518,7 +518,7 @@
+         // adjust instantLocal using the estimate and recalc the offset
+         int offset = getOffset(instantLocal - offsetLocal);
+         // if the offsets differ, we must be near a DST boundary
+-        if (offsetLocal != offset) {
++        if (offsetLocal != offset && offsetLocal < 0) {
+             // if strict then always check if in DST gap
+             // otherwise only check if zone in Western hemisphere (as the
+             // value of offset is already correct for Eastern hemisphere)
+@@ -526,7 +526,7 @@
+                 // determine if we are in the DST gap
+                 long nextLocal = nextTransition(instantLocal - offsetLocal);
+                 if (nextLocal == (instantLocal - offsetLocal)) {
+-                    nextLocal = Long.MAX_VALUE;
++                    nextLocal = instantLocal - offsetLocal;
+                 }
+                 long nextAdjusted = nextTransition(instantLocal - offset);
+                 if (nextAdjusted == (instantLocal - offset)) {
+*** End Patch
+```

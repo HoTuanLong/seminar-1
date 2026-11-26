@@ -1,0 +1,8 @@
+ Container apr-f718987335a4 Creating 
+ Container apr-f718987335a4 Created 
+@@RUN python -m unittest -q tests.test_utils_url.CanonicalizeUrlTest.test_canonicalize_url_idna_exceptions
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+@@PASS

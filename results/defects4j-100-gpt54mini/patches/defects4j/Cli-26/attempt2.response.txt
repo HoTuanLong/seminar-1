@@ -1,0 +1,71 @@
+```diff
+--- a/src/java/org/apache/commons/cli/OptionBuilder.java
++++ b/src/java/org/apache/commons/cli/OptionBuilder.java
+@@ -228,6 +228,7 @@ public final class OptionBuilder
+     public static Option create() throws IllegalArgumentException
+     {
+         if (longopt == null)
+         {
+             OptionBuilder.reset();
+             throw new IllegalArgumentException("must specify longopt");
+         }
+ 
+-        return create(null);
++        try
++        {
++            return create(null);
++        }
++        finally
++        {
++            OptionBuilder.reset();
++        }
+     }
+ 
+     /**
+      * Create an Option using the current settings and with
+      * the specified Option <code>char</code>.
+@@ -247,17 +248,20 @@ public final class OptionBuilder
+      */
+     public static Option create(String opt) throws IllegalArgumentException
+     {
+-            // create the option
+-        Option option = new Option(opt, description);
+-
+-            // set the option properties
+-            option.setLongOpt(longopt);
+-            option.setRequired(required);
+-            option.setOptionalArg(optionalArg);
+-            option.setArgs(numberOfArgs);
+-            option.setType(type);
+-            option.setValueSeparator(valuesep);
+-            option.setArgName(argName);
+-            // reset the OptionBuilder properties
+-            OptionBuilder.reset();
+-
+-        // return the Option instance
+-        return option;
++        try
++        {
++                // create the option
++            Option option = new Option(opt, description);
++
++                // set the option properties
++                option.setLongOpt(longopt);
++                option.setRequired(required);
++                option.setOptionalArg(optionalArg);
++                option.setArgs(numberOfArgs);
++                option.setType(type);
++                option.setValueSeparator(valuesep);
++                option.setArgName(argName);
++
++            // return the Option instance
++            return option;
++        }
++        finally
++        {
++            // reset the OptionBuilder properties
++            OptionBuilder.reset();
++        }
+     }
+ }
+```

@@ -1,0 +1,47 @@
+```diff
+--- a/pandas/core/groupby/groupby.py
++++ b/pandas/core/groupby/groupby.py
+@@ -1930,31 +1930,31 @@
+             result = concat(results, axis=0, keys=q)
+             # fix levels to place quantiles on the inside
+             # TODO(GH-10710): Ideally, we could write this as
+             #  >>> result.stack(0).loc[pd.IndexSlice[:, ..., q], :]
+             #  but this hits https://github.com/pandas-dev/pandas/issues/10710
+             #  which doesn't reorder the list-like `q` on the inner level.
+             order = np.roll(list(range(result.index.nlevels)), -1)
+             result = result.reorder_levels(order)
+             result = result.reindex(q, level=-1)
+ 
+             # fix order.
+-            hi = len(q) * self.ngroups
+-            arr = np.arange(0, hi, self.ngroups)
+-            arrays = []
+-
+-            for i in range(self.ngroups):
+-                arr2 = arr + i
+-                arrays.append(arr2)
+-
+-            indices = np.concatenate(arrays)
+-            assert len(indices) == len(result)
+-            return result.take(indices)
++            # The concatenated result is ordered by quantile blocks. Reorder to
++            # group-major order, but only for the rows that are actually present
++            # in the result. This avoids assuming a full cartesian product when
++            # some groups are empty or when the cythonized path drops rows.
++            if len(result) == 0:
++                return result
++
++            nqs = len(q)
++            if nqs == 1:
++                return result
++
++            indices = np.concatenate(
++                [np.arange(i, len(result), nqs) for i in range(nqs)]
++            )
++            return result.take(indices)
+ 
+     @Substitution(name="groupby")
+     def ngroup(self, ascending: bool = True):
+         """
+         Number each group from 0 to the number of groups - 1.
+```

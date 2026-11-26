@@ -1,0 +1,13 @@
+```diff
+--- a/src/com/google/javascript/jscomp/TypeInference.java
++++ b/src/com/google/javascript/jscomp/TypeInference.java
+@@ -684,7 +684,7 @@ class TypeInference
+       if (previous == null) {
+         map.put(template, resolved);
+       } else {
+-        JSType join = previous.getLeastSupertype(resolved);
++        JSType join = previous.getGreatestSubtype(resolved);
+         map.put(template, join);
+       }
+     }
+```

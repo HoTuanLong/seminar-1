@@ -1,0 +1,23 @@
+```diff
+--- a/pandas/core/internals/blocks.py
++++ b/pandas/core/internals/blocks.py
+@@ -892,7 +892,10 @@ class Block(PandasObject):
+         elif (
+             len(arr_value.shape)
+             and arr_value.shape[0] == values.shape[0]
+             and arr_value.size == values.size
+         ):
+             values[indexer] = value
+             try:
+-                values = values.astype(arr_value.dtype)
++                # arr_value.dtype may be an object dtype or otherwise not
++                # suitable for astype() here (e.g. categorical scalars).
++                # In that case, keep the current dtype rather than raising.
++                values = values.astype(np.asarray(arr_value).dtype)
+             except ValueError:
+                 pass
+ 
+         # set
+         else:
+*** End Patch
+```

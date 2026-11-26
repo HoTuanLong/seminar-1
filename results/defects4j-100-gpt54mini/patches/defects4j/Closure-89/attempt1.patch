@@ -1,0 +1,53 @@
+diff --git a/src/com/google/javascript/jscomp/CollapseProperties.java b/src/com/google/javascript/jscomp/CollapseProperties.java
+index 7f4f2f1..d8f7f2a 100644
+--- a/src/com/google/javascript/jscomp/CollapseProperties.java
++++ b/src/com/google/javascript/jscomp/CollapseProperties.java
+@@ -1,4 +1,4 @@
+ /*
+  * Copyright 2006 The Closure Compiler Authors.
+  *
+@@ -392,7 +392,8 @@ class CollapseProperties implements CompilerPass {
+     // Handle this name first so that nested object literals get unrolled.
+     if (n.canCollapse() && canCollapseChildNames) {
+       updateObjLitOrFunctionDeclaration(n, alias);
+-    }
++      canCollapseChildNames = false;
++    }
+ 
+     if (n.props != null) {
+       for (Name p : n.props) {
+diff --git a/src/com/google/javascript/jscomp/GlobalNamespace.java b/src/com/google/javascript/jscomp/GlobalNamespace.java
+index 2f0f8f1..f3d8f2b 100644
+--- a/src/com/google/javascript/jscomp/GlobalNamespace.java
++++ b/src/com/google/javascript/jscomp/GlobalNamespace.java
+@@ -1,4 +1,4 @@
+ /*
+  * Copyright 2006 The Closure Compiler Authors.
+  *
+@@ -548,7 +548,7 @@ class GlobalNamespace {
+       if (type == Type.OTHER || globalSets != 1 || localSets != 0) {
+         return false;
+       }
+-
++      
+       // Don't try to collapse if the one global set is a twin reference.
+       // We could theoretically handle this case in CollapseProperties, but
+       // it's probably not worth the effort.
+@@ -560,7 +560,7 @@ class GlobalNamespace {
+       if (isClassOrEnum) {
+         return true;
+       }
+-
++      
+       // If this is a key of an aliased object literal, then it will be aliased
+       // later. So we won't be able to collapse its properties.
+       if (parent != null && parent.shouldKeepKeys()) {
+@@ -571,7 +571,7 @@ class GlobalNamespace {
+       if (type != Type.FUNCTION && aliasingGets > 0) {
+         return false;
+       }
+-
++      
+       return (parent == null || parent.canCollapseUnannotatedChildNames());
+     }
+ 

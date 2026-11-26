@@ -1,0 +1,42 @@
+ Container apr-7005748bf0af Creating 
+ Container apr-7005748bf0af Created 
+Running ant (compile)...................................................... FAIL
+Executed command:  cd /work/repo && /benchmarks/defects4j/major/bin/ant -f /benchmarks/defects4j/framework/projects/defects4j.build.xml -Dd4j.home=/benchmarks/defects4j -Dd4j.dir.projects=/benchmarks/defects4j/framework/projects -Dbasedir=/work/repo  compile 2>&1
+Buildfile: /benchmarks/defects4j/framework/projects/defects4j.build.xml
+
+test-offline:
+
+get-deps:
+
+jsoup-from-maven.compile:
+    [javac] /work/repo/maven-build.xml:74: warning: 'includeantruntime' was not set, defaulting to build.sysclasspath=last; set to false for repeatable builds
+    [javac] Compiling 1 source file to /work/repo/target/classes
+    [javac] warning: [options] bootstrap class path not set in conjunction with -source 6
+    [javac] warning: [options] source value 6 is obsolete and will be removed in a future release
+    [javac] warning: [options] target value 1.6 is obsolete and will be removed in a future release
+    [javac] warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+    [javac] /work/repo/src/main/java/org/jsoup/nodes/Document.java:132: error: cannot find symbol
+    [javac]                     body.appendChildren(el.childNodes);
+    [javac]                         ^
+    [javac]   symbol:   method appendChildren(List<Node>)
+    [javac]   location: variable body of type Element
+    [javac] /work/repo/src/main/java/org/jsoup/nodes/Document.java:135: error: cannot find symbol
+    [javac]                     head.appendChildren(el.childNodes);
+    [javac]                         ^
+    [javac]   symbol:   method appendChildren(List<Node>)
+    [javac]   location: variable head of type Element
+    [javac] /work/repo/src/main/java/org/jsoup/nodes/Document.java:146: error: cannot find symbol
+    [javac]                     body.appendChildren(el.childNodes);
+    [javac]                         ^
+    [javac]   symbol:   method appendChildren(List<Node>)
+    [javac]   location: variable body of type Element
+    [javac] 3 errors
+    [javac] 4 warnings
+
+BUILD FAILED
+/work/repo/maven-build.xml:74: Compile failed; see the compiler error output for details.
+
+Total time: 1 second
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

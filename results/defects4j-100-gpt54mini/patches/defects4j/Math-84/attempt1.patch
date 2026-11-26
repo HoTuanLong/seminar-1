@@ -1,0 +1,40 @@
+diff --git a/src/main/java/org/apache/commons/math/optimization/direct/MultiDirectional.java b/src/main/java/org/apache/commons/math/optimization/direct/MultiDirectional.java
+index 8f7f2f1..f4d8f2a 100644
+--- a/src/main/java/org/apache/commons/math/optimization/direct/MultiDirectional.java
++++ b/src/main/java/org/apache/commons/math/optimization/direct/MultiDirectional.java
+@@ -57,31 +57,31 @@ public class MultiDirectional extends DirectSearchOptimizer {
+         while (true) {
+ 
+             incrementIterationsCounter();
+ 
+             // save the original vertex
+-            final RealPointValuePair[] original = simplex;
++            final RealPointValuePair[] original = simplex.clone();
+             final RealPointValuePair best = original[0];
+ 
+             // perform a reflection step
+             final RealPointValuePair reflected = evaluateNewSimplex(original, 1.0, comparator);
+             if (comparator.compare(reflected, best) < 0) {
+ 
+                 // compute the expanded simplex
+-                final RealPointValuePair[] reflectedSimplex = simplex;
++                final RealPointValuePair[] reflectedSimplex = simplex.clone();
+                 final RealPointValuePair expanded = evaluateNewSimplex(original, khi, comparator);
+                 if (comparator.compare(reflected, expanded) <= 0) {
+                     // accept the reflected simplex
+                     simplex = reflectedSimplex;
+                 }
+@@ -92,11 +92,11 @@ public class MultiDirectional extends DirectSearchOptimizer {
+ 
+             // compute the contracted simplex
+             final RealPointValuePair contracted = evaluateNewSimplex(original, gamma, comparator);
+             if (comparator.compare(contracted, best) < 0) {
+                 // accept the contracted simplex
+-
+-            // check convergence
++                // check convergence
+                 return;
+             }
+ 
+         }
+ 

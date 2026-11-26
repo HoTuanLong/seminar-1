@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Closure-125",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": null,
+  "tests_failed": 0,
+  "duration_seconds": 568.68,
+  "input_tokens": 17702,
+  "output_tokens": 283,
+  "patch_path": "patches/defects4j/Closure-125/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Closure-125",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": null,
+  "tests_failed": 0,
+  "duration_seconds": 568.68,
+  "input_tokens": 17702,
+  "output_tokens": 283,
+  "patch_path": "patches/defects4j/Closure-125/attempt1.patch",
+  "reason": ""
+ }
+]

@@ -1,0 +1,22 @@
+--- a/thefuck/rules/fix_file.py
++++ b/thefuck/rules/fix_file.py
+@@ -1,5 +1,6 @@
+ import re
+ import os
++from os.path import isfile
+ from thefuck.utils import memoize
+ from thefuck import shells
+ 
+@@ -31,7 +32,10 @@
+ def _search(stderr):
+     for pattern in patterns:
+         m = re.search(pattern, stderr)
+-        if m:
++        if m:
++            file = m.group('file')
++            if not isfile(file):
++                continue
+             return m
+ 
+ 
+ def match(command, settings):

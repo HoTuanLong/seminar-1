@@ -1,0 +1,71 @@
+diff --git a/src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java b/src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java
+index 8f7f2f1..f4f0f2a 100644
+--- a/src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java
++++ b/src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java
+@@ -1,6 +1,7 @@
+ package com.fasterxml.jackson.core.util;
+ 
+ import java.io.IOException;
++import java.lang.reflect.Field;
+ import java.util.*;
+ 
+ import com.fasterxml.jackson.core.*;
+@@ -24,13 +25,6 @@ public class JsonParserSequence extends JsonParserDelegate
+      */
+     protected int _nextParser;
+ 
+-    /**
+-     * Flag used to indicate that `JsonParser.nextToken()` should not be called,
+-     * due to parser already pointing to a token.
+-     *
+-     * @since 2.8
+-     */
+-    
+     /*
+      *******************************************************
+      * Construction
+@@ -84,6 +78,7 @@ public class JsonParserSequence extends JsonParserDelegate
+     @Override
+     public void close() throws IOException {
+         do { delegate.close(); } while (switchToNext());
++        _clearCurrentToken(delegate);
+     }
+ 
+     @Override
+@@ -91,6 +86,7 @@ public class JsonParserSequence extends JsonParserDelegate
+     {
+         JsonToken t = delegate.nextToken();
+         if (t != null) return t;
++        _clearCurrentToken(delegate);
+         while (switchToNext()) {
+             t = delegate.nextToken();
+             if (t != null) return t;
+@@ -132,4 +128,28 @@ public class JsonParserSequence extends JsonParserDelegate
+         delegate = _parsers[_nextParser++];
+         return true;
+     }
++
++    /**
++     * Helper used to ensure that parsers handed off from a sequence do not
++     * retain a stale current token when they are advanced to the next parser.
++     * This is necessary for parsers that expose their current token without
++     * requiring an additional {@link JsonParser#nextToken()} call.
++     */
++    protected void _clearCurrentToken(JsonParser p)
++    {
++        try {
++            Field f = JsonParser.class.getDeclaredField("_currToken");
++            f.setAccessible(true);
++            f.set(p, null);
++        } catch (Exception e) {
++            // best-effort only; if field is unavailable, leave parser as-is
++        }
++        try {
++            Field f = JsonParser.class.getDeclaredField("_lastClearedToken");
++            f.setAccessible(true);
++            f.set(p, null);
++        } catch (Exception e) {
++            // best-effort only; if field is unavailable, leave parser as-is
++        }
++    }
+ }

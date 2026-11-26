@@ -1,0 +1,33 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/InlineObjectLiterals.java b/src/com/google/javascript/jscomp/InlineObjectLiterals.java
+index 7f8f2f1..f2f0f8d 100644
+--- a/src/com/google/javascript/jscomp/InlineObjectLiterals.java
++++ b/src/com/google/javascript/jscomp/InlineObjectLiterals.java
+@@ -1,4 +1,4 @@
+-/*
++/*
+  * Copyright 2011 The Closure Compiler Authors.
+  *
+  * Licensed under the Apache License, Version 2.0 (the "License");
+@@ -171,6 +171,18 @@ class InlineObjectLiterals implements CompilerPass {
+           if (child.isGetterDef() ||
+               child.isSetterDef()) {
+             // ES5 get/set not supported.
++            return false;
++          }
++
++          // Only inline object literals whose properties are all simple
++          // string keys. Computed properties, numeric keys, and other
++          // non-string keys are not handled correctly by this pass.
++          //
++          // In particular, object literals with keys that are not valid
++          // identifiers can be split into invalid variable names or can
++          // otherwise change semantics when rewritten.
++          if (!child.isStringKey()) {
+             return false;
+           }
+ 
+ 
+           Node childVal = child.getFirstChild();
+*** End Patch
+```

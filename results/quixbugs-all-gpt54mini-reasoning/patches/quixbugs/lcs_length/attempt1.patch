@@ -1,0 +1,28 @@
+--- a/python_programs/lcs_length.py
++++ b/python_programs/lcs_length.py
+@@ -1,10 +1,15 @@
+ def lcs_length(s, t):
+-    from collections import Counter
++    previous = [0] * (len(t) + 1)
++    best = 0
+ 
+-    dp = Counter()
+-
+-    for i in range(len(s)):
+-        for j in range(len(t)):
+-            if s[i] == t[j]:
+-                dp[i, j] = dp[i - 1, j] + 1
++    for i in range(1, len(s) + 1):
++        current = [0] * (len(t) + 1)
++        for j in range(1, len(t) + 1):
++            if s[i - 1] == t[j - 1]:
++                current[j] = previous[j - 1] + 1
++                if current[j] > best:
++                    best = current[j]
++        previous = current
+ 
+-    return max(dp.values()) if dp else 0
++    return best
+ 
+ 
+ 

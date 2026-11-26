@@ -1,0 +1,30 @@
+--- a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
++++ b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+@@ -117,6 +117,11 @@ public abstract class BaseSecantSolver
+         // Verify bracketing of initial solution.
+         verifyBracketing(x0, x1);
+ 
++        // If the initial interval is already within the requested accuracy,
++        // return the best admissible endpoint instead of iterating further.
++        if (FastMath.abs(x1 - x0) < FastMath.max(getRelativeAccuracy() * FastMath.abs(x1),
++                                                 getAbsoluteAccuracy())) {
++            switch (allowed) {
++            case ANY_SIDE:
++                return FastMath.abs(f0) < FastMath.abs(f1) ? x0 : x1;
++            case LEFT_SIDE:
++                return inverted ? x1 : x0;
++            case RIGHT_SIDE:
++                return inverted ? x0 : x1;
++            case BELOW_SIDE:
++                return (f1 <= 0) ? x1 : x0;
++            case ABOVE_SIDE:
++                return (f1 >= 0) ? x1 : x0;
++            default:
++                throw new MathInternalError();
++            }
++        }
++
+         // Get accuracies.
+         final double ftol = getFunctionValueAccuracy();
+         final double atol = getAbsoluteAccuracy();
+         final double rtol = getRelativeAccuracy();

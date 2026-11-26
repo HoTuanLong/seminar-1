@@ -1,0 +1,48 @@
+diff --git a/src/java/org/apache/commons/cli2/WriteableCommandLine.java b/src/java/org/apache/commons/cli2/WriteableCommandLine.java
+index 8f7f2f1..f2d8f7a 100644
+--- a/src/java/org/apache/commons/cli2/WriteableCommandLine.java
++++ b/src/java/org/apache/commons/cli2/WriteableCommandLine.java
+@@ -31,15 +31,6 @@ public interface WriteableCommandLine extends CommandLine {
+      */
+     void addValue(final Option option, final Object value);
+ 
+-    /**
+-     * Retrieves the Argument values specified on the command line for the
+-     * specified Option, this doesn't return any values supplied
+-     * programmatically as defaults.
+-     *
+-     * @param option the Option associated with the values
+-     * @return a list of values or an empty List if none are found
+-     */
+-
+     /**
+      * Sets the default values for an Option in the CommandLine
+      * @param option the Option to add to
+diff --git a/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java b/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
+index 7f0f0f8..f0f4f2d 100644
+--- a/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
++++ b/src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java
+@@ -84,6 +84,10 @@ public class WriteableCommandLineImpl
+     public void addValue(final Option option,
+                          final Object value) {
+         if (option instanceof Argument) {
++            if (values.containsKey(option)) {
++                return;
++            }
++
+             addOption(option);
+         }
+ 
+diff --git a/src/java/org/apache/commons/cli2/option/ArgumentImpl.java b/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+index 4f0f8f2..d8f0f7a 100644
+--- a/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
++++ b/src/java/org/apache/commons/cli2/option/ArgumentImpl.java
+@@ -121,7 +121,7 @@ public class ArgumentImpl
+             }
+             // does it look like an option?
+             else if (commandLine.looksLikeOption(allValuesQuoted)) {
+-                arguments.previous();
++                arguments.remove();
+ 
+                 break;
+             }

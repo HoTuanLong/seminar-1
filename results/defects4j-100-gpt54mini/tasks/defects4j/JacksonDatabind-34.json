@@ -1,0 +1,18 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "JacksonDatabind-34",
+  "strategy": "direct",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "baseline: reference fix does not pass the tests (FAILED)"
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "JacksonDatabind-34",
+  "strategy": "feedback",
+  "attempts": 0,
+  "status": "SKIPPED",
+  "reason": "baseline: reference fix does not pass the tests (FAILED)"
+ }
+]

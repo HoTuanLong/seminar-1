@@ -1,0 +1,20 @@
+--- a/src/java/org/apache/commons/jxpath/ri/model/NodePointer.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/NodePointer.java
+@@ -648,7 +648,12 @@
+         if (p1 != null && p1.equals(p2)) {
+             return 0;
+         }
+ 
+-        if (depth1 == 1) {
++        if (depth1 == 1) {
++            // Pointers from different trees may still be comparable when one of
++            // them is a synthetic root-like pointer (for example, variables).
++            // In that case, fall back to comparing the top-level pointers
++            // instead of failing with an exception.
++            if (p1.parent == null || p2.parent == null) {
++                return p1.parent == null ? -1 : 1;
++            }
+             throw new JXPathException(
+                     "Cannot compare pointers that do not belong to the same tree: '"
+                             + p1 + "' and '" + p2 + "'");
+         }

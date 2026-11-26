@@ -1,0 +1,35 @@
+```diff
+--- a/pandas/core/internals/concat.py
++++ b/pandas/core/internals/concat.py
+@@ -286,6 +286,15 @@ def _get_empty_dtype_and_na(join_units):
+         elif is_extension_array_dtype(dtype):
+             upcast_cls = "object"
+         elif is_float_dtype(dtype) or is_numeric_dtype(dtype):
+             upcast_cls = dtype.name
++        elif is_datetime64_dtype(dtype) or is_datetime64tz_dtype(dtype):
++            # Datetime-like dtypes should be grouped together so that missing
++            # values do not force an object upcast when concatenating with
++            # non-missing datetime blocks.
++            upcast_cls = "datetime"
++        elif is_timedelta64_dtype(dtype):
++            upcast_cls = "timedelta"
+         else:
+             upcast_cls = "float"
+ 
+         # Null blocks should not influence upcast class selection, unless there
+         # are only null blocks, when same upcasting rules must be applied to
+@@ -307,6 +316,10 @@ def _get_empty_dtype_and_na(join_units):
+     elif "datetimetz" in upcast_classes:
+         # GH-25014. We use NaT instead of iNaT, since this eventually
+         # ends up in DatetimeArray.take, which does not allow iNaT.
+         dtype = upcast_classes["datetimetz"]
+         return dtype[0], tslibs.NaT
++    elif "datetime" in upcast_classes:
++        # Keep datetime64[ns] dtype when concatenating with missing values.
++        return np.dtype("M8[ns]"), tslibs.iNaT
+     elif "datetime" in upcast_classes:
+         return np.dtype("M8[ns]"), tslibs.iNaT
+     elif "timedelta" in upcast_classes:
+         return np.dtype("m8[ns]"), np.timedelta64("NaT", "ns")
+*** End Patch
+```

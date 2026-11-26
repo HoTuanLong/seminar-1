@@ -1,0 +1,19 @@
+```diff
+diff --git a/pandas/core/ops/array_ops.py b/pandas/core/ops/array_ops.py
+index 8f4f2f1..f7f4f8a 100644
+--- a/pandas/core/ops/array_ops.py
++++ b/pandas/core/ops/array_ops.py
+@@ -276,7 +276,7 @@ def na_logical_op(x: np.ndarray, y, op):
+         if isinstance(y, np.ndarray):
+             # bool-bool dtype operations should be OK, should not get here
+             assert not (is_bool_dtype(x.dtype) and is_bool_dtype(y.dtype))
+             x = ensure_object(x)
+             y = ensure_object(y)
+-            result = libops.vec_binop(x, y, op)
++            result = libops.vec_binop(x.ravel(), y.ravel(), op).reshape(x.shape)
+         else:
+             # let null fall thru
+             assert lib.is_scalar(y)
+             if not isna(y):
+                 y = bool(y)
+```

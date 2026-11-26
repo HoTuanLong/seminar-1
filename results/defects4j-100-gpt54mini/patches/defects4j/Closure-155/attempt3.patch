@@ -1,0 +1,102 @@
+diff --git a/src/com/google/javascript/jscomp/InlineVariables.java b/src/com/google/javascript/jscomp/InlineVariables.java
+index 2f0f0f1..f0f7f4a 100644
+--- a/src/com/google/javascript/jscomp/InlineVariables.java
++++ b/src/com/google/javascript/jscomp/InlineVariables.java
+@@ -214,7 +214,7 @@ class InlineVariables implements CompilerPass {
+       if (
+           !staleVars.contains(v) && referenceInfo.isWellDefined() &&
+           referenceInfo.isAssignedOnceInLifetime()) {
+-        List<Reference> refs = referenceInfo.references;
++        List<Reference> refs = referenceInfo.references;
+         for (int i = 1 /* start from a read */; i < refs.size(); i++) {
+           Node nameNode = refs.get(i).getNameNode();
+           if (aliasCandidates.containsKey(nameNode)) {
+@@ -222,7 +222,12 @@ class InlineVariables implements CompilerPass {
+             if (!staleVars.contains(candidate.alias) &&
+                 !isVarInlineForbidden(candidate.alias)) {
+               Reference aliasInit;
+               aliasInit = candidate.refInfo.getInitializingReference();
++              // Do not inline aliases when the alias is referenced from a
++              // different scope than the variable being inlined. This can
++              // change the meaning of references in nested functions when the
++              // aliased variable is shadowed or modified in an inner scope.
++              if (aliasInit.getScope() != v.scope) {
++                continue;
++              }
+               Node value = aliasInit.getAssignedValue();
+               Preconditions.checkNotNull(value);
+               inlineWellDefinedVariable(candidate.alias,
+diff --git a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+index 7f4f2f1..f0d8f8a 100644
+--- a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
++++ b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+@@ -145,7 +145,7 @@ class ReferenceCollectingCallback implements ScopedCallback, CompilerPass {
+     if (n.getType() == Token.NAME) {
+       Var v = t.getScope().getVar(n.getString());
+       if (v != null && varFilter.apply(v)) {
+-        addReference(t, v,
+-            new Reference(n, parent, t, blockStack.peek()));
++        addReference(t, v,
++            new Reference(n, parent, t, blockStack.peek()));
+       }
+     }
+ 
+@@ -286,12 +286,11 @@ class ReferenceCollectingCallback implements ScopedCallback, CompilerPass {
+     private final Node grandparent;
+     private final BasicBlock basicBlock;
+     private final Scope scope;
+     private final String sourceName;
+ 
+     Reference(Node nameNode, Node parent, NodeTraversal t,
+         BasicBlock basicBlock) {
+       this(nameNode, parent, parent.getParent(), basicBlock, t.getScope(),
+-           t.getSourceName());
++          t.getSourceName());
+     }
+ 
+     // Bleeding functions are weird, because the declaration does
+@@ -304,13 +303,12 @@ class ReferenceCollectingCallback implements ScopedCallback, CompilerPass {
+     private Reference(Node nameNode, Node parent, Node grandparent,
+         BasicBlock basicBlock, Scope scope, String sourceName) {
+       this.nameNode = nameNode;
+       this.parent = parent;
+       this.grandparent = grandparent;
+       this.basicBlock = basicBlock;
+       this.scope = scope;
+       this.sourceName = sourceName;
+     }
+@@ -377,10 +375,6 @@ class ReferenceCollectingCallback implements ScopedCallback, CompilerPass {
+       return scope;
+     }
+ 
+-    Scope getReferenceScope() {
+-      return referenceScope;
+-    }
+-
+     public String getSourceName() {
+       return sourceName;
+     }
+diff --git a/src/com/google/javascript/jscomp/Scope.java b/src/com/google/javascript/jscomp/Scope.java
+index 3f4f3f1..f0f3f1a 100644
+--- a/src/com/google/javascript/jscomp/Scope.java
++++ b/src/com/google/javascript/jscomp/Scope.java
+@@ -1,4 +1,4 @@
+ /*
+  * Copyright 2004 The Closure Compiler Authors.
+@@ -1,999 +1,999 @@
+ package com.google.javascript.jscomp;
+ 
+ import static com.google.javascript.rhino.jstype.JSTypeNative.GLOBAL_THIS;
+@@ -1,999 +1,999 @@
+ public class Scope implements StaticScope<JSType> {
+   private final Map<String, Var> vars = new LinkedHashMap<String, Var>();
+   private final Scope parent;
+   private final int depth;
+@@ -1,999 +1,999 @@
+   public static class Var implements StaticSlot<JSType> {
+@@ -1,999 +1,999 @@
+     public boolean isLocal() {
+       return scope.isLocal();
+     }
+   }
+ }

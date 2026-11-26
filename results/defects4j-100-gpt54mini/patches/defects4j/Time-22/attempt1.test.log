@@ -1,0 +1,49 @@
+ Container apr-2639172eeb82 Creating 
+ Container apr-2639172eeb82 Created 
+Running ant (compile)...................................................... FAIL
+Executed command:  cd /work/repo && /benchmarks/defects4j/major/bin/ant -f /benchmarks/defects4j/framework/projects/defects4j.build.xml -Dd4j.home=/benchmarks/defects4j -Dd4j.dir.projects=/benchmarks/defects4j/framework/projects -Dbasedir=/work/repo  compile 2>&1
+Buildfile: /benchmarks/defects4j/framework/projects/defects4j.build.xml
+
+init:
+     [echo] -------- joda-time 2.0 --------
+
+getjunit:
+
+installjunit:
+
+getjodaconvert:
+
+prepare:
+
+static:
+
+compile.main:
+    [javac] Compiling 1 source file to /work/repo/build/classes
+    [javac] warning: [options] bootstrap class path not set in conjunction with -source 6
+    [javac] warning: [options] source value 6 is obsolete and will be removed in a future release
+    [javac] warning: [options] target value 1.6 is obsolete and will be removed in a future release
+    [javac] warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+    [javac] /work/repo/src/main/java/org/joda/time/base/BasePeriod.java:358: error: no suitable method found for add(BasePeriod,long,int,boolean)
+    [javac]         long endMillis = chrono.add(this, startMillis, 1, false);
+    [javac]                                ^
+    [javac]     method Chronology.add(ReadablePeriod,long,int) is not applicable
+    [javac]       (actual and formal argument lists differ in length)
+    [javac]     method Chronology.add(long,long,int) is not applicable
+    [javac]       (actual and formal argument lists differ in length)
+    [javac] /work/repo/src/main/java/org/joda/time/base/BasePeriod.java:382: error: no suitable method found for add(BasePeriod,long,int,boolean)
+    [javac]         long startMillis = chrono.add(this, endMillis, -1, false);
+    [javac]                                  ^
+    [javac]     method Chronology.add(ReadablePeriod,long,int) is not applicable
+    [javac]       (actual and formal argument lists differ in length)
+    [javac]     method Chronology.add(long,long,int) is not applicable
+    [javac]       (actual and formal argument lists differ in length)
+    [javac] 2 errors
+    [javac] 4 warnings
+
+BUILD FAILED
+/work/repo/build.xml:194: Compile failed; see the compiler error output for details.
+
+Total time: 1 second
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

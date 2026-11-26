@@ -1,0 +1,25 @@
+ Container apr-a1883063e328 Creating 
+ Container apr-a1883063e328 Created 
+Running ant (compile)...................................................... FAIL
+Executed command:  cd /work/repo && /benchmarks/defects4j/major/bin/ant -f /benchmarks/defects4j/framework/projects/defects4j.build.xml -Dd4j.home=/benchmarks/defects4j -Dd4j.dir.projects=/benchmarks/defects4j/framework/projects -Dbasedir=/work/repo  compile 2>&1
+Buildfile: /benchmarks/defects4j/framework/projects/defects4j.build.xml
+
+test-offline:
+
+get-deps:
+
+jackson-core-from-maven.compile:
+    [javac] /work/repo/maven-build.xml:74: warning: 'includeantruntime' was not set, defaulting to build.sysclasspath=last; set to false for repeatable builds
+    [javac] Compiling 1 source file to /work/repo/target/classes
+    [javac] /work/repo/src/main/java/com/fasterxml/jackson/core/json/JsonGeneratorImpl.java:124: error: unreachable statement
+    [javac]         if (f == Feature.QUOTE_FIELD_NAMES) {
+    [javac]         ^
+    [javac] 1 error
+
+BUILD FAILED
+/work/repo/maven-build.xml:74: Compile failed; see the compiler error output for details.
+
+Total time: 1 second
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

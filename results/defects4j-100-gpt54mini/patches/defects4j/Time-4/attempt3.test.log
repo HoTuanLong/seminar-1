@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/org/joda/time/Partial.java:324
+error: src/main/java/org/joda/time/Partial.java: patch does not apply

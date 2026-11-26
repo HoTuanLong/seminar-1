@@ -1,0 +1,21 @@
+```diff
+diff --git a/src/java/org/apache/commons/math/estimation/AbstractEstimator.java b/src/java/org/apache/commons/math/estimation/AbstractEstimator.java
+--- a/src/java/org/apache/commons/math/estimation/AbstractEstimator.java
++++ b/src/java/org/apache/commons/math/estimation/AbstractEstimator.java
+@@ -166,13 +166,13 @@ public abstract class AbstractEstimator implements Estimator {
+         final int rows = problem.getMeasurements().length;
+         final int cols = problem.getAllParameters().length;
+         final int max  = cols * rows;
+         double[][] jTj = new double[cols][cols];
+         for (int i = 0; i < cols; ++i) {
+             for (int j = i; j < cols; ++j) {
+                 double sum = 0;
+                 for (int k = 0; k < max; k += cols) {
+-                    sum += jacobian[k + i] * jacobian[k + j];
++                    sum += jacobian[k + i] * jacobian[k + j];
+                 }
+                 jTj[i][j] = sum;
+                 jTj[j][i] = sum;
+             }
+         }
+```

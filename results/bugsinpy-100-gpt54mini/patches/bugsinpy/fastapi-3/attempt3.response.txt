@@ -1,0 +1,13 @@
+```diff
+--- a/fastapi/routing.py
++++ b/fastapi/routing.py
+@@ -58,6 +58,7 @@ async def serialize_response(
+         if exclude_unset and isinstance(response_content, BaseModel):
+             if PYDANTIC_1:
+                 response_content = response_content.dict(exclude_unset=exclude_unset)
++                response_content = jsonable_encoder(response_content)
+             else:
+                 response_content = response_content.dict(
+                     skip_defaults=exclude_unset
+                 )  # pragma: nocover
+```

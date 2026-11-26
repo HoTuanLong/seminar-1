@@ -1,0 +1,71 @@
+```diff
+--- a/keras/layers/recurrent.py
++++ b/keras/layers/recurrent.py
+@@ -1,6 +1,7 @@
+ # -*- coding: utf-8 -*-
+ from __future__ import absolute_import
+ import numpy as np
++from collections import OrderedDict
+ import warnings
+ 
+ from .. import backend as K
+@@ -104,7 +105,7 @@ class StackedRNNCells(Layer):
+         cells = []
+         for cell in self.cells:
+             cells.append({'class_name': cell.__class__.__name__,
+                           'config': cell.get_config()})
+-        config = {'cells': cells}
++        config = OrderedDict([('cells', cells)])
+         base_config = super(StackedRNNCells, self).get_config()
+         return dict(list(base_config.items()) + list(config.items()))
+ 
+@@ -646,7 +647,7 @@ class SimpleRNNCell(Layer):
+         self._dropout_mask = None
+         self._recurrent_dropout_mask = None
+ 
+-    def build(self, input_shape):
++    def build(self, input_shape):
+         self.kernel = self.add_weight(shape=(input_shape[-1], self.units),
+                                       name='kernel',
+                                       initializer=self.kernel_initializer,
+@@ -657,6 +658,7 @@ class SimpleRNNCell(Layer):
+             shape=(self.units, self.units),
+             name='recurrent_kernel',
+             initializer=self.recurrent_initializer,
++            trainable=True,
+             regularizer=self.recurrent_regularizer,
+             constraint=self.recurrent_constraint)
+         if self.use_bias:
+@@ -1000,6 +1002,7 @@ class GRUCell(Layer):
+         self.kernel = self.add_weight(shape=(input_dim, self.units * 3),
+                                       name='kernel',
+                                       initializer=self.kernel_initializer,
++                                      trainable=True,
+                                       regularizer=self.kernel_regularizer,
+                                       constraint=self.kernel_constraint)
+         self.recurrent_kernel = self.add_weight(
+@@ -1007,6 +1010,7 @@ class GRUCell(Layer):
+             shape=(self.units, self.units * 3),
+             name='recurrent_kernel',
+             initializer=self.recurrent_initializer,
++            trainable=True,
+             regularizer=self.recurrent_regularizer,
+             constraint=self.recurrent_constraint)
+ 
+@@ -1228,6 +1232,7 @@ class LSTMCell(Layer):
+         self.kernel = self.add_weight(shape=(input_dim, self.units * 4),
+                                       name='kernel',
+                                       initializer=self.kernel_initializer,
++                                      trainable=True,
+                                       regularizer=self.kernel_regularizer,
+                                       constraint=self.kernel_constraint)
+         self.recurrent_kernel = self.add_weight(
+@@ -1235,6 +1240,7 @@ class LSTMCell(Layer):
+             shape=(self.units, self.units * 4),
+             name='recurrent_kernel',
+             initializer=self.recurrent_initializer,
++            trainable=True,
+             regularizer=self.recurrent_regularizer,
+             constraint=self.recurrent_constraint)
+ 
+```

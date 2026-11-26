@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "quixbugs",
+  "task_id": "lcs_length",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "duration_seconds": 5.81,
+  "input_tokens": 1042,
+  "output_tokens": 325,
+  "patch_path": "patches/quixbugs/lcs_length/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "quixbugs",
+  "task_id": "lcs_length",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "duration_seconds": 5.81,
+  "input_tokens": 1042,
+  "output_tokens": 325,
+  "patch_path": "patches/quixbugs/lcs_length/attempt1.patch",
+  "reason": ""
+ }
+]

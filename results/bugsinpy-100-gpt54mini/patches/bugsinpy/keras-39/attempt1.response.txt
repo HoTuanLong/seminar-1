@@ -1,0 +1,13 @@
+```diff
+--- a/keras/utils/generic_utils.py
++++ b/keras/utils/generic_utils.py
+@@ -214,7 +214,7 @@ class Progbar(object):
+         now = time.time()
+         info = ' - %.0fs' % (now - self.start)
+         if self.verbose == 1:
+-            if (not force and (now - self.last_update) < self.interval and
++            if (not force and self.target is not None and (now - self.last_update) < self.interval and
+                     current < self.target):
+                 return
+ 
+```

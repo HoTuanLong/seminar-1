@@ -1,0 +1,61 @@
+```diff
+--- a/src/main/java/org/jsoup/nodes/Document.java
++++ b/src/main/java/org/jsoup/nodes/Document.java
+@@ -1,6 +1,7 @@
+ package org.jsoup.nodes;
+ 
+ import org.jsoup.helper.Validate;
++import org.jsoup.nodes.Document.OutputSettings;
+ import org.jsoup.parser.Tag;
+ 
+ import java.nio.charset.Charset;
+@@ -84,6 +85,7 @@
+         if (body() == null)
+             htmlEl.appendElement("body");
+ 
++        normaliseStructure(htmlEl);
+         // pull text nodes out of root, html, and head els, and push into body. non-text nodes are already taken care
+         // of. do in inverse order to maintain text order.
+         normaliseTextNodes(head());
+@@ -94,6 +96,35 @@
+         return this;
+     }
+ 
++    private void normaliseStructure(Element htmlEl) {
++        Element head = head();
++        Element body = body();
++
++        if (head == null || body == null)
++            return;
++
++        List<Node> headChildren = new ArrayList<Node>(head.childNodes);
++        for (Node node : headChildren) {
++            if (node instanceof Element) {
++                Element el = (Element) node;
++                String name = el.nodeName();
++                if (name.equals("body")) {
++                    body.appendChildren(el.childNodes);
++                    el.remove();
++                } else if (name.equals("head")) {
++                    head.appendChildren(el.childNodes);
++                    el.remove();
++                }
++            }
++        }
++
++        List<Node> htmlChildren = new ArrayList<Node>(htmlEl.childNodes);
++        for (Node node : htmlChildren) {
++            if (node instanceof Element) {
++                Element el = (Element) node;
++                if (el.nodeName().equals("body") && el != body) {
++                    body.appendChildren(el.childNodes);
++                    el.remove();
++                }
++            }
++        }
++    }
++
+     // does not recurse.
+     private void normaliseTextNodes(Element element) {
+         List<Node> toMove = new ArrayList<Node>();
+```

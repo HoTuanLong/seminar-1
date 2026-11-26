@@ -1,0 +1,18 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+--- a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
++++ b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+@@ -1490,7 +1490,7 @@
+             if (option != WhitespaceOption.PRESERVE) {
+               multilineText = multilineText.trim();
+             }
+ 
+             int endLineno = stream.getLineno();
+-            int endCharno = stream.getCharno();
++            int endCharno = Math.max(stream.getCharno(), startCharno);
+ 
+             if (multilineText.length() > 0) {
+               jsdocBuilder.markText(multilineText, startLineno, startCharno,
+                   endLineno, endCharno);
+             }
+```

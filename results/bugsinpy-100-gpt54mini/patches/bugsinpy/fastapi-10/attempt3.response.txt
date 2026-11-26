@@ -1,0 +1,49 @@
+```diff
+--- a/fastapi/routing.py
++++ b/fastapi/routing.py
+@@ -1,6 +1,7 @@
+ import asyncio
+ import inspect
+ import logging
++from copy import deepcopy
+ from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Type, Union
+ 
+ from fastapi import params
+@@ -28,6 +29,16 @@
+ from starlette.websockets import WebSocket
+ 
+ 
++def _normalize_exclude(exclude: Set[str] = None) -> Set[str]:
++    if exclude is None:
++        return set()
++    return deepcopy(exclude)
++
++
++def _normalize_include(include: Set[str] = None) -> Set[str]:
++    return deepcopy(include)
++
++
+ def serialize_response(
+     *,
+     field: Field = None,
+@@ -98,8 +109,8 @@
+             response_data = serialize_response(
+                 field=response_field,
+                 response=raw_response,
+-                include=response_model_include,
+-                exclude=response_model_exclude,
++                include=_normalize_include(response_model_include),
++                exclude=_normalize_exclude(response_model_exclude),
+                 by_alias=response_model_by_alias,
+                 skip_defaults=response_model_skip_defaults,
+             )
+@@ -214,7 +225,7 @@
+                 response_model_include=self.response_model_include,
+                 response_model_exclude=self.response_model_exclude,
+                 response_model_by_alias=self.response_model_by_alias,
+-                response_model_skip_defaults=self.response_model_skip_defaults,
++                response_model_skip_defaults=True,
+                 dependency_overrides_provider=self.dependency_overrides_provider,
+             )
+         )
+```

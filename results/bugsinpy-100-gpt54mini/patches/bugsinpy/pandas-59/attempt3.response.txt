@@ -1,0 +1,31 @@
+```diff
+--- a/pandas/core/window/rolling.py
++++ b/pandas/core/window/rolling.py
+@@ -1648,11 +1648,18 @@ class _Rolling_and_Expanding(_Rolling):
+         def _get_cov(X, Y):
+             # GH #12373 : rolling functions error on float32 data
+             # to avoid potential overflow, cast the data to float64
+             X = X.astype("float64")
+             Y = Y.astype("float64")
++
++            # For offset-based windows, `window` is stored as a nanosecond
++            # value on the Rolling object, but the rolling machinery used by
++            # Series/DataFrame.rolling expects the original offset object when
++            # computing variable window bounds. Using the integer nanosecond
++            # value here can incorrectly route through the fixed window
++            # indexer and attempt to allocate an enormous array.
++            cov_window = self.win_freq if self.is_freq_type else window
+             mean = lambda x: x.rolling(
+-                window, self.min_periods, center=self.center
++                cov_window, self.min_periods, center=self.center
+             ).mean(**kwargs)
+             count = (
+                 (X + Y)
+-                .rolling(window=window, min_periods=0, center=self.center)
++                .rolling(window=cov_window, min_periods=0, center=self.center)
+                 .count(**kwargs)
+             )
+             bias_adj = count / (count - ddof)
+             return (mean(X * Y) - mean(X) * mean(Y)) * bias_adj
+*** End Patch
+```

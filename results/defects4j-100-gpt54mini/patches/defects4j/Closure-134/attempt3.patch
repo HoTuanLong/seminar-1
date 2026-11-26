@@ -1,0 +1,26 @@
+diff --git a/src/com/google/javascript/jscomp/AmbiguateProperties.java b/src/com/google/javascript/jscomp/AmbiguateProperties.java
+index 2f8f0f1..f7f2f4a 100644
+--- a/src/com/google/javascript/jscomp/AmbiguateProperties.java
++++ b/src/com/google/javascript/jscomp/AmbiguateProperties.java
+@@ -286,7 +286,7 @@ class AmbiguateProperties implements CompilerPass {
+             // We only want keys that are strings (not numbers), and only keys
+             // that were unquoted.
+             if (key.getType() == Token.STRING) {
+-              if (!key.isQuotedString()) {
++              if (!key.isQuotedString() && !isInvalidatingType(getJSType(n.getFirstChild()))) {
+                 JSType jstype = getJSType(n.getFirstChild());
+                 maybeMarkCandidate(key, jstype, t);
+               } else {
+diff --git a/src/com/google/javascript/jscomp/TypedScopeCreator.java b/src/com/google/javascript/jscomp/TypedScopeCreator.java
+index 7f4f2d1..f7f2f4a 100644
+--- a/src/com/google/javascript/jscomp/TypedScopeCreator.java
++++ b/src/com/google/javascript/jscomp/TypedScopeCreator.java
+@@ -742,7 +742,7 @@ final class TypedScopeCreator implements ScopeCreator {
+         JSType jsType = getDeclaredTypeInAnnotation(t, member, info);
+         Node name = member.getLastChild();
+         if (jsType != null &&
+-            (name.getType() == Token.NAME || name.getType() == Token.STRING)) {
++            (name.getType() == Token.NAME || name.getType() == Token.STRING) && !name.isQuotedString()) {
+           thisType.defineDeclaredProperty(
+               name.getString(),
+               jsType,

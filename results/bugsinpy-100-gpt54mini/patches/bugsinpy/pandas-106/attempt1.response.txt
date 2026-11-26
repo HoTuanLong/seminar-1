@@ -1,0 +1,29 @@
+```diff
+--- a/pandas/core/indexes/base.py
++++ b/pandas/core/indexes/base.py
+@@ -4551,11 +4551,17 @@
+     @Appender(_index_shared_docs["get_indexer_non_unique"] % _index_doc_kwargs)
+     def get_indexer_non_unique(self, target):
+         target = ensure_index(target)
+         pself, ptarget = self._maybe_promote(target)
+         if pself is not self or ptarget is not target:
+             return pself.get_indexer_non_unique(ptarget)
+ 
+         if is_categorical(target):
+             tgt_values = np.asarray(target)
+         elif self.is_all_dates:
+             tgt_values = target.asi8
+         else:
+             tgt_values = target._ndarray_values
+ 
++        # GH 30399: for non-unique datetime-like indexes, invalid keys may
++        # produce a target index with missing values. The underlying engine
++        # cannot handle a None target, so fall back to object values in that
++        # case to preserve the expected "not found" behavior.
++        if tgt_values is None:
++            tgt_values = np.asarray(target, dtype=object)
++
+         indexer, missing = self._engine.get_indexer_non_unique(tgt_values)
+         return ensure_platform_int(indexer), missing
+*** End Patch
+```

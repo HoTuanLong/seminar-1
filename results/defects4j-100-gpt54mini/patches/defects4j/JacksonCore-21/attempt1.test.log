@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java:438
+error: src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java: patch does not apply

@@ -1,0 +1,22 @@
+diff --git a/src/com/google/javascript/jscomp/TypeCheck.java b/src/com/google/javascript/jscomp/TypeCheck.java
+index 8f4f7f1..f0f7f2a 100644
+--- a/src/com/google/javascript/jscomp/TypeCheck.java
++++ b/src/com/google/javascript/jscomp/TypeCheck.java
+@@ -1090,7 +1090,7 @@ public class TypeCheck implements NodeTraversal.Callback, CompilerPass {
+   private void ensureTyped(NodeTraversal t, Node n, JSType type) {
+     // Make sure FUNCTION nodes always get function type.
+     Preconditions.checkState(n.getType() != Token.FUNCTION ||
+-            type instanceof FunctionType ||
++            type == null || type instanceof FunctionType ||
+             type.isUnknownType());
+     JSDocInfo info = n.getJSDocInfo();
+     if (info != null) {
+@@ -1108,7 +1108,7 @@ public class TypeCheck implements NodeTraversal.Callback, CompilerPass {
+     }
+ 
+     if (n.getJSType() == null) {
+-      n.setJSType(type);
++      n.setJSType(type == null ? getNativeType(UNKNOWN_TYPE) : type);
+     }
+   }
+ 

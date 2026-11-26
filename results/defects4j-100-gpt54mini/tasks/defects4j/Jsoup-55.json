@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Jsoup-55",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 220,
+  "duration_seconds": 19.81,
+  "input_tokens": 11195,
+  "output_tokens": 352,
+  "patch_path": "patches/defects4j/Jsoup-55/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Jsoup-55",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 37.91,
+  "input_tokens": 35210,
+  "output_tokens": 1128,
+  "patch_path": "patches/defects4j/Jsoup-55/attempt3.patch",
+  "reason": ""
+ }
+]

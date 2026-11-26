@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "quixbugs",
+  "task_id": "subsequences",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 12,
+  "tests_failed": 0,
+  "duration_seconds": 5.69,
+  "input_tokens": 1278,
+  "output_tokens": 399,
+  "patch_path": "patches/quixbugs/subsequences/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "quixbugs",
+  "task_id": "subsequences",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 12,
+  "tests_failed": 0,
+  "duration_seconds": 5.69,
+  "input_tokens": 1278,
+  "output_tokens": 399,
+  "patch_path": "patches/quixbugs/subsequences/attempt1.patch",
+  "reason": ""
+ }
+]

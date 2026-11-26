@@ -1,0 +1,29 @@
+--- a/src/main/java/org/apache/commons/math/optimization/MultiStartUnivariateRealOptimizer.java
++++ b/src/main/java/org/apache/commons/math/optimization/MultiStartUnivariateRealOptimizer.java
+@@ -171,7 +171,7 @@ public class MultiStartUnivariateRealOptimizer implements UnivariateRealOptimize
+         // multi-start loop
+         for (int i = 0; i < starts; ++i) {
+ 
+-            try {
++            try {
+                 optimizer.setMaximalIterationCount(maxIterations - totalIterations);
+                 optimizer.setMaxEvaluations(maxEvaluations - totalEvaluations);
+                 final double bound1 = (i == 0) ? min : min + generator.nextDouble() * (max - min);
+@@ -183,13 +183,13 @@ public class MultiStartUnivariateRealOptimizer implements UnivariateRealOptimize
+             } catch (FunctionEvaluationException fee) {
+                 optima[i]       = Double.NaN;
+                 optimaValues[i] = Double.NaN;
++                totalIterations  += optimizer.getIterationCount();
++                totalEvaluations += optimizer.getEvaluations();
++                continue;
+             } catch (ConvergenceException ce) {
+                 optima[i]       = Double.NaN;
+                 optimaValues[i] = Double.NaN;
+-            }
+-
+-            totalIterations  += optimizer.getIterationCount();
+-            totalEvaluations += optimizer.getEvaluations();
++            }
+ 
+         }
+ 

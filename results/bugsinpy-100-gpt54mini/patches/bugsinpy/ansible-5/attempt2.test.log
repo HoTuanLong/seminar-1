@@ -1,0 +1,8 @@
+ Container apr-04946076be43 Creating 
+ Container apr-04946076be43 Created 
+  File "lib/ansible/module_utils/common/validation.py", line 6
+    from __future__ import absolute_import, division, print_function
+                                                                   ^
+SyntaxError: from __future__ imports must occur at the beginning of the file
+
+

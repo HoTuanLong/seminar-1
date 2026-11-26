@@ -1,0 +1,28 @@
+ Container apr-02422dc6c6c0 Creating 
+ Container apr-02422dc6c6c0 Created 
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____________________________________ test1 _____________________________________
+python_testcases/test_topological_ordering.py:42: in test1
+    assert result == [5, 7, 3, 11, 8, 10, 2, 9]
+E   assert [5, 7, 3, 11, 8, 2, ...] == [5, 7, 3, 11, 8, 10, ...]
+E     
+E     At index 5 diff: 2 != 10
+E     Use -v to get more diff
+____________________________________ test2 _____________________________________
+python_testcases/test_topological_ordering.py:70: in test2
+    assert result == [4, 5, 0, 2, 3, 1]
+E   assert [4, 5, 2, 0, 3, 1] == [4, 5, 0, 2, 3, 1]
+E     
+E     At index 2 diff: 2 != 0
+E     Use -v to get more diff
+____________________________________ test3 _____________________________________
+python_testcases/test_topological_ordering.py:118: in test3
+    assert result == expected
+E   AssertionError: assert ['3/4 cup mil...t syrup', ...] == ['3/4 cup mil...1/4 cup', ...]
+E     
+E     At index 5 diff: 'heat syrup' != 'pour 1/4 cup'
+E     Use -v to get more diff
+--------------------- generated xml file: /work/.junit.xml ---------------------
+3 failed in 0.11s
+

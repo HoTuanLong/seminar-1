@@ -1,0 +1,35 @@
+--- a/black.py
++++ b/black.py
+@@ -1040,7 +1040,7 @@ def normalize_invisible_parens(node: Node, parens_after: Set[str]) -> None:
+     check_lpar = False
+     for index, child in enumerate(list(node.children)):
+         if check_lpar:
+-            if child.type == syms.atom and not is_stub_body(child):
++            if child.type == syms.atom:
+                 if maybe_make_parens_invisible_in_atom(child):
+                     lpar = Leaf(token.LPAR, "")
+                     rpar = Leaf(token.RPAR, "")
+@@ -1050,6 +1050,13 @@ def normalize_invisible_parens(node: Node, parens_after: Set[str]) -> None:
+                     node.insert_child(index, Node(syms.atom, [lpar, child, rpar]))
+             elif node.type == syms.import_from:
+                 # "import from" nodes store parentheses directly as part of the
+                 # statement
+                 if child.type == token.LPAR:
+                     # make parentheses invisible
+                     child.value = ""  # type: ignore
+                     node.children[-1].value = ""  # type: ignore
+                 elif child.type != token.STAR:
+                     # insert invisible parentheses
+                     node.insert_child(index, Leaf(token.LPAR, ""))
+                     node.append_child(Leaf(token.RPAR, ""))
+                 break
++
++            elif is_stub_body(child):
++                # Keep stub bodies with type comments in a single line so the
++                # type comment stays attached to the function signature.
++                pass
+ 
+             elif not (isinstance(child, Leaf) and is_multiline_string(child)):
+                 # wrap child in invisible parentheses
+                 lpar = Leaf(token.LPAR, "")
+                 rpar = Leaf(token.RPAR, "")

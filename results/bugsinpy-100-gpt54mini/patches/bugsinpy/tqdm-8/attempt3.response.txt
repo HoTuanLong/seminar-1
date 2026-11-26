@@ -1,0 +1,39 @@
+```diff
+--- a/tqdm/_tqdm.py
++++ b/tqdm/_tqdm.py
+@@ -145,6 +145,7 @@ class tqdm(object):
+                 if '{bar}' in bar_format:
+                     # Format left/right sides of the bar, and format the bar
+                     # later in the remaining space (avoid breaking display)
++                    bar_format = bar_format.replace('{n_fmt}', '{n_fmt:>' + str(len(str(n_fmt))) + '}').replace('{total_fmt}', '{total_fmt:>' + str(len(str(total_fmt))) + '}')
+                     l_bar_user, r_bar_user = bar_format.split('{bar}')
+                     l_bar, r_bar = l_bar.format(**bar_args), r_bar.format(**bar_args)
+                 else:
+@@ -156,7 +157,7 @@ class tqdm(object):
+             # space available for bar's display
+             N_BARS = max(1, ncols - len(l_bar) - len(r_bar)) if ncols \
+                 else 10
+-
++            
+             # format bar depending on availability of unicode/ascii chars
+             if ascii:
+                 bar_length, frac_bar_length = divmod(
+@@ -171,7 +172,7 @@ class tqdm(object):
+             # whitespace padding
+             if bar_length < N_BARS:
+                 full_bar = bar + frac_bar + \
+-                    ' ' * max(N_BARS - bar_length - 1, 0)
++                    ' ' * max(N_BARS - bar_length - 1, 0) if not bar_format else bar + frac_bar
+             else:
+                 full_bar = bar + \
+                     ' ' * max(N_BARS - bar_length, 0)
+@@ -179,7 +180,7 @@ class tqdm(object):
+             # Piece together the bar parts
+             return l_bar + full_bar + r_bar
+ 
+-        # no total: no progressbar, ETA, just progress stats
++        # no total: no progressbar, ETA, just progress stats
+         else:
+             return (prefix if prefix else '') + '{0}{1} [{2}, {3}]'.format(
+                 n_fmt, unit, elapsed_str, rate_fmt)
+```

@@ -1,0 +1,21 @@
+```diff
+--- a/src/java/org/apache/commons/math/fraction/Fraction.java
++++ b/src/java/org/apache/commons/math/fraction/Fraction.java
+@@ -171,9 +171,9 @@ public class Fraction extends Number implements Comparable<Fraction> {
+      * @param object the object to compare to
+      * @return -1 if this is less than <tt>object</tt>, +1 if this is greater
+      *         than <tt>object</tt>, 0 if they are equal.
+      */
+     public int compareTo(Fraction object) {
+-        double nOd = doubleValue();
+-        double dOn = object.doubleValue();
+-        return (nOd < dOn) ? -1 : ((nOd > dOn) ? +1 : 0);
++        long nOd = (long) numerator * (long) object.denominator;
++        long dOn = (long) object.numerator * (long) denominator;
++        return (nOd < dOn) ? -1 : ((nOd > dOn) ? +1 : 0);
+     }
+     
+     /**
+      * Gets the fraction as a <tt>double</tt>. This calculates the fraction as
+      * the numerator divided by denominator.
+```

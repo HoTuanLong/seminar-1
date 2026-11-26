@@ -1,0 +1,12 @@
+diff --git a/src/com/google/javascript/jscomp/Compiler.java b/src/com/google/javascript/jscomp/Compiler.java
+--- a/src/com/google/javascript/jscomp/Compiler.java
++++ b/src/com/google/javascript/jscomp/Compiler.java
+@@ -194,7 +194,7 @@ public class Compiler extends AbstractCompiler {
+     if (options.checkGlobalThisLevel.isOn()) {
+       options.setWarningLevel(
+           DiagnosticGroups.GLOBAL_THIS,
+-          options.checkGlobalThisLevel);
++          options.checkGlobalThisLevel == CheckLevel.OFF ? CheckLevel.OFF : options.checkGlobalThisLevel);
+     }
+ 
+     if (options.getLanguageIn() == LanguageMode.ECMASCRIPT5_STRICT) {

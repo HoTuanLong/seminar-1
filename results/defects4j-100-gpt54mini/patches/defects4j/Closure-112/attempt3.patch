@@ -1,0 +1,52 @@
+--- a/src/com/google/javascript/jscomp/TypeInference.java
++++ b/src/com/google/javascript/jscomp/TypeInference.java
+@@ -679,7 +679,7 @@ class TypeInference
+       if (previous == null) {
+         map.put(template, resolved);
+       } else {
+-        JSType join = previous.getLeastSupertype(resolved);
++        JSType join = previous.getGreatestSubtype(resolved);
+         map.put(template, join);
+       }
+     }
+@@ -742,7 +742,7 @@ class TypeInference
+     // Try to infer the template types
+     Map<TemplateType, JSType> inferred = 
+         inferTemplateTypesFromParameters(fnType, n);
+-
++    
+ 
+     // Replace all template types. If we couldn't find a replacement, we
+     // replace it with UNKNOWN.
+@@ -750,7 +750,7 @@ class TypeInference
+         registry, inferred);
+     Node callTarget = n.getFirstChild();
+ 
+-    FunctionType replacementFnType = fnType.visit(replacer)
++    FunctionType replacementFnType = fnType.visit(replacer)
+         .toMaybeFunctionType();
+     Preconditions.checkNotNull(replacementFnType);
+ 
+@@ -758,7 +758,7 @@ class TypeInference
+     n.setJSType(replacementFnType.getReturnType());
+ 
+     return replacer.madeChanges;
+   }
+ 
+   private FlowScope traverseNew(Node n, FlowScope scope) {
+@@ -766,7 +766,7 @@ class TypeInference
+     scope = traverseChildren(n, scope);
+ 
+     Node constructor = n.getFirstChild();
+     JSType constructorType = constructor.getJSType();
+     JSType type = null;
+     if (constructorType != null) {
+@@ -774,7 +774,7 @@ class TypeInference
+       if (constructorType.isUnknownType()) {
+         type = unknownType;
+       } else {
+-        FunctionType ct = constructorType.toMaybeFunctionType();
++        FunctionType ct = constructorType.toMaybeFunctionType();
+         if (ct == null && constructorType instanceof FunctionType) {
+           // If constructorType is a NoObjectType, then toMaybeFunctionType will
+           // return null. But NoObjectType implements the FunctionType

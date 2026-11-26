@@ -1,0 +1,6 @@
+time="2026-11-26T09:15:30+07:00" level=warning msg="Found orphan containers (apr-115613bfa227) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container apr-38ec51e5b783 Creating 
+ Container apr-38ec51e5b783 Created 
+..........                                                               [100%]
+--------------------- generated xml file: /work/.junit.xml ---------------------
+10 passed in 0.05s

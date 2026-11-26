@@ -1,0 +1,66 @@
+```diff
+--- a/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java
++++ b/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java
+@@ -1,6 +1,7 @@
+ /*
+  * Copyright (c) 2007 Mockito contributors
+  * This program is made available under the terms of the MIT License.
+  */
+ package org.mockito.internal.stubbing.defaultanswers;
+ 
+ import static org.mockito.Mockito.*;
+ 
+ import java.io.Serializable;
+@@ -17,6 +18,7 @@
+ import org.mockito.internal.stubbing.InvocationContainerImpl;
+ import org.mockito.internal.stubbing.StubbedInvocationMatcher;
+ import org.mockito.internal.util.MockUtil;
+ import org.mockito.internal.util.reflection.GenericMetadataSupport;
+ import org.mockito.invocation.InvocationOnMock;
+ import org.mockito.stubbing.Answer;
+@@ -54,7 +56,7 @@
+         return getMock(invocation, returnTypeGenericMetadata);
+     }
+ 
+ 
+ 
+     private Object getMock(InvocationOnMock invocation, GenericMetadataSupport returnTypeGenericMetadata) throws Throwable {
+     	InternalMockHandler<Object> handler = new MockUtil().getMockHandler(invocation.getMock());
+     	InvocationContainerImpl container = (InvocationContainerImpl) handler.getInvocationContainer();
+@@ -82,7 +84,7 @@
+     private MockSettings withSettingsUsing(GenericMetadataSupport returnTypeGenericMetadata) {
+         MockSettings mockSettings =
+                 returnTypeGenericMetadata.rawExtraInterfaces().length > 0 ?
+-                withSettings().extraInterfaces(returnTypeGenericMetadata.rawExtraInterfaces())
++                withSettings().extraInterfaces(returnTypeGenericMetadata.rawExtraInterfaces()).serializable()
+                 : withSettings();
+ 
+         return mockSettings
+                 .defaultAnswer(returnsDeepStubsAnswerUsing(returnTypeGenericMetadata));
+     }
+@@ -90,11 +92,11 @@
+     private ReturnsDeepStubs returnsDeepStubsAnswerUsing(final GenericMetadataSupport returnTypeGenericMetadata) {
+-        return new ReturnsDeepStubs() {
++        return new SerializableReturnsDeepStubs(returnTypeGenericMetadata);
++    }
++
++    private static class SerializableReturnsDeepStubs extends ReturnsDeepStubs implements Serializable {
++        private static final long serialVersionUID = 1L;
++        private final GenericMetadataSupport returnTypeGenericMetadata;
++
++        private SerializableReturnsDeepStubs(GenericMetadataSupport returnTypeGenericMetadata) {
++            this.returnTypeGenericMetadata = returnTypeGenericMetadata;
++        }
++
+             @Override
+             protected GenericMetadataSupport actualParameterizedType(Object mock) {
+                 return returnTypeGenericMetadata;
+             }
+-        };
+     }
+ 
+     private Object recordDeepStubMock(final Object mock, InvocationContainerImpl container) throws Throwable {
+ 
+         container.addAnswer(new Answer<Object>() {
+*** End Patch
+```

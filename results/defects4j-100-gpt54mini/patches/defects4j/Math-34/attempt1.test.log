@@ -1,0 +1,5 @@
+ Container apr-c96daf01f6fb Creating 
+ Container apr-c96daf01f6fb Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

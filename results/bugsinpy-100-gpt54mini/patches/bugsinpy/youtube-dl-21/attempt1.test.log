@@ -1,0 +1,21 @@
+ Container apr-e40f4e1b9b9a Creating 
+ Container apr-e40f4e1b9b9a Created 
+@@RUN python -m unittest -q test.test_utils.TestUtil.test_urljoin
+======================================================================
+ERROR: test_urljoin (test.test_utils.TestUtil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/youtube-dl/test/test_utils.py", line 458, in test_urljoin
+    self.assertEqual(urljoin(b'http://foo.de/', '/a/b/c.txt'), 'http://foo.de/a/b/c.txt')
+  File "/work/youtube-dl/youtube_dl/utils.py", line 1755, in urljoin
+    if not isinstance(base, (compat_str, bytes)) or not re.match(r'^(?:https?:)?//', base):
+  File "/opt/py/3.7.4/lib/python3.7/re.py", line 173, in match
+    return _compile(pattern, flags).match(string)
+TypeError: cannot use a string pattern on a bytes-like object
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)
+@@FAIL
+

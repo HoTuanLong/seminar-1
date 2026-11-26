@@ -1,0 +1,32 @@
+--- a/src/java/org/apache/commons/cli/Parser.java
++++ b/src/java/org/apache/commons/cli/Parser.java
+@@ -145,6 +145,7 @@ public abstract class Parser implements CommandLineParser {
+         }
+ 
+         processProperties(properties);
++        setOptions(options);
+         checkRequiredOptions();
+ 
+         return cmd;
+@@ -171,6 +172,7 @@ public abstract class Parser implements CommandLineParser {
+         {
+             String option = e.nextElement().toString();
+ 
++            Option opt = getOptions().getOption(option);
+             if (!cmd.hasOption(option))
+             {
+-                Option opt = getOptions().getOption(option);
+-
+                 // get the value from the properties instance
+                 String value = properties.getProperty(option);
+ 
+@@ -194,7 +196,7 @@ public abstract class Parser implements CommandLineParser {
+                     // if the value is not yes, true or 1 then don't add the
+                     // option to the CommandLine
+                     break;
+                 }
+-
++                
+                 cmd.addOption(opt);
+             }
+         }

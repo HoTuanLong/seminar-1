@@ -1,0 +1,172 @@
+ Container apr-100b86827337 Creating 
+ Container apr-100b86827337 Created 
+@@RUN pytest pandas/tests/groupby/test_function.py::test_groupby_quantile_with_arraylike_q_and_int_columns 
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/pandas, inifile: setup.cfg
+plugins: hypothesis-5.16.0
+collected 4 items
+
+pandas/tests/groupby/test_function.py FFFF                               [100%]
+
+=================================== FAILURES ===================================
+_ test_groupby_quantile_with_arraylike_q_and_int_columns[q0-groupby0-frame_size0] _
+
+frame_size = (2, 3), groupby = [0], q = [0.5, 0.6]
+
+    @pytest.mark.parametrize("frame_size", [(2, 3), (100, 10)])
+    @pytest.mark.parametrize("groupby", [[0], [0, 1]])
+    @pytest.mark.parametrize("q", [[0.5, 0.6]])
+    def test_groupby_quantile_with_arraylike_q_and_int_columns(frame_size, groupby, q):
+        # GH30289
+        nrow, ncol = frame_size
+        df = pd.DataFrame(
+            np.array([ncol * [_ % 4] for _ in range(nrow)]), columns=range(ncol)
+        )
+    
+        idx_levels = [list(range(min(nrow, 4)))] * len(groupby) + [q]
+        idx_codes = [[x for x in range(min(nrow, 4)) for _ in q]] * len(groupby) + [
+            list(range(len(q))) * min(nrow, 4)
+        ]
+        expected_index = pd.MultiIndex(
+            levels=idx_levels, codes=idx_codes, names=groupby + [None]
+        )
+        expected_values = [
+            [float(x)] * (ncol - len(groupby)) for x in range(min(nrow, 4)) for _ in q
+        ]
+        expected_columns = [x for x in range(ncol) if x not in groupby]
+        expected = pd.DataFrame(
+            expected_values, index=expected_index, columns=expected_columns
+        )
+        result = df.groupby(groupby).quantile(q)
+    
+>       tm.assert_frame_equal(result, expected)
+E       AssertionError: DataFrame are different
+E       
+E       DataFrame shape mismatch
+E       [left]:  (0, 2)
+E       [right]: (4, 2)
+
+pandas/tests/groupby/test_function.py:1427: AssertionError
+_ test_groupby_quantile_with_arraylike_q_and_int_columns[q0-groupby0-frame_size1] _
+
+frame_size = (100, 10), groupby = [0], q = [0.5, 0.6]
+
+    @pytest.mark.parametrize("frame_size", [(2, 3), (100, 10)])
+    @pytest.mark.parametrize("groupby", [[0], [0, 1]])
+    @pytest.mark.parametrize("q", [[0.5, 0.6]])
+    def test_groupby_quantile_with_arraylike_q_and_int_columns(frame_size, groupby, q):
+        # GH30289
+        nrow, ncol = frame_size
+        df = pd.DataFrame(
+            np.array([ncol * [_ % 4] for _ in range(nrow)]), columns=range(ncol)
+        )
+    
+        idx_levels = [list(range(min(nrow, 4)))] * len(groupby) + [q]
+        idx_codes = [[x for x in range(min(nrow, 4)) for _ in q]] * len(groupby) + [
+            list(range(len(q))) * min(nrow, 4)
+        ]
+        expected_index = pd.MultiIndex(
+            levels=idx_levels, codes=idx_codes, names=groupby + [None]
+        )
+        expected_values = [
+            [float(x)] * (ncol - len(groupby)) for x in range(min(nrow, 4)) for _ in q
+        ]
+        expected_columns = [x for x in range(ncol) if x not in groupby]
+        expected = pd.DataFrame(
+            expected_values, index=expected_index, columns=expected_columns
+        )
+        result = df.groupby(groupby).quantile(q)
+    
+>       tm.assert_frame_equal(result, expected)
+E       AssertionError: DataFrame are different
+E       
+E       DataFrame shape mismatch
+E       [left]:  (0, 9)
+E       [right]: (8, 9)
+
+pandas/tests/groupby/test_function.py:1427: AssertionError
+_ test_groupby_quantile_with_arraylike_q_and_int_columns[q0-groupby1-frame_size0] _
+
+frame_size = (2, 3), groupby = [0, 1], q = [0.5, 0.6]
+
+    @pytest.mark.parametrize("frame_size", [(2, 3), (100, 10)])
+    @pytest.mark.parametrize("groupby", [[0], [0, 1]])
+    @pytest.mark.parametrize("q", [[0.5, 0.6]])
+    def test_groupby_quantile_with_arraylike_q_and_int_columns(frame_size, groupby, q):
+        # GH30289
+        nrow, ncol = frame_size
+        df = pd.DataFrame(
+            np.array([ncol * [_ % 4] for _ in range(nrow)]), columns=range(ncol)
+        )
+    
+        idx_levels = [list(range(min(nrow, 4)))] * len(groupby) + [q]
+        idx_codes = [[x for x in range(min(nrow, 4)) for _ in q]] * len(groupby) + [
+            list(range(len(q))) * min(nrow, 4)
+        ]
+        expected_index = pd.MultiIndex(
+            levels=idx_levels, codes=idx_codes, names=groupby + [None]
+        )
+        expected_values = [
+            [float(x)] * (ncol - len(groupby)) for x in range(min(nrow, 4)) for _ in q
+        ]
+        expected_columns = [x for x in range(ncol) if x not in groupby]
+        expected = pd.DataFrame(
+            expected_values, index=expected_index, columns=expected_columns
+        )
+        result = df.groupby(groupby).quantile(q)
+    
+>       tm.assert_frame_equal(result, expected)
+E       AssertionError: DataFrame are different
+E       
+E       DataFrame shape mismatch
+E       [left]:  (0, 1)
+E       [right]: (4, 1)
+
+pandas/tests/groupby/test_function.py:1427: AssertionError
+_ test_groupby_quantile_with_arraylike_q_and_int_columns[q0-groupby1-frame_size1] _
+
+frame_size = (100, 10), groupby = [0, 1], q = [0.5, 0.6]
+
+    @pytest.mark.parametrize("frame_size", [(2, 3), (100, 10)])
+    @pytest.mark.parametrize("groupby", [[0], [0, 1]])
+    @pytest.mark.parametrize("q", [[0.5, 0.6]])
+    def test_groupby_quantile_with_arraylike_q_and_int_columns(frame_size, groupby, q):
+        # GH30289
+        nrow, ncol = frame_size
+        df = pd.DataFrame(
+            np.array([ncol * [_ % 4] for _ in range(nrow)]), columns=range(ncol)
+        )
+    
+        idx_levels = [list(range(min(nrow, 4)))] * len(groupby) + [q]
+        idx_codes = [[x for x in range(min(nrow, 4)) for _ in q]] * len(groupby) + [
+            list(range(len(q))) * min(nrow, 4)
+        ]
+        expected_index = pd.MultiIndex(
+            levels=idx_levels, codes=idx_codes, names=groupby + [None]
+        )
+        expected_values = [
+            [float(x)] * (ncol - len(groupby)) for x in range(min(nrow, 4)) for _ in q
+        ]
+        expected_columns = [x for x in range(ncol) if x not in groupby]
+        expected = pd.DataFrame(
+            expected_values, index=expected_index, columns=expected_columns
+        )
+        result = df.groupby(groupby).quantile(q)
+    
+>       tm.assert_frame_equal(result, expected)
+E       AssertionError: DataFrame are different
+E       
+E       DataFrame shape mismatch
+E       [left]:  (0, 8)
+E       [right]: (8, 8)
+
+pandas/tests/groupby/test_function.py:1427: AssertionError
+=========================== short test summary info ============================
+FAILED pandas/tests/groupby/test_function.py::test_groupby_quantile_with_arraylike_q_and_int_columns[q0-groupby0-frame_size0]
+FAILED pandas/tests/groupby/test_function.py::test_groupby_quantile_with_arraylike_q_and_int_columns[q0-groupby0-frame_size1]
+FAILED pandas/tests/groupby/test_function.py::test_groupby_quantile_with_arraylike_q_and_int_columns[q0-groupby1-frame_size0]
+FAILED pandas/tests/groupby/test_function.py::test_groupby_quantile_with_arraylike_q_and_int_columns[q0-groupby1-frame_size1]
+============================== 4 failed in 1.02s ===============================
+@@FAIL
+

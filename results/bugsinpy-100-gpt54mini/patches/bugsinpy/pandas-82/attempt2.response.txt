@@ -1,0 +1,28 @@
+```diff
+--- a/pandas/core/internals/concat.py
++++ b/pandas/core/internals/concat.py
+@@ -1,6 +1,7 @@
+ # TODO: Needs a better name; too many modules are already called "concat"
+ from collections import defaultdict
+ import copy
++from functools import reduce
+ 
+ import numpy as np
+ 
+@@ -286,6 +287,15 @@
+         elif is_extension_array_dtype(dtype):
+             upcast_cls = "object"
+         elif is_float_dtype(dtype) or is_numeric_dtype(dtype):
+             upcast_cls = dtype.name
++        elif is_datetime64_dtype(dtype) or is_datetime64tz_dtype(dtype):
++            # Datetime-like dtypes should be grouped together so that missing
++            # values do not force an object upcast when concatenating with
++            # non-missing datetime blocks.
++            upcast_cls = "datetime"
++        elif is_timedelta64_dtype(dtype):
++            upcast_cls = "timedelta"
+         else:
+             upcast_cls = "float"
+ 
+*** End Patch
+```

@@ -1,0 +1,10 @@
+--- a/src/java/org/apache/commons/cli/Parser.java
++++ b/src/java/org/apache/commons/cli/Parser.java
+@@ -145,6 +145,7 @@ public abstract class Parser implements CommandLineParser {
+         }
+ 
+         processProperties(properties);
++        setOptions(options);
+         checkRequiredOptions();
+ 
+         return cmd;

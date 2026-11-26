@@ -1,0 +1,36 @@
+```diff
+diff --git a/lib/ansible/playbook/collectionsearch.py b/lib/ansible/playbook/collectionsearch.py
+index 8f7f7f1..f2f4f2a 100644
+--- a/lib/ansible/playbook/collectionsearch.py
++++ b/lib/ansible/playbook/collectionsearch.py
+@@ -4,10 +4,12 @@
+ from __future__ import (absolute_import, division, print_function)
+ __metaclass__ = type
+ 
++from ansible.errors import AnsibleParserError
+ from ansible.module_utils.six import string_types
+ from ansible.playbook.attribute import FieldAttribute
+ from ansible.utils.collection_loader import AnsibleCollectionLoader
++from ansible.utils.display import Display
+ 
+ 
+ def _ensure_default_collection(collection_list=None):
+@@ -28,9 +30,18 @@ class CollectionSearch:
+ 
+     def _load_collections(self, attr, ds):
+         # this will only be called if someone specified a value; call the shared value
++        display = Display()
++
++        if isinstance(ds, list):
++            for collection in ds:
++                if isinstance(collection, string_types) and '{{' in collection and '}}' in collection:
++                    display.warning('"collections" is not templatable, but we found: %s' % collection)
++
+         _ensure_default_collection(collection_list=ds)
+ 
+         if not ds:  # don't return an empty collection list, just return None
+             return None
+ 
+         return ds
++
+```

@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/java/org/apache/commons/collections/ExtendedProperties.java:294
+error: src/java/org/apache/commons/collections/ExtendedProperties.java: patch does not apply

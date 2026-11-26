@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "scrapy-9",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 1,
+  "tests_failed": 0,
+  "duration_seconds": 9.47,
+  "input_tokens": 1538,
+  "output_tokens": 213,
+  "patch_path": "patches/bugsinpy/scrapy-9/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "scrapy-9",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 1,
+  "tests_failed": 0,
+  "duration_seconds": 9.47,
+  "input_tokens": 1538,
+  "output_tokens": 213,
+  "patch_path": "patches/bugsinpy/scrapy-9/attempt1.patch",
+  "reason": ""
+ }
+]

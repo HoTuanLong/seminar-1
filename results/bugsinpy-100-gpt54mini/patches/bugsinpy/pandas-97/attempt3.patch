@@ -1,0 +1,27 @@
+--- a/pandas/core/indexes/timedeltas.py
++++ b/pandas/core/indexes/timedeltas.py
+@@ -183,7 +183,7 @@ class TimedeltaIndex(
+         if len(other) == 0 or self.equals(other) or len(self) == 0:
+             return super()._union(other, sort=sort)
+ 
+-        # We are called by `union`, which is responsible for this validation
++        # We are called by `union`, which is responsible for this validation
+         assert isinstance(other, TimedeltaIndex)
+ 
+         this, other = self, other
+@@ -191,7 +191,13 @@ class TimedeltaIndex(
+         if this._can_fast_union(other):
+             return this._fast_union(other)
+         else:
+-            result = Index._union(this, other, sort=sort)
++            if sort is False:
++                # Preserve the original order of the operands when sort=False.
++                # Avoid the generic Index._union path, which may sort monotonic
++                # timedeltas even when the caller explicitly requested no sort.
++                result = this.append(other[~other.isin(this)])
++            else:
++                result = Index._union(this, other, sort=sort)
+             if isinstance(result, TimedeltaIndex):
+                 if result.freq is None:
+                     result._set_freq("infer")
+             return result

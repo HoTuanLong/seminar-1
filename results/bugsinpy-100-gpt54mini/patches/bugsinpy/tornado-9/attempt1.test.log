@@ -1,0 +1,8 @@
+ Container apr-64b548f0f7d2 Creating 
+ Container apr-64b548f0f7d2 Created 
+@@RUN python -m unittest -q tornado.test.httputil_test.TestUrlConcat.test_url_concat_none_params
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+@@PASS

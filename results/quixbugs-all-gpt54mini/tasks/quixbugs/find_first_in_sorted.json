@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "quixbugs",
+  "task_id": "find_first_in_sorted",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 7,
+  "tests_failed": 0,
+  "duration_seconds": 4.24,
+  "input_tokens": 725,
+  "output_tokens": 467,
+  "patch_path": "patches/quixbugs/find_first_in_sorted/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "quixbugs",
+  "task_id": "find_first_in_sorted",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 7,
+  "tests_failed": 0,
+  "duration_seconds": 4.24,
+  "input_tokens": 725,
+  "output_tokens": 467,
+  "patch_path": "patches/quixbugs/find_first_in_sorted/attempt1.patch",
+  "reason": ""
+ }
+]

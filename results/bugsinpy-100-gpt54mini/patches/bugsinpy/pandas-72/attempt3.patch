@@ -1,0 +1,19 @@
+--- a/pandas/core/internals/blocks.py
++++ b/pandas/core/internals/blocks.py
+@@ -894,9 +894,13 @@ class Block(PandasObject):
+         ):
+             values[indexer] = value
+             try:
+-                values = values.astype(arr_value.dtype)
+-            except ValueError:
++                values = values.astype(arr_value.dtype)
++            except (TypeError, ValueError):
++                # Some array-like rhs values (e.g. Categorical) expose a dtype
++                # that ndarray.astype cannot interpret. In that case, keep the
++                # current dtype rather than failing to preserve setitem behavior.
+                 pass
++            except Exception:
++                raise
+ 
+         # set
+         else:

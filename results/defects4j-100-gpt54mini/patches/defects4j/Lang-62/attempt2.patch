@@ -1,0 +1,37 @@
+--- a/src/java/org/apache/commons/lang/Entities.java
++++ b/src/java/org/apache/commons/lang/Entities.java
+@@ -548,7 +548,11 @@
+                 if (entityValue == -1) {
+                     buf.append('&');
+                     buf.append(entityName);
+                     buf.append(';');
+                 } else {
+-                    buf.append((char) (entityValue));
++                    if (entityValue > Character.MAX_VALUE) {
++                        buf.append("&#x");
++                        buf.append(Integer.toHexString(entityValue));
++                        buf.append(';');
++                    } else {
++                        buf.append((char) entityValue);
++                    }
+                 }
+                 i = semi;
+             } else {
+@@ -611,7 +615,11 @@
+                 if (entityValue == -1) {
+                     writer.write('&');
+                     writer.write(entityContent);
+                     writer.write(';');
+                 } else {
+-                    writer.write(entityValue);
++                    if (entityValue > Character.MAX_VALUE) {
++                        writer.write("&#x");
++                        writer.write(Integer.toHexString(entityValue));
++                        writer.write(';');
++                    } else {
++                        writer.write(entityValue);
++                    }
+                 }
+                 i = semiColonIdx; //move index up to the semi-colon                
+             } else {
+                 writer.write(c);

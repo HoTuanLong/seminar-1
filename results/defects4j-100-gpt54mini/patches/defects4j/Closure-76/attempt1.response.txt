@@ -1,0 +1,83 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java b/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
+index 7f4f2f1..d8f0f4a 100644
+--- a/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
++++ b/src/com/google/javascript/jscomp/DeadAssignmentsElimination.java
+@@ -214,18 +214,18 @@ class DeadAssignmentsElimination extends AbstractPostOrderCallback implements
+       switch (n.getParent().getType()) {
+         case Token.OR:
+         case Token.AND:
+-          // If the currently node is the first child of
+-          // AND/OR, be conservative only consider the READs
+-          // of the second operand.
++          // If the current node is the first child of AND/OR, be conservative
++          // and only consider the READs of the second operand.
++          if (n == n.getParent().getFirstChild()) {
++            break;
++          }
+ 
+         case Token.HOOK:
+-          // If current node is the condition, check each following
+-          // branch, otherwise it is a conditional branch and the
+-          // other branch can be ignored.
+-
+-        default:
++          // If current node is the condition, check each following branch;
++          // otherwise it is a conditional branch and the other branch can be
++          // ignored.
+           for(Node sibling = n.getNext(); sibling != null;
+               sibling = sibling.getNext()) {
+             if (!ControlFlowGraph.isEnteringNewCfgNode(sibling)) {
+-            state = isVariableReadBeforeKill(sibling, variable);
+-
+-      // If we see a READ or KILL there is no need to continue.
+-      if (state == VariableLiveness.READ) {
+-        return true;
+-      } else if (state == VariableLiveness.KILL) {
+-        return false;
++              state = isVariableReadBeforeKill(sibling, variable);
++
++              // If we see a READ or KILL there is no need to continue.
++              if (state == VariableLiveness.READ) {
++                return true;
++              } else if (state == VariableLiveness.KILL) {
++                return false;
++              }
+             }
+           }
++          break;
++        default:
++          break;
+       }
+-      }
+       n = n.getParent();
+     }
+     return false;
+@@ -263,13 +263,13 @@ class DeadAssignmentsElimination extends AbstractPostOrderCallback implements
+       // Conditionals
+       case Token.OR:
+       case Token.AND:
+-        // With a AND/OR the first branch always runs, but the second is
+-        // may not.
++        // With AND/OR the first branch always runs, but the second may not.
+       case Token.HOOK:
+         return checkHookBranchReadBeforeKill(
+             n.getFirstChild().getNext(), n.getLastChild(), variable);
+ 
+       default:
+         // Expressions are evaluated left-right, depth first.
+         for (Node child = n.getFirstChild();
+             child != null; child = child.getNext()) {
+           if (!ControlFlowGraph.isEnteringNewCfgNode(child)) { // Not a FUNCTION
+-          VariableLiveness state = isVariableReadBeforeKill(child, variable);
+-          if (state != VariableLiveness.MAYBE_LIVE) {
+-            return state;
++            VariableLiveness state = isVariableReadBeforeKill(child, variable);
++            if (state != VariableLiveness.MAYBE_LIVE) {
++              return state;
++            }
+           }
+         }
+       }
+*** End Patch
+```

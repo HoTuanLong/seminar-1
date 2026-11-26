@@ -1,0 +1,7 @@
+ Container apr-786c7958c5db Creating 
+ Container apr-786c7958c5db Created 
+  File "python_programs/depth_first_search.py", line 8
+    elif node is goalnode:
+    ^^^^
+SyntaxError: invalid syntax
+

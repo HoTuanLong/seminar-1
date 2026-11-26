@@ -1,0 +1,40 @@
+diff --git a/youtube_dl/utils.py b/youtube_dl/utils.py
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -2668,12 +2668,15 @@ def dfxp2srt(dfxp_data):
+         ('http://www.w3.org/ns/ttml#styling', [
+             'http://www.w3.org/ns/ttml#style',
+         ]),
+     )
+@@ -2679,12 +2682,17 @@ def dfxp2srt(dfxp_data):
+         'fontWeight',
+         'textDecoration'
+     ]
+ 
++    if isinstance(dfxp_data, bytes):
++        dfxp_data = dfxp_data.decode('utf-8')
++
+     _x = functools.partial(xpath_with_ns, ns_map={
+         'ttml': 'http://www.w3.org/ns/ttml',
+         'tts': 'http://www.w3.org/ns/ttml#styling',
+     })
+ 
+diff --git a/youtube_dl/postprocessor/ffmpeg.py b/youtube_dl/postprocessor/ffmpeg.py
+--- a/youtube_dl/postprocessor/ffmpeg.py
++++ b/youtube_dl/postprocessor/ffmpeg.py
+@@ -1,6 +1,7 @@
+ from __future__ import unicode_literals
+ 
+ import io
++import codecs
+ import os
+ import subprocess
+ import time
+@@ -1,6 +1,7 @@
+ from __future__ import unicode_literals
+ 
+ import io
++import codecs
+ import os
+ import subprocess
+ import time

@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "black-22",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "duration_seconds": 9.65,
+  "input_tokens": 15202,
+  "output_tokens": 189,
+  "patch_path": "patches/bugsinpy/black-22/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "black-22",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "INVALID_PATCH",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": null,
+  "duration_seconds": 35.52,
+  "input_tokens": 47234,
+  "output_tokens": 612,
+  "patch_path": "patches/bugsinpy/black-22/attempt3.patch",
+  "reason": ""
+ }
+]

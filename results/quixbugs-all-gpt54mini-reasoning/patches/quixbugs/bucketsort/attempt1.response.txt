@@ -1,0 +1,17 @@
+```diff
+--- a/python_programs/bucketsort.py
++++ b/python_programs/bucketsort.py
+@@ -1,9 +1,9 @@
+ def bucketsort(arr, k):
+     counts = [0] * k
+     for x in arr:
+         counts[x] += 1
+ 
+     sorted_arr = []
+-    for i, count in enumerate(arr):
++    for i, count in enumerate(counts):
+         sorted_arr.extend([i] * count)
+ 
+     return sorted_arr
+*** End of File
+```

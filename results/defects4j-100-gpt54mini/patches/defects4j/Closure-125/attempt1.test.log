@@ -1,0 +1,5 @@
+ Container apr-d1357ccc6480 Creating 
+ Container apr-d1357ccc6480 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

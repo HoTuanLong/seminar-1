@@ -1,0 +1,54 @@
+```diff
+--- a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
++++ b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+@@ -126,6 +126,11 @@ public abstract class BaseSecantSolver
+         // Verify bracketing of initial solution.
+         verifyBracketing(x0, x1);
+ 
++        // If the initial interval is already within the requested accuracy,
++        // return the best admissible endpoint instead of iterating further.
++        if (FastMath.abs(x1 - x0) < FastMath.max(getRelativeAccuracy() * FastMath.abs(x1),
++                                                 getAbsoluteAccuracy())) {
++            return selectSolution(x0, x1, f0, f1, false);
++        }
++
+         // Get accuracies.
+         final double ftol = getFunctionValueAccuracy();
+         final double atol = getAbsoluteAccuracy();
+@@ -214,6 +219,31 @@ public abstract class BaseSecantSolver
+         }
+     }
+ 
++    /**
++     * Select a solution endpoint according to the allowed solution side.
++     *
++     * @param x0 Lower endpoint.
++     * @param x1 Upper endpoint.
++     * @param f0 Function value at {@code x0}.
++     * @param f1 Function value at {@code x1}.
++     * @param inverted Whether the interval is inverted.
++     * @return the selected solution.
++     */
++    private double selectSolution(final double x0, final double x1,
++                                  final double f0, final double f1,
++                                  final boolean inverted) {
++        switch (allowed) {
++        case ANY_SIDE:
++            return FastMath.abs(f0) < FastMath.abs(f1) ? x0 : x1;
++        case LEFT_SIDE:
++            return inverted ? x1 : x0;
++        case RIGHT_SIDE:
++            return inverted ? x0 : x1;
++        case BELOW_SIDE:
++            return (f1 <= 0) ? x1 : x0;
++        case ABOVE_SIDE:
++            return (f1 >= 0) ? x1 : x0;
++        default:
++            throw new MathInternalError();
++        }
++    }
++
+     /** <em>Secant</em>-based root-finding methods. */
+     protected enum Method {
+ 
+```

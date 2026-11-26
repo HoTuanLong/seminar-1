@@ -1,0 +1,35 @@
+diff --git a/tornado/ioloop.py b/tornado/ioloop.py
+index 8f7f7f1..f2f4f4d 100644
+--- a/tornado/ioloop.py
++++ b/tornado/ioloop.py
+@@ -548,6 +548,11 @@ class PollIOLoop(IOLoop):
+         self._callbacks = None
+         self._timeouts = None
+         if hasattr(self, '_executor'):
+             self._executor.shutdown()
++        # Break reference cycles promptly so that closing an IOLoop does not
++        # leave behind objects referenced only by callbacks or handlers.
++        self._handlers = None
++        self._events = None
++        self._waker = None
+ 
+     def add_handler(self, fd, handler, events):
+         fd, obj = self.split_fd(fd)
+diff --git a/tornado/platform/asyncio.py b/tornado/platform/asyncio.py
+index 7f4f4f4..c3c3c3c 100644
+--- a/tornado/platform/asyncio.py
++++ b/tornado/platform/asyncio.py
+@@ -43,6 +43,10 @@ class BaseAsyncIOLoop(IOLoop):
+         for fd in list(self.handlers):
+             fileobj, handler_func = self.handlers[fd]
+             self.remove_handler(fd)
+             if all_fds:
+                 self.close_fd(fileobj)
+         self.asyncio_loop.close()
++        # Ensure references held by the loop wrapper are released promptly.
++        self.handlers = None
++        self.readers = None
++        self.writers = None
+ 
+     def add_handler(self, fd, handler, events):
+         fd, fileobj = self.split_fd(fd)

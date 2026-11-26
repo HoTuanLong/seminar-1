@@ -1,0 +1,30 @@
+```diff
+--- a/src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java
++++ b/src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java
+@@ -847,10 +847,14 @@
+         default:
+             final int hash = calcHash(q, qlen);
+             offset = _findOffsetForAdd(hash);
+-
++            // For long names, the actual quad data is stored in the shared
++            // long-name area, and the main hash slot only stores hash and
++            // offset to that area.
+             _hashArea[offset] = hash;
+             int longStart = _appendLongName(q, qlen);
+             _hashArea[offset+1] = longStart;
++            _hashArea[offset+2] = 0;
+             _hashArea[offset+3] = qlen;
++            break;
+         }
+         // plus add the actual String
+         _names[offset >> 2] = name;
+@@ -1017,7 +1021,7 @@
+             if (len == 0) { // empty slot, skip
+                 continue;
+             }
+-            ++copyCount;
++            ++copyCount;
+             String name = oldNames[offset>>2];
+             switch (len) {
+             case 1:
+```

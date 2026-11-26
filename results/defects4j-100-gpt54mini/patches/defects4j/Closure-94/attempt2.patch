@@ -1,0 +1,19 @@
+diff --git a/src/com/google/javascript/jscomp/NodeUtil.java b/src/com/google/javascript/jscomp/NodeUtil.java
+--- a/src/com/google/javascript/jscomp/NodeUtil.java
++++ b/src/com/google/javascript/jscomp/NodeUtil.java
+@@ -167,10 +167,14 @@
+       case Token.BITAND:
+       case Token.BITNOT:
+       case Token.BITOR:
+       case Token.BITXOR:
++      case Token.LSH:
++      case Token.RSH:
++      case Token.URSH:
+ 
+       // Uniary operators are valid if the child is valid.
+       case Token.NOT:
+       case Token.NEG:
++      case Token.POS:
+         return isValidDefineValue(val.getFirstChild(), defines);
+ 
+       // Names are valid if and only if they are defines themselves.

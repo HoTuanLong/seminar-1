@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/java/org/apache/commons/math/optimization/linear/SimplexTableau.java:286
+error: src/java/org/apache/commons/math/optimization/linear/SimplexTableau.java: patch does not apply

@@ -1,0 +1,47 @@
+```diff
+diff --git a/pandas/io/parquet.py b/pandas/io/parquet.py
+--- a/pandas/io/parquet.py
++++ b/pandas/io/parquet.py
+@@ -1,6 +1,7 @@
+ """ parquet compat """
+ 
+ from warnings import catch_warnings
++from pathlib import Path
+ 
+ from pandas.compat._optional import import_optional_dependency
+ from pandas.errors import AbstractMethodError
+@@ -160,17 +161,24 @@ class FastParquetImpl(BaseImpl):
+         if partition_cols is not None:
+             kwargs["file_scheme"] = "hive"
+ 
+-        if is_s3_url(path):
+-            # path is s3:// so we need to open the s3file in 'wb' mode.
+-            # TODO: Support 'ab'
+-
+-            path, _, _, _ = get_filepath_or_buffer(path, mode="wb")
+-            # And pass the opened s3file to the fastparquet internal impl.
+-            kwargs["open_with"] = lambda path, _: path
+-        else:
+-            path, _, _, _ = get_filepath_or_buffer(path)
++        if hasattr(path, "write"):
++            pass
++        elif is_s3_url(path):
++            # path is s3:// so we need to open the s3file in 'wb' mode.
++            # TODO: Support 'ab'
++
++            path, _, _, _ = get_filepath_or_buffer(path, mode="wb")
++            # And pass the opened s3file to the fastparquet internal impl.
++            kwargs["open_with"] = lambda path, _: path
++        elif isinstance(path, (str, Path)):
++            # Let fastparquet handle local and other URL-like string paths
++            # directly. This avoids eagerly opening non-existent remote files
++            # in read mode when writing a new parquet file.
++            pass
++        else:
++            path, _, _, _ = get_filepath_or_buffer(path)
+ 
+         with catch_warnings(record=True):
+             self.api.write(
+                 path,
+                 df,
+```

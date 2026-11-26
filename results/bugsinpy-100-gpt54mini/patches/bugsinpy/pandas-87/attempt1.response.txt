@@ -1,0 +1,23 @@
+```diff
+--- a/pandas/core/reshape/pivot.py
++++ b/pandas/core/reshape/pivot.py
+@@ -1,6 +1,6 @@
+ from typing import TYPE_CHECKING, Callable, Dict, List, Tuple, Union
+ 
+ import numpy as np
+ 
+ from pandas.util._decorators import Appender, Substitution
+@@ -447,7 +447,7 @@
+ def _get_names(arrs, names, prefix: str = "row"):
+     if names is None:
+         names = []
+         for i, arr in enumerate(arrs):
+             if isinstance(arr, ABCSeries) and arr.name is not None:
+-                names.append(arr.name)
++                names.append(arr.name if not isinstance(arr.name, tuple) else arr.name[0])
+             else:
+                 names.append("{prefix}_{i}".format(prefix=prefix, i=i))
+     else:
+         if len(names) != len(arrs):
+             raise AssertionError("arrays and names must have the same length")
+```

@@ -1,0 +1,31 @@
+--- a/scrapy/http/request/form.py
++++ b/scrapy/http/request/form.py
+@@ -1,7 +1,8 @@
+ """
+ This module implements the FormRequest class which is a more convenient class
+ (than Request) to generate Requests based on form data.
+ 
+ See documentation in docs/topics/request-response.rst
+ """
+ 
++from six.moves.urllib.parse import unquote
+ from six.moves.urllib.parse import urljoin, urlencode
+ import lxml.html
+ from parsel.selector import create_root_node
+@@ -39,7 +40,12 @@
+ 
+ 
+ def _get_form_url(form, url):
+     if url is None:
+-        return urljoin(form.base_url, form.action)
+-    return urljoin(form.base_url, url)
++        url = form.action
++    # lxml may preserve spaces in form actions as %20, but browsers treat them
++    # as literal spaces when resolving the action URL. Unquote before joining
++    # so urljoin does not keep the percent-encoded space in the final URL.
++    url = unquote(url)
++    url = url.replace(' ', '')
++    return urljoin(form.base_url, url)
+ 
+ 
+ def _urlencode(seq, enc):

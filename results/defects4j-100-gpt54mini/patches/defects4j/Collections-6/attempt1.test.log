@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/java/org/apache/commons/collections/map/Flat3Map.java:330
+error: src/java/org/apache/commons/collections/map/Flat3Map.java: patch does not apply

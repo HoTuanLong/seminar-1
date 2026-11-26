@@ -1,0 +1,43 @@
+```diff
+--- a/src/main/java/org/jsoup/parser/TreeBuilder.java
++++ b/src/main/java/org/jsoup/parser/TreeBuilder.java
+@@ -1,7 +1,8 @@
+ package org.jsoup.parser;
+ 
+ import org.jsoup.helper.Validate;
+ import org.jsoup.nodes.Attributes;
+ import org.jsoup.nodes.Document;
+ import org.jsoup.nodes.Element;
++import org.jsoup.nodes.Node;
+ 
+ import java.util.ArrayList;
+ 
+@@ -54,6 +55,24 @@
+ 
+     protected abstract boolean process(Token token);
+ 
++    protected void insertNode(Node node) {
++        currentElement().appendChild(node);
++    }
++
++    protected void insertNode(Node node, Element parent) {
++        parent.appendChild(node);
++    }
++
++    protected void insertNode(Node node, String baseUri) {
++        currentElement().appendChild(node);
++    }
++
++    protected void insertNode(Node node, Element parent, String baseUri) {
++        parent.appendChild(node);
++    }
++
++    protected void insertNode(Node node, Element parent, boolean before) {
++        parent.appendChild(node);
++    }
++
+     protected boolean processStartTag(String name) {
+         return process(start.reset().name(name));
+     }
+*** End Patch
+```

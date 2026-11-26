@@ -1,0 +1,19 @@
+--- a/pandas/core/internals/construction.py
++++ b/pandas/core/internals/construction.py
+@@ -145,7 +145,7 @@ def init_ndarray(values, index, columns, dtype=None, copy=False):
+         if dtype is not None:
+             if not is_dtype_equal(values.dtype, dtype):
+                 try:
+-                    values = values.astype(dtype)
++                    values = values.astype(dtype, copy=False)
+                 except Exception as orig:
+                     # e.g. ValueError when trying to cast object dtype to float64
+                     raise ValueError(
+@@ -153,7 +153,7 @@ def init_ndarray(values, index, columns, dtype=None, copy=False):
+                     ) from orig
+ 
+-    index, columns = _get_axes(*values.shape, index=index, columns=columns)
++    index, columns = _get_axes(values.shape[0], values.shape[1], index, columns)
+     values = values.T
+ 
+     # if we don't have a dtype specified, then try to convert objects

@@ -1,0 +1,19 @@
+--- a/scrapy/downloadermiddlewares/httpproxy.py
++++ b/scrapy/downloadermiddlewares/httpproxy.py
+@@ -1,6 +1,7 @@
+ import base64
+ from six.moves.urllib.request import getproxies, proxy_bypass
+ from six.moves.urllib.parse import unquote
++from six import b
+ try:
+     from urllib2 import _parse_proxy
+ except ImportError:
+@@ -27,7 +28,7 @@
+ 
+         if user:
+             user_pass = '%s:%s' % (unquote(user), unquote(password))
+-            creds = base64.b64encode(user_pass).strip()
++            creds = base64.b64encode(b(user_pass)).strip()
+         else:
+             creds = None
+ 

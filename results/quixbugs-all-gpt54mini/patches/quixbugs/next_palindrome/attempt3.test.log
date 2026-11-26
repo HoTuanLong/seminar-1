@@ -1,0 +1,15 @@
+ Container apr-a371aaac8b7c Creating 
+ Container apr-a371aaac8b7c Created 
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_next_palindrome[input_data4-expected4] __________________
+python_testcases/test_next_palindrome.py:15: in test_next_palindrome
+    assert next_palindrome(*input_data) == expected
+E   assert [1, 0, 0, 0, 1] == [1, 0, 0, 1]
+E     
+E     At index 3 diff: 0 != 1
+E     Left contains one more item: 1
+E     Use -v to get more diff
+--------------------- generated xml file: /work/.junit.xml ---------------------
+1 failed, 4 passed in 0.02s
+

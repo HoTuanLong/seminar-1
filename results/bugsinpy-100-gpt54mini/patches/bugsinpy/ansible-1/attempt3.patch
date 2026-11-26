@@ -1,0 +1,22 @@
+--- a/lib/ansible/galaxy/collection.py
++++ b/lib/ansible/galaxy/collection.py
+@@ -659,6 +659,10 @@ def verify_collections(collections, search_paths, apis, validate_certs, ignore_e
+                 try:
+ 
+                     local_collection = None
++
++                    if not isinstance(apis, (list, tuple)):
++                        apis = [apis]
++
+                     b_collection = to_bytes(collection[0], errors='surrogate_or_strict')
+ 
+                     if os.path.isfile(b_collection) or urlparse(collection[0]).scheme.lower() in ['http', 'https'] or len(collection[0].split('.')) != 2:
+@@ -676,7 +680,7 @@ def verify_collections(collections, search_paths, apis, validate_certs, ignore_e
+                     # Download collection on a galaxy server for comparison
+                     try:
+                         remote_collection = CollectionRequirement.from_name(collection_name, apis, collection_version, False, parent=None,
+-                                                                            allow_pre_release=allow_pre_release)
++                                                                            allow_pre_release=allow_pre_release)
+                     except AnsibleError as e:
+                         if e.message == 'Failed to find collection %s:%s' % (collection[0], collection[1]):
+                             raise AnsibleError('Failed to find remote collection %s:%s on any of the galaxy servers' % (collection[0], collection[1]))

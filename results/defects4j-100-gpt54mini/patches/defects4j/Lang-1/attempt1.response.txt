@@ -1,0 +1,15 @@
+```diff
+--- a/src/main/java/org/apache/commons/lang3/math/NumberUtils.java
++++ b/src/main/java/org/apache/commons/lang3/math/NumberUtils.java
+@@ -671,7 +671,7 @@ public class NumberUtils {
+         if (str == null) {
+             return null;
+         }
+-        // decode() handles 0xAABD and 0777 (hex and octal) as well.
+-        return Integer.decode(str);
++        // decode() handles 0xAABD and 0777 (hex and octal) as well, but may overflow.
++        return Integer.valueOf(str);
+     }
+ 
+     /**
+```

@@ -1,0 +1,42 @@
+ Container apr-d9407a31e288 Creating 
+ Container apr-d9407a31e288 Created 
+@@RUN pytest test/units/galaxy/test_collection.py::test_verify_collections_no_version
+============================= test session starts ==============================
+platform linux -- Python 3.6.9, pytest-3.10.1, py-1.11.0, pluggy-1.0.0
+rootdir: /work/ansible, inifile:
+collected 1 item
+
+test/units/galaxy/test_collection.py F                                   [100%]
+
+=================================== FAILURES ===================================
+______________________ test_verify_collections_no_version ______________________
+
+mock_isdir = <MagicMock name='isdir' id='129652031753296'>
+mock_collection = <function mock_collection.<locals>.create_mock_collection at 0x75eaf7319950>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75eaf74c0a90>
+
+    @patch.object(os.path, 'isdir', return_value=True)
+    def test_verify_collections_no_version(mock_isdir, mock_collection, monkeypatch):
+        namespace = 'ansible_namespace'
+        name = 'collection'
+        version = '*'  # Occurs if MANIFEST.json does not exist
+    
+        local_collection = mock_collection(namespace=namespace, name=name, version=version)
+        monkeypatch.setattr(collection.CollectionRequirement, 'from_path', MagicMock(return_value=local_collection))
+    
+        collections = [('%s.%s' % (namespace, name), version, None)]
+    
+        with pytest.raises(AnsibleError) as err:
+            collection.verify_collections(collections, './', local_collection.api, False, False)
+    
+        err_msg = 'Collection %s.%s does not appear to have a MANIFEST.json. ' % (namespace, name)
+        err_msg += 'A MANIFEST.json is expected if the collection has been built and installed via ansible-galaxy.'
+>       assert err.value.message == err_msg
+E       AssertionError: assert 'Unknown erro...e resolution>' == 'Collection an...sible-galaxy.'
+E         - Unknown error when attempting to call Galaxy at 'https://galaxy.ansible.com/api/': <urlopen error [Errno -3] Temporary failure in name resolution>
+E         + Collection ansible_namespace.collection does not appear to have a MANIFEST.json. A MANIFEST.json is expected if the collection has been built and installed via ansible-galaxy.
+
+test/units/galaxy/test_collection.py:1173: AssertionError
+=========================== 1 failed in 1.14 seconds ===========================
+@@FAIL
+

@@ -1,0 +1,65 @@
+--- a/tornado/ioloop.py
++++ b/tornado/ioloop.py
+@@ -1,6 +1,7 @@
+ #
+ # Copyright 2009 Facebook
+ #
++
+ # Licensed under the Apache License, Version 2.0 (the "License"); you may
+ # not use this file except in compliance with the License. You may obtain
+ # a copy of the License at
+@@ -31,6 +32,7 @@
+ import functools
+ import heapq
+ import itertools
++import gc
+ import logging
+ import numbers
+ import os
+@@ -548,6 +550,11 @@ class PollIOLoop(IOLoop):
+         self._callbacks = None
+         self._timeouts = None
+         if hasattr(self, '_executor'):
+             self._executor.shutdown()
++        # Break reference cycles promptly so that closing an IOLoop does not
++        # leave behind objects referenced only by callbacks or handlers.
++        self._handlers = None
++        self._events = None
++        self._waker = None
++        gc.collect()
+ 
+     def add_handler(self, fd, handler, events):
+         fd, obj = self.split_fd(fd)
+--- a/tornado/platform/asyncio.py
++++ b/tornado/platform/asyncio.py
+@@ -1,6 +1,7 @@
+ """Bridges between the `asyncio` module and Tornado IOLoop.
+ 
+ .. versionadded:: 3.2
++
+ 
+ This module integrates Tornado with the ``asyncio`` module introduced
+ in Python 3.4. This makes it possible to combine the two libraries on
+@@ -17,6 +18,7 @@
+ from __future__ import absolute_import, division, print_function
+ import functools
+ 
++import gc
+ from tornado.gen import convert_yielded
+ from tornado.ioloop import IOLoop
+ from tornado import stack_context
+@@ -43,6 +45,11 @@ class BaseAsyncIOLoop(IOLoop):
+         for fd in list(self.handlers):
+             fileobj, handler_func = self.handlers[fd]
+             self.remove_handler(fd)
+             if all_fds:
+                 self.close_fd(fileobj)
+         self.asyncio_loop.close()
++        # Ensure references held by the loop wrapper are released promptly.
++        self.handlers = None
++        self.readers = None
++        self.writers = None
++        gc.collect()
+ 
+     def add_handler(self, fd, handler, events):
+         fd, fileobj = self.split_fd(fd)

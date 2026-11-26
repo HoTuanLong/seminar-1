@@ -1,0 +1,7 @@
+ Container apr-46c0646c482d Creating 
+ Container apr-46c0646c482d Created 
+  File "python_programs/depth_first_search.py", line 8
+    elif node is goalnode:
+    ^^^^
+SyntaxError: invalid syntax
+

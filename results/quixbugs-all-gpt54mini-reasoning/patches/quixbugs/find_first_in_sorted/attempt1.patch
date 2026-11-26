@@ -1,0 +1,32 @@
+--- a/python_programs/find_first_in_sorted.py
++++ b/python_programs/find_first_in_sorted.py
+@@ -1,16 +1,18 @@
+ def find_first_in_sorted(arr, x):
+     lo = 0
+-    hi = len(arr)
++    hi = len(arr) - 1
++    result = -1
+ 
+     while lo <= hi:
+         mid = (lo + hi) // 2
+ 
+-        if x == arr[mid] and (mid == 0 or x != arr[mid - 1]):
+-            return mid
++        if arr[mid] == x:
++            result = mid
++            hi = mid - 1
+ 
+-        elif x <= arr[mid]:
+-            hi = mid
++        elif arr[mid] < x:
++            lo = mid + 1
+ 
+         else:
+-            lo = mid + 1
++            hi = mid - 1
+ 
+-    return -1
++    return result
+ 
+ 
+ """

@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: keras/layers/recurrent.py:657
+error: keras/layers/recurrent.py: patch does not apply

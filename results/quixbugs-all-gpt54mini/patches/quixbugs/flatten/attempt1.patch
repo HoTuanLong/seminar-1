@@ -1,0 +1,14 @@
+--- a/python_programs/flatten.py
++++ b/python_programs/flatten.py
+@@ -1,8 +1,8 @@
+ def flatten(arr):
+     for x in arr:
+         if isinstance(x, list):
+             for y in flatten(x):
+                 yield y
+         else:
+-            yield flatten(x)
++            yield x
+ 
+ 
+ 

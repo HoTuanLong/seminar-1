@@ -1,0 +1,27 @@
+--- a/src/main/java/com/fasterxml/jackson/core/json/JsonWriteContext.java
++++ b/src/main/java/com/fasterxml/jackson/core/json/JsonWriteContext.java
+@@ -111,6 +111,10 @@ public class JsonWriteContext extends JsonStreamContext
+     public int writeFieldName(String name) throws JsonProcessingException {
+         if (_gotName) {
+             return JsonWriteContext.STATUS_EXPECT_VALUE;
++        }
++        if (_type != TYPE_OBJECT) {
++            return JsonWriteContext.STATUS_EXPECT_NAME;
+         }
+         _gotName = true;
+         _currentName = name;
+@@ -121,6 +125,10 @@ public class JsonWriteContext extends JsonStreamContext
+     private final void _checkDup(DupDetector dd, String name) throws JsonProcessingException {
+         if (dd.isDup(name)) { throw new JsonGenerationException("Duplicate field '"+name+"'"); }
+     }
+     
+     public int writeValue() {
++        if (_type == TYPE_OBJECT && !_gotName) {
++            return STATUS_EXPECT_NAME;
++        }
++
+         // Most likely, object:
+         if (_type == TYPE_OBJECT) {
+             _gotName = false;
+             ++_index;
+             return STATUS_OK_AFTER_COLON;

@@ -1,0 +1,40 @@
+--- a/scrapy/crawler.py
++++ b/scrapy/crawler.py
+@@ -1,6 +1,7 @@
+ import six
+ import signal
+ import warnings
++from scrapy.utils.misc import load_object
+ 
+ from twisted.internet import reactor, defer
+ from zope.interface.verify import verifyClass
+@@ -10,7 +11,6 @@
+ from scrapy.interfaces import ISpiderLoader
+ from scrapy.extension import ExtensionManager
+ from scrapy.settings import Settings
+ from scrapy.signalmanager import SignalManager
+ from scrapy.exceptions import ScrapyDeprecationWarning
+ from scrapy.utils.ossignal import install_shutdown_handlers, signal_names
+-from scrapy.utils.misc import load_object
+ from scrapy import log, signals
+ 
+ 
+@@ -126,10 +126,13 @@
+ def _get_spider_loader(settings):
+     """ Get SpiderLoader instance from settings """
+-    if settings.get('SPIDER_MANAGER_CLASS'):
++    cls_path = settings.get('SPIDER_LOADER_CLASS')
++    if not cls_path and settings.get('SPIDER_MANAGER_CLASS'):
+         warnings.warn(
+             'SPIDER_MANAGER_CLASS option is deprecated. '
+             'Please use SPIDER_LOADER_CLASS.',
+             category=ScrapyDeprecationWarning, stacklevel=2
+         )
+-    cls_path = settings.get('SPIDER_LOADER_CLASS',
+-                            settings.get('SPIDER_MANAGER_CLASS'))
++        cls_path = settings.get('SPIDER_MANAGER_CLASS')
++    if not cls_path:
++        cls_path = 'scrapy.spiderloader.SpiderLoader'
+     loader_cls = load_object(cls_path)
+     verifyClass(ISpiderLoader, loader_cls)
+     return loader_cls.from_settings(settings.frozencopy())

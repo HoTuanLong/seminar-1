@@ -1,0 +1,48 @@
+ Container apr-689d1eae6ca4 Creating 
+ Container apr-689d1eae6ca4 Created 
+Running ant (compile)...................................................... FAIL
+Executed command:  cd /work/repo && ant -f /benchmarks/defects4j/framework/projects/defects4j.build.xml -Dd4j.home=/benchmarks/defects4j -Dd4j.dir.projects=/benchmarks/defects4j/framework/projects -Dbasedir=/work/repo  compile 2>&1
+Buildfile: /benchmarks/defects4j/framework/projects/defects4j.build.xml
+
+compile:
+
+gradle.compile:
+
+ant.compile:
+
+clean:
+
+prepare:
+    [mkdir] Created dir: /work/repo/target/classes
+    [mkdir] Created dir: /work/repo/target/test-classes
+    [mkdir] Created dir: /work/repo/target/reports/junit
+
+compile:
+    [javac] /work/repo/build.xml:82: warning: 'includeantruntime' was not set, defaulting to build.sysclasspath=last; set to false for repeatable builds
+    [javac] Compiling 305 source files to /work/repo/target/classes
+    [javac] /work/repo/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java:105: error: ';' expected
+    [javac]         return new ReturnsDeepStubs() implements Serializable {
+    [javac]                                      ^
+    [javac] /work/repo/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java:105: error: not a statement
+    [javac]         return new ReturnsDeepStubs() implements Serializable {
+    [javac]                                                  ^
+    [javac] /work/repo/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java:105: error: ';' expected
+    [javac]         return new ReturnsDeepStubs() implements Serializable {
+    [javac]                                                              ^
+    [javac] /work/repo/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java:107: error: ';' expected
+    [javac]             protected GenericMetadataSupport actualParameterizedType(Object mock) {
+    [javac]                                                                     ^
+    [javac] /work/repo/src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java:107: error: ';' expected
+    [javac]             protected GenericMetadataSupport actualParameterizedType(Object mock) {
+    [javac]                                                                                 ^
+    [javac] 5 errors
+
+BUILD FAILED
+/benchmarks/defects4j/framework/projects/Mockito/Mockito.build.xml:144: The following error occurred while executing this line:
+/benchmarks/defects4j/framework/projects/Mockito/Mockito.build.xml:65: The following error occurred while executing this line:
+/work/repo/build.xml:82: Compile failed; see the compiler error output for details.
+
+Total time: 1 second
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

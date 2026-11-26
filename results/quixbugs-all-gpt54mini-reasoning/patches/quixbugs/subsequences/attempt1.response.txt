@@ -1,0 +1,14 @@
+```diff
+--- a/python_programs/subsequences.py
++++ b/python_programs/subsequences.py
+@@ -1,6 +1,6 @@
+ def subsequences(a, b, k):
+     if k == 0:
+-        return []
++        return [[]]
+ 
+     ret = []
+     for i in range(a, b + 1 - k):
+         ret.extend(
+             [i] + rest for rest in subsequences(i + 1, b, k - 1)
+```

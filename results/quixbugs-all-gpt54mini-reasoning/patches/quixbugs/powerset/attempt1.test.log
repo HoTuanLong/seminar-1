@@ -1,0 +1,3 @@
+git apply failed: warning: recount: unexpected line: *** End of File
+
+error: corrupt patch at line 14

@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: python_programs/next_permutation.py:1
+error: python_programs/next_permutation.py: patch does not apply

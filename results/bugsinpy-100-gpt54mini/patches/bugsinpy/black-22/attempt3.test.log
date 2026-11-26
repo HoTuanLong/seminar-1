@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: black.py:1
+error: black.py: patch does not apply

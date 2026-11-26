@@ -1,0 +1,52 @@
+--- a/keras/layers/recurrent.py
++++ b/keras/layers/recurrent.py
+@@ -1,7 +1,7 @@
+ # -*- coding: utf-8 -*-
+ from __future__ import absolute_import
+ import numpy as np
+-import warnings
++import warnings
+ 
+ from .. import backend as K
+ from .. import activations
+@@ -656,7 +656,6 @@ class SimpleRNNCell(Layer):
+         self.recurrent_kernel = self.add_weight(
+             shape=(self.units, self.units),
+             name='recurrent_kernel',
+             initializer=self.recurrent_initializer,
+-            trainable=True,
+             regularizer=self.recurrent_regularizer,
+             constraint=self.recurrent_constraint)
+         if self.use_bias:
+@@ -1007,7 +1006,6 @@ class GRUCell(Layer):
+         self.kernel = self.add_weight(shape=(input_dim, self.units * 3),
+                                       name='kernel',
+                                       initializer=self.kernel_initializer,
+-                                      trainable=True,
+                                       regularizer=self.kernel_regularizer,
+                                       constraint=self.kernel_constraint)
+         self.recurrent_kernel = self.add_weight(
+@@ -1015,7 +1013,6 @@ class GRUCell(Layer):
+             shape=(self.units, self.units * 3),
+             name='recurrent_kernel',
+             initializer=self.recurrent_initializer,
+-            trainable=True,
+             regularizer=self.recurrent_regularizer,
+             constraint=self.recurrent_constraint)
+ 
+@@ -1235,7 +1232,6 @@ class LSTMCell(Layer):
+         self.kernel = self.add_weight(shape=(input_dim, self.units * 4),
+                                       name='kernel',
+                                       initializer=self.kernel_initializer,
+-                                      trainable=True,
+                                       regularizer=self.kernel_regularizer,
+                                       constraint=self.kernel_constraint)
+         self.recurrent_kernel = self.add_weight(
+@@ -1243,7 +1239,6 @@ class LSTMCell(Layer):
+             shape=(self.units, self.units * 4),
+             name='recurrent_kernel',
+             initializer=self.recurrent_initializer,
+-            trainable=True,
+             regularizer=self.recurrent_regularizer,
+             constraint=self.recurrent_constraint)
+ 

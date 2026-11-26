@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "quixbugs",
+  "task_id": "gcd",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 6,
+  "tests_failed": 0,
+  "duration_seconds": 6.5,
+  "input_tokens": 922,
+  "output_tokens": 146,
+  "patch_path": "patches/quixbugs/gcd/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "quixbugs",
+  "task_id": "gcd",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 6,
+  "tests_failed": 0,
+  "duration_seconds": 6.5,
+  "input_tokens": 922,
+  "output_tokens": 146,
+  "patch_path": "patches/quixbugs/gcd/attempt1.patch",
+  "reason": ""
+ }
+]

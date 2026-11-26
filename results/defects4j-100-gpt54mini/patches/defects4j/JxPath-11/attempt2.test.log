@@ -1,0 +1,4 @@
+git apply failed: error: patch failed: src/java/org/apache/commons/jxpath/ri/model/dom/DOMAttributeIterator.java:95
+error: src/java/org/apache/commons/jxpath/ri/model/dom/DOMAttributeIterator.java: patch does not apply
+error: patch failed: src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMAttributeIterator.java:43
+error: src/java/org/apache/commons/jxpath/ri/model/jdom/JDOMAttributeIterator.java: patch does not apply

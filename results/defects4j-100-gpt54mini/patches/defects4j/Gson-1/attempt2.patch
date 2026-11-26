@@ -1,0 +1,34 @@
+--- a/gson/src/main/java/com/google/gson/TypeInfoFactory.java
++++ b/gson/src/main/java/com/google/gson/TypeInfoFactory.java
+@@ -58,6 +58,10 @@ final class TypeInfoFactory {
+   private static Type getActualType(
+       Type typeToEvaluate, Type parentType, Class<?> rawParentClass) {
+     if (typeToEvaluate instanceof Class<?>) {
++      if (parentType instanceof Class<?>) {
++        // A non-generic field type should be returned as-is.
++        return typeToEvaluate;
++      }
+       return typeToEvaluate;
+     } else if (typeToEvaluate instanceof ParameterizedType) {
+       ParameterizedType castedType = (ParameterizedType) typeToEvaluate;
+@@ -84,7 +88,7 @@ final class TypeInfoFactory {
+         // So, to find the type of the field a, we will have to look at the class'
+         // actual type arguments.
+         TypeVariable<?> fieldTypeVariable = (TypeVariable<?>) typeToEvaluate;
+-        TypeVariable<?>[] classTypeVariables = rawParentClass.getTypeParameters();
++        TypeVariable<?>[] classTypeVariables = ((Class<?>) rawParentClass).getTypeParameters();
+         ParameterizedType objParameterizedType = (ParameterizedType) parentType;
+         int indexOfActualTypeArgument = getIndex(classTypeVariables, fieldTypeVariable);
+         Type[] actualTypeArguments = objParameterizedType.getActualTypeArguments();
+@@ -104,10 +108,6 @@ final class TypeInfoFactory {
+     }
+   }
+ 
+-
+-      // Evaluate type on this type
+-
+-
+-
+ 
+   private static Type[] extractRealTypes(
+       Type[] actualTypeArguments, Type parentType, Class<?> rawParentClass) {

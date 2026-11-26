@@ -1,0 +1,21 @@
+```diff
+--- a/src/main/java/org/joda/time/base/BasePeriod.java
++++ b/src/main/java/org/joda/time/base/BasePeriod.java
+@@ -214,7 +214,7 @@
+     public Duration toDurationFrom(ReadableInstant startInstant) {
+         long startMillis = DateTimeUtils.getInstantMillis(startInstant);
+         Chronology chrono = DateTimeUtils.getInstantChronology(startInstant);
+-        long endMillis = chrono.add(this, startMillis, 1);
++        long endMillis = chrono.add(this, startMillis, 1);
+         return new Duration(startMillis, endMillis);
+     }
+@@ -235,7 +235,7 @@
+     public Duration toDurationTo(ReadableInstant endInstant) {
+         long endMillis = DateTimeUtils.getInstantMillis(endInstant);
+         Chronology chrono = DateTimeUtils.getInstantChronology(endInstant);
+-        long startMillis = chrono.add(this, endMillis, -1);
++        long startMillis = chrono.add(this, endMillis, -1);
+         return new Duration(startMillis, endMillis);
+     }
+*** End Patch
+```

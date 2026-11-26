@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "quixbugs",
+  "task_id": "topological_ordering",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": 1,
+  "tests_failed": 2,
+  "duration_seconds": 2.82,
+  "input_tokens": 750,
+  "output_tokens": 246,
+  "patch_path": "patches/quixbugs/topological_ordering/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "quixbugs",
+  "task_id": "topological_ordering",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": 1,
+  "tests_failed": 2,
+  "duration_seconds": 8.31,
+  "input_tokens": 3386,
+  "output_tokens": 790,
+  "patch_path": "patches/quixbugs/topological_ordering/attempt3.patch",
+  "reason": ""
+ }
+]

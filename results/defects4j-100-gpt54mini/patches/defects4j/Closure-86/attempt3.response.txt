@@ -1,0 +1,16 @@
+```diff
+--- a/src/com/google/javascript/jscomp/NodeUtil.java
++++ b/src/com/google/javascript/jscomp/NodeUtil.java
+@@ -1168,9 +1168,10 @@
+       case Token.CALL:
+         return callHasLocalResult(value)
+             || isToStringMethodCall(value)
+-            || locals.apply(value);
++            || (locals.apply(value) && !value.isNoSideEffectsCall());
+       case Token.NEW:
+         // TODO(nicksantos): This needs to be changed so that it
+         // returns true iff we're sure the value was never aliased from inside
+         // the constructor (similar to callHasLocalResult)
+         return true;
+*** End Patch
+```

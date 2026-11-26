@@ -1,0 +1,10 @@
+[
+ {
+  "role": "system",
+  "content": "You are an expert software engineer who fixes bugs. You answer with a single unified diff and nothing else."
+ },
+ {
+  "role": "user",
+  "content": "Fix the bug in this python project (quixbugs task quicksort).\nThe bug is in the file(s) below. Modify only these files:\n- python_programs/quicksort.py\nDo not modify tests or any other file. Keep existing public APIs and unrelated behavior.\n\n### File: python_programs/quicksort.py\n```python\ndef quicksort(arr):\n    if not arr:\n        return []\n\n    pivot = arr[0]\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\n    greater = quicksort([x for x in arr[1:] if x > pivot])\n    return lesser + [pivot] + greater\n\n\"\"\"\nQuickSort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n\"\"\"\n\n```\n\n### Failing test output of the buggy version\n```\n Container apr-1e3d722e27bc Creating \n Container apr-1e3d722e27bc Created \n.F...........                                                            [100%]\n=================================== FAILURES ===================================\n____________________ test_quicksort[input_data1-expected1] _____________________\npython_testcases/test_quicksort.py:15: in test_quicksort\n    assert quicksort(*input_data) == expected\nE   assert [1, 2, 3, 4, 5, 6, ...] == [1, 1, 2, 3, 3, 3, ...]\nE     \nE     At index 1 diff: 2 != 1\nE     Right contains 7 more items, first extra item: 5\nE     Use -v to get more diff\n--------------------- generated xml file: /work/.junit.xml ---------------------\n1 failed, 12 passed in 0.03s\n\n\n```\n\nAnswer with one unified diff in a ```diff code block. Use paths relative to the project root with a/ and b/ prefixes (--- a/path, +++ b/path), and copy unchanged context lines exactly. Every hunk header must give line numbers, e.g. @@ -12,7 +12,8 @@ (a bare @@ is invalid). Use the standard `git apply` format only: no '*** Begin Patch' / '*** End Patch' or other wrappers."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "ansible-5",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "COMPILE_ERROR",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "duration_seconds": 15.57,
+  "input_tokens": 4276,
+  "output_tokens": 218,
+  "patch_path": "patches/bugsinpy/ansible-5/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "ansible-5",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 1,
+  "tests_failed": 0,
+  "duration_seconds": 38.24,
+  "input_tokens": 13475,
+  "output_tokens": 547,
+  "patch_path": "patches/bugsinpy/ansible-5/attempt3.patch",
+  "reason": ""
+ }
+]

@@ -1,0 +1,32 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java b/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+--- a/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
++++ b/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+@@ -145,7 +145,6 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+   @Override
+   public void process(Node externs, Node root) {
+     new NodeTraversal(compiler, this).traverse(root);
+-
+     for (Node n : defineCalls) {
+       replaceGoogDefines(n);
+     }
+@@ -153,7 +152,9 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+     for (ProvidedName pn : providedNames.values()) {
+       pn.replace();
+     }
+-
++    // Don't report missing-provide errors for the implicit goog namespace.
++    // It is always available via Closure's base library.
++    providedNames.remove(GOOG);
+     if (requiresLevel.isOn()) {
+       for (UnrecognizedRequire r : unrecognizedRequires) {
+         DiagnosticType error;
+@@ -1009,7 +1010,9 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+       if (firstNode == null) {
+         // Don't touch the base case ('goog').
+         replacementNode = candidateDefinition;
++        providedNames.remove(namespace);
+         return;
+       }
+ 
+```

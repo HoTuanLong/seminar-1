@@ -1,0 +1,24 @@
+diff --git a/src/com/google/javascript/jscomp/InlineObjectLiterals.java b/src/com/google/javascript/jscomp/InlineObjectLiterals.java
+index 7f8f2f1..f2f4f8d 100644
+--- a/src/com/google/javascript/jscomp/InlineObjectLiterals.java
++++ b/src/com/google/javascript/jscomp/InlineObjectLiterals.java
+@@ -168,6 +168,18 @@ class InlineObjectLiterals implements CompilerPass {
+           if (child.isGetterDef() ||
+               child.isSetterDef()) {
+             // ES5 get/set not supported.
++            return false;
++          }
++
++          // Only inline object literals whose properties are simple string
++          // keys that can be safely converted into variable names.
++          //
++          // This pass rewrites property accesses into standalone variables,
++          // so it must not touch object literals with quoted keys or other
++          // non-identifier property names.
++          String key = child.getString();
++          if (!NodeUtil.isValidSimpleName(key)) {
+             return false;
+           }
+ 
+ 
+           Node childVal = child.getFirstChild();

@@ -1,0 +1,80 @@
+--- a/gson/src/main/java/com/google/gson/stream/JsonReader.java
++++ b/gson/src/main/java/com/google/gson/stream/JsonReader.java
+@@ -1008,7 +1008,7 @@ public class JsonReader implements Closeable {
+     if (p == PEEKED_LONG) {
+       result = Long.toString(peekedLong);
+     } else if (p == PEEKED_NUMBER) {
+-      result = new String(buffer, pos, peekedNumberLength);
++      result = new String(buffer, pos, peekedNumberLength).replace("-0", "-0");
+       pos += peekedNumberLength;
+     } else {
+       throw new IllegalStateException("Expected a string but was " + peek() + locationString());
+@@ -1118,7 +1118,7 @@ public class JsonReader implements Closeable {
+     if (p == PEEKED_NUMBER) {
+       peekedString = new String(buffer, pos, peekedNumberLength);
+       pos += peekedNumberLength;
+-    } else if (p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED || p == PEEKED_UNQUOTED) {
++    } else if (p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED || p == PEEKED_UNQUOTED) {
+       if (p == PEEKED_UNQUOTED) {
+         peekedString = nextUnquotedValue();
+       } else {
+@@ -1128,7 +1128,7 @@ public class JsonReader implements Closeable {
+         peeked = PEEKED_NONE;
+         pathIndices[stackSize - 1]++;
+         return result;
+-      } catch (NumberFormatException ignored) {
++      } catch (NumberFormatException ignored) {
+         // Fall back to parse as a double below.
+       }
+     } else {
+@@ -1137,7 +1137,7 @@ public class JsonReader implements Closeable {
+ 
+     peeked = PEEKED_BUFFERED;
+     double asDouble = Double.parseDouble(peekedString); // don't catch this NumberFormatException.
+-    result = (int) asDouble;
++    result = (int) asDouble;
+     if (result != asDouble) { // Make sure no precision was lost casting to 'int'.
+       throw new NumberFormatException("Expected an int but was " + peekedString + locationString());
+     }
+@@ -1188,7 +1188,7 @@ public class JsonReader implements Closeable {
+     if (p == PEEKED_NUMBER) {
+       peekedString = new String(buffer, pos, peekedNumberLength);
+       pos += peekedNumberLength;
+-    } else if (p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED || p == PEEKED_UNQUOTED) {
++    } else if (p == PEEKED_SINGLE_QUOTED || p == PEEKED_DOUBLE_QUOTED || p == PEEKED_UNQUOTED) {
+       if (p == PEEKED_UNQUOTED) {
+         peekedString = nextUnquotedValue();
+       } else {
+@@ -1198,7 +1198,7 @@ public class JsonReader implements Closeable {
+         peeked = PEEKED_NONE;
+         pathIndices[stackSize - 1]++;
+         return result;
+-      } catch (NumberFormatException ignored) {
++      } catch (NumberFormatException ignored) {
+         // Fall back to parse as a double below.
+       }
+     } else {
+@@ -1207,7 +1207,7 @@ public class JsonReader implements Closeable {
+ 
+     peeked = PEEKED_BUFFERED;
+     double asDouble = Double.parseDouble(peekedString); // don't catch this NumberFormatException.
+-    result = (int) asDouble;
++    result = (int) asDouble;
+     if (result != asDouble) { // Make sure no precision was lost casting to 'int'.
+       throw new NumberFormatException("Expected an int but was " + peekedString + locationString());
+     }
+@@ -1458,7 +1458,7 @@ public class JsonReader implements Closeable {
+     case '\'':
+     case '"':
+     case '\\':
+-    case '/':	
+-    	return escaped;
++    case '/':
++      return escaped;
+     default:
+-    	// throw error when none of the above cases are matched
+-    	throw syntaxError("Invalid escape sequence");
++      // throw error when none of the above cases are matched
++      throw syntaxError("Invalid escape sequence");
+     }
+   }

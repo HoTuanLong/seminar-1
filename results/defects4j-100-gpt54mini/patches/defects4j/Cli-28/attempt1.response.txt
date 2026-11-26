@@ -1,0 +1,18 @@
+```diff
+--- a/src/java/org/apache/commons/cli/Parser.java
++++ b/src/java/org/apache/commons/cli/Parser.java
+@@ -239,7 +239,7 @@ public abstract class Parser implements CommandLineParser
+                 else if (!("yes".equalsIgnoreCase(value)
+                         || "true".equalsIgnoreCase(value)
+                         || "1".equalsIgnoreCase(value)))
+                 {
+                     // if the value is not yes, true or 1 then don't add the
+                     // option to the CommandLine
+-                    break;
++                    continue;
+                 }
+ 
+                 cmd.addOption(opt);
+             }
+         }
+```

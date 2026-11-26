@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "quixbugs",
+  "task_id": "knapsack",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "duration_seconds": 5.36,
+  "input_tokens": 1264,
+  "output_tokens": 221,
+  "patch_path": "patches/quixbugs/knapsack/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "quixbugs",
+  "task_id": "knapsack",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "duration_seconds": 5.36,
+  "input_tokens": 1264,
+  "output_tokens": 221,
+  "patch_path": "patches/quixbugs/knapsack/attempt1.patch",
+  "reason": ""
+ }
+]

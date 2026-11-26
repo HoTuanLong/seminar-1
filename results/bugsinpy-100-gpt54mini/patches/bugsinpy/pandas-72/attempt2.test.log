@@ -1,0 +1,37 @@
+ Container apr-4e7a2cf7cc87 Creating 
+ Container apr-4e7a2cf7cc87 Created 
+@@RUN pytest pandas/tests/frame/indexing/test_categorical.py::TestDataFrameIndexingCategorical::test_setitem_single_row_categorical 
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/pandas, inifile: setup.cfg
+plugins: hypothesis-5.16.0
+collected 1 item
+
+pandas/tests/frame/indexing/test_categorical.py F                        [100%]
+
+=================================== FAILURES ===================================
+_____ TestDataFrameIndexingCategorical.test_setitem_single_row_categorical _____
+
+self = <test_categorical.TestDataFrameIndexingCategorical object at 0x7b2623f8db50>
+
+    def test_setitem_single_row_categorical(self):
+        # GH 25495
+        df = DataFrame({"Alpha": ["a"], "Numeric": [0]})
+        categories = pd.Categorical(df["Alpha"], categories=["a", "b", "c"])
+        df.loc[:, "Alpha"] = categories
+    
+        result = df["Alpha"]
+        expected = Series(categories, index=df.index, name="Alpha")
+>       tm.assert_series_equal(result, expected)
+E       AssertionError: Attributes of Series are different
+E       
+E       Attribute "dtype" are different
+E       [left]:  object
+E       [right]: CategoricalDtype(categories=['a', 'b', 'c'], ordered=False)
+
+pandas/tests/frame/indexing/test_categorical.py:365: AssertionError
+=========================== short test summary info ============================
+FAILED pandas/tests/frame/indexing/test_categorical.py::TestDataFrameIndexingCategorical::test_setitem_single_row_categorical
+============================== 1 failed in 0.23s ===============================
+@@FAIL
+

@@ -1,0 +1,45 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.java b/src/main/java/org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.java
+index 8f4f2f1..f2f8f8d 100644
+--- a/src/main/java/org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.java
++++ b/src/main/java/org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.java
+@@ -184,7 +184,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
+         if (error <= 1.0) {
+ 
+           // discrete events handling
+-          interpolator.storeTime(stepStart + stepSize);
++          interpolator.storeTime(stepStart + stepSize);
+           if (manager.evaluateStep(interpolator)) {
+               final double dt = manager.getEventTime() - stepStart;
+               if (Math.abs(dt) <= Math.ulp(stepStart)) {
+@@ -194,7 +194,7 @@ public abstract class EmbeddedRungeKuttaIntegrator
+                   // that the code above would fail handling it.
+                   // So we set up an artificial 0 size step by copying states
+                   loop     = false;
+-              } else {
++              } else if (forward ? dt < stepSize : dt > stepSize) {
+                   // reject the step to match exactly the next switch time
+                   hNew = dt;
+               }
+diff --git a/src/main/java/org/apache/commons/math/ode/nonstiff/RungeKuttaIntegrator.java b/src/main/java/org/apache/commons/math/ode/nonstiff/RungeKuttaIntegrator.java
+index 7f1f0f0..d8d8d8d 100644
+--- a/src/main/java/org/apache/commons/math/ode/nonstiff/RungeKuttaIntegrator.java
++++ b/src/main/java/org/apache/commons/math/ode/nonstiff/RungeKuttaIntegrator.java
+@@ -154,7 +154,7 @@ public abstract class RungeKuttaIntegrator extends AbstractIntegrator {
+         if (manager.evaluateStep(interpolator)) {
+             final double dt = manager.getEventTime() - stepStart;
+             if (Math.abs(dt) <= Math.ulp(stepStart)) {
+                 // we cannot simply truncate the step, reject the current computation
+                 // and let the loop compute another state with the truncated step.
+                 // it is so small (much probably exactly 0 due to limited accuracy)
+                 // that the code above would fail handling it.
+                 // So we set up an artificial 0 size step by copying states
+                 loop     = false;
+-            } else {
++            } else if (forward ? dt < stepSize : dt > stepSize) {
+                 // reject the step to match exactly the next switch time
+                 stepSize = dt;
+             }
+         } else {
+           loop = false;
+```

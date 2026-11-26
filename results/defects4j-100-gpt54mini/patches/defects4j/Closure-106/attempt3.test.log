@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/GlobalNamespace.java:40
+error: src/com/google/javascript/jscomp/GlobalNamespace.java: patch does not apply

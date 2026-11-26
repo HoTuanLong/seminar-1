@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: youtube_dl/postprocessor/ffmpeg.py:1
+error: youtube_dl/postprocessor/ffmpeg.py: patch does not apply

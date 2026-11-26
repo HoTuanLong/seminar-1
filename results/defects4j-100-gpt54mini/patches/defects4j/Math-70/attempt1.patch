@@ -1,0 +1,22 @@
+--- a/src/main/java/org/apache/commons/math/analysis/solvers/BisectionSolver.java
++++ b/src/main/java/org/apache/commons/math/analysis/solvers/BisectionSolver.java
+@@ -63,7 +63,7 @@ public class BisectionSolver extends UnivariateRealSolverImpl {
+     /** {@inheritDoc} */
+     @Deprecated
+     public double solve(double min, double max)
+         throws MaxIterationsExceededException, FunctionEvaluationException {
+-        return solve(f, min, max);
++        return solve(min, max);
+     }
+ 
+     /** {@inheritDoc} */
+@@ -85,7 +85,7 @@ public class BisectionSolver extends UnivariateRealSolverImpl {
+         while (i < maximalIterationCount) {
+             m = UnivariateRealSolverUtils.midpoint(min, max);
+-           fmin = f.value(min);
+-           fm = f.value(m);
++            fmin = f.value(min);
++            fm = f.value(m);
+ 
+             if (fm * fmin > 0.0) {
+                 // max and m bracket the root.

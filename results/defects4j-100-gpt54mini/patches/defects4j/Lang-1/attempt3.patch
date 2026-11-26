@@ -1,0 +1,40 @@
+--- a/src/main/java/org/apache/commons/lang3/math/NumberUtils.java
++++ b/src/main/java/org/apache/commons/lang3/math/NumberUtils.java
+@@ -681,8 +681,18 @@ public class NumberUtils {
+         if (str == null) {
+             return null;
+         }
+-        // decode() handles 0xAABD and 0777 (hex and octal) as well.
+-        return Integer.decode(str);
++        // decode() handles 0xAABD and 0777 (hex and octal) as well.
++        try {
++            return Integer.decode(str);
++        } catch (final NumberFormatException nfe) {
++            // For values outside the Integer range, fall back to Long/BigInteger
++            // handling so createNumber() can continue its widening conversion.
++            final Long longValue = createLong(str);
++            if (longValue.longValue() >= Integer.MIN_VALUE && longValue.longValue() <= Integer.MAX_VALUE) {
++                return Integer.valueOf(longValue.intValue());
++            }
++            throw nfe;
++        }
+     }
+ 
+     /**
+@@ -742,7 +752,7 @@ public class NumberUtils {
+         if (str == null) {
+             return null;
+         }
+-        int pos = 0; // offset within string
++        int pos = 0; // offset within string
+         int radix = 10;
+         boolean negate = false; // need to negate later?
+         if (str.startsWith("-")) {
+@@ -750,7 +760,7 @@ public class NumberUtils {
+             pos = 1;
+         }
+-        if (str.startsWith("0x", pos) || str.startsWith("0x", pos)) { // hex
++        if (str.startsWith("0x", pos) || str.startsWith("0X", pos)) { // hex
+             radix = 16;
+             pos += 2;
+         } else if (str.startsWith("#", pos)) { // alternative hex (allowed by Long/Integer)

@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: source/org/jfree/chart/plot/PiePlot.java:1110
+error: source/org/jfree/chart/plot/PiePlot.java: patch does not apply

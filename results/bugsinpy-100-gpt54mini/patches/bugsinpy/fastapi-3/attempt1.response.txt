@@ -1,0 +1,24 @@
+```diff
+--- a/fastapi/routing.py
++++ b/fastapi/routing.py
+@@ -58,13 +58,13 @@ async def serialize_response(
+         if exclude_unset and isinstance(response_content, BaseModel):
+             if PYDANTIC_1:
+                 response_content = response_content.dict(exclude_unset=exclude_unset)
+             else:
+                 response_content = response_content.dict(
+                     skip_defaults=exclude_unset
+                 )  # pragma: nocover
+         if is_coroutine:
+-            value, errors_ = field.validate(response_content, {}, loc=("response",))
++            value, errors_ = field.validate(response_content, {}, loc=("response",), by_alias=by_alias)
+         else:
+             value, errors_ = await run_in_threadpool(
+-                field.validate, response_content, {}, loc=("response",)
++                field.validate, response_content, {}, loc=("response",), by_alias=by_alias
+             )
+         if isinstance(errors_, ErrorWrapper):
+             errors.append(errors_)
+         elif isinstance(errors_, list):
+             errors.extend(errors_)
+```

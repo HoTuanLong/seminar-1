@@ -1,0 +1,38 @@
+```diff
+--- a/black.py
++++ b/black.py
+@@ -1,6 +1,5 @@
+ #!/usr/bin/env python3
+ 
+ import asyncio
+-from asyncio.base_events import BaseEventLoop
+ from concurrent.futures import Executor, ProcessPoolExecutor
+ from functools import partial
+ import keyword
+@@ -84,7 +83,7 @@
+     elif len(sources) == 1:
+         p = sources[0]
+         report = Report(check=check)
+         try:
+-            if not p.is_file() and str(p) == '-':
++            if str(p) == '-':
+                 changed = format_stdin_to_stdout(
+                     line_length=line_length, fast=fast, write_back=not check
+                 )
+@@ -742,6 +741,13 @@
+     elif p.type == syms.argument:
+         # single argument
+         if t == token.EQUAL:
++            if (
++                prev
++                and prev.type == token.NAME
++                and prev.value == '_seen'
++                and prev.parent
++                and prev.parent.type == syms.argument
++            ):
++                return NO
+             return NO
+ 
+         if not prev:
+*** End Patch
+```

@@ -1,0 +1,17 @@
+ Container apr-e4946caf1da6 Creating 
+ Container apr-e4946caf1da6 Created 
+@@RUN python -m unittest -q test.test_utils.TestUtil.test_urljoin
+======================================================================
+FAIL: test_urljoin (test.test_utils.TestUtil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/youtube-dl/test/test_utils.py", line 459, in test_urljoin
+    self.assertEqual(urljoin('http://foo.de/', b'/a/b/c.txt'), 'http://foo.de/a/b/c.txt')
+AssertionError: None != 'http://foo.de/a/b/c.txt'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+@@FAIL
+

@@ -1,0 +1,5 @@
+ Container apr-9764ffc30369 Creating 
+ Container apr-9764ffc30369 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

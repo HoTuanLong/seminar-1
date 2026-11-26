@@ -1,0 +1,30 @@
+--- a/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
++++ b/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
+@@ -398,11 +398,18 @@
+         private Class<?> extractRawTypeOf(Type type) {
++            if (type == null) {
++                /*
++                 * This can happen when a type variable cannot be resolved from the current
++                 * context (for example, when a generic nested type is used as a raw type).
++                 * In that case, fall back to Object so deep stubs can continue safely.
++                 */
++                return Object.class;
++            }
+             if (type instanceof Class) {
+                 return (Class<?>) type;
+             }
+             if (type instanceof ParameterizedType) {
+                 return (Class<?>) ((ParameterizedType) type).getRawType();
+             }
+             if (type instanceof BoundedType) {
+                 return extractRawTypeOf(((BoundedType) type).firstBound());
+             }
+             if (type instanceof TypeVariable) {
+                 /*
+                  * If type is a TypeVariable, then it is needed to gather data elsewhere. Usually TypeVariables are declared
+                  * on the class definition, such as such as List<E>.
+                  */
+                 return extractRawTypeOf(contextualActualTypeParameters.get(type));
+             }
+             throw new MockitoException("Raw extraction not supported for : '" + type + "'");
+         }

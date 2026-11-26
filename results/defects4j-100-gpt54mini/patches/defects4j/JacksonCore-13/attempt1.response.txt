@@ -1,0 +1,49 @@
+```diff
+--- a/src/main/java/com/fasterxml/jackson/core/json/JsonGeneratorImpl.java
++++ b/src/main/java/com/fasterxml/jackson/core/json/JsonGeneratorImpl.java
+@@ -1,6 +1,7 @@
+ package com.fasterxml.jackson.core.json;
+ 
+ import java.io.IOException;
++import java.io.Serializable;
+ 
+ import com.fasterxml.jackson.core.*;
+ import com.fasterxml.jackson.core.base.GeneratorBase;
+@@ -74,7 +75,7 @@
+      * @since 2.1
+      */
+     protected SerializableString _rootValueSeparator
+-        = DefaultPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR;
++        = DefaultPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR;
+ 
+     /**
+      * Flag that is set if quoting is not to be added around
+@@ -122,6 +123,14 @@
+     @Override
+     public JsonGenerator enable(Feature f) {
+         super.enable(f);
++        if (f == Feature.QUOTE_FIELD_NAMES) {
++            _cfgUnqNames = false;
++        }
++        return this;
++    }
++
++    @Override
++    public JsonGenerator disable(Feature f) {
++        super.disable(f);
+         if (f == Feature.QUOTE_FIELD_NAMES) {
+             _cfgUnqNames = false;
+         }
+@@ -131,6 +140,10 @@
+ 
+     @Override
+     protected void _checkStdFeatureChanges(int newFeatureFlags, int changedFeatures) {
+         super._checkStdFeatureChanges(newFeatureFlags, changedFeatures);
+-        _cfgUnqNames = !Feature.QUOTE_FIELD_NAMES.enabledIn(newFeatureFlags);
++        if ((changedFeatures & Feature.QUOTE_FIELD_NAMES.getMask()) != 0) {
++            _cfgUnqNames = !Feature.QUOTE_FIELD_NAMES.enabledIn(newFeatureFlags);
++        }
+     }
+ 
+     @Override
+```

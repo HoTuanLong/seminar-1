@@ -1,0 +1,5 @@
+ Container apr-2611db64a20b Creating 
+ Container apr-2611db64a20b Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

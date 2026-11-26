@@ -1,0 +1,54 @@
+ Container apr-ddef98bb2946 Creating 
+ Container apr-ddef98bb2946 Created 
+ing/answers/AnswerReturnValuesAdapter.java:7: warning: [deprecation] ReturnValues in org.mockito has been deprecated
+    [javac] import org.mockito.ReturnValues;
+    [javac]                   ^
+    [javac] /work/repo/src/org/mockito/internal/util/Primitives.java:35: warning: [deprecation] Character(char) in Character has been deprecated
+    [javac]         wrapperReturnValues.put(Character.class, new Character((char) 0));
+    [javac]                                                  ^
+    [javac] /work/repo/src/org/mockito/internal/util/Primitives.java:36: warning: [deprecation] Byte(byte) in Byte has been deprecated
+    [javac]         wrapperReturnValues.put(Byte.class, new Byte((byte) 0));
+    [javac]                                             ^
+    [javac] /work/repo/src/org/mockito/internal/util/Primitives.java:37: warning: [deprecation] Short(short) in Short has been deprecated
+    [javac]         wrapperReturnValues.put(Short.class, new Short((short) 0));
+    [javac]                                              ^
+    [javac] /work/repo/src/org/mockito/internal/util/Primitives.java:38: warning: [deprecation] Integer(int) in Integer has been deprecated
+    [javac]         wrapperReturnValues.put(Integer.class, new Integer(0));
+    [javac]                                                ^
+    [javac] /work/repo/src/org/mockito/internal/util/Primitives.java:39: warning: [deprecation] Long(long) in Long has been deprecated
+    [javac]         wrapperReturnValues.put(Long.class, new Long(0));
+    [javac]                                             ^
+    [javac] /work/repo/src/org/mockito/internal/util/Primitives.java:40: warning: [deprecation] Float(float) in Float has been deprecated
+    [javac]         wrapperReturnValues.put(Float.class, new Float(0));
+    [javac]                                              ^
+    [javac] /work/repo/src/org/mockito/internal/util/Primitives.java:41: warning: [deprecation] Double(double) in Double has been deprecated
+    [javac]         wrapperReturnValues.put(Double.class, new Double(0));
+    [javac]                                               ^
+    [javac] /work/repo/src/org/mockito/internal/invocation/Invocation.java:206: error: cannot find symbol
+    [javac]             throw new MockitoException("Cannot call real method on interface");
+    [javac]                       ^
+    [javac]   symbol:   class MockitoException
+    [javac]   location: class Invocation
+    [javac] /work/repo/src/org/mockito/MockitoAnnotations.java:99: warning: [deprecation] isAccessible() in AccessibleObject has been deprecated
+    [javac]                     boolean wasAccessible = field.isAccessible();
+    [javac]                                                  ^
+    [javac] /work/repo/src/org/mockito/internal/configuration/ClassPathLoader.java:27: warning: [deprecation] newInstance() in Class has been deprecated
+    [javac]             return (IMockitoConfiguration) configClass.newInstance();
+    [javac]                                                       ^
+    [javac]   where T is a type-variable:
+    [javac]     T extends Object declared in class Class
+    [javac] /work/repo/src/org/mockito/internal/util/reflection/AccessibilityChanger.java:29: warning: [deprecation] isAccessible() in AccessibleObject has been deprecated
+    [javac]         wasAccessible = field.isAccessible();
+    [javac]                              ^
+    [javac] 1 error
+    [javac] 20 warnings
+
+BUILD FAILED
+/benchmarks/defects4j/framework/projects/Mockito/Mockito.build.xml:144: The following error occurred while executing this line:
+/benchmarks/defects4j/framework/projects/Mockito/Mockito.build.xml:65: The following error occurred while executing this line:
+/work/repo/build.xml:76: Compile failed; see the compiler error output for details.
+
+Total time: 3 seconds
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

@@ -1,0 +1,69 @@
+ Container apr-7a26364978c1 Creating 
+ Container apr-7a26364978c1 Created 
+F..FFFFFFF..                                                             [100%]
+=================================== FAILURES ===================================
+___________________ test_subsequences[input_data0-expected0] ___________________
+python_testcases/test_subsequences.py:15: in test_subsequences
+    assert subsequences(*input_data) == expected
+E   assert [[1, 2, 3], [...1, 4, 5], ...] == [[1, 2, 3], [...4], [2, 3, 4]]
+E     
+E     At index 2 diff: [1, 2, 5] != [1, 3, 4]
+E     Left contains 6 more items, first extra item: [1, 3, 5]
+E     Use -v to get more diff
+___________________ test_subsequences[input_data3-expected3] ___________________
+python_testcases/test_subsequences.py:15: in test_subsequences
+    assert subsequences(*input_data) == expected
+E   assert [[4, 5, 6, 7]...5, 7, 9], ...] == [[4, 5, 6, 7]...5, 8, 9], ...]
+E     
+E     At index 3 diff: [4, 5, 6, 10] != [4, 5, 7, 8]
+E     Left contains 20 more items, first extra item: [4, 6, 9, 10]
+E     Use -v to get more diff
+___________________ test_subsequences[input_data4-expected4] ___________________
+python_testcases/test_subsequences.py:15: in test_subsequences
+    assert subsequences(*input_data) == expected
+E   assert [[4, 5, 6, 7,..., 9, 10], ...] == [[4, 5, 6, 7, 8, 9]]
+E     
+E     Left contains 6 more items, first extra item: [4, 5, 6, 7, 8, 10]
+E     Use -v to get more diff
+___________________ test_subsequences[input_data5-expected5] ___________________
+python_testcases/test_subsequences.py:15: in test_subsequences
+    assert subsequences(*input_data) == expected
+E   assert [[1, 2], [1, ..., [1, 7], ...] == [[1, 2], [1, ..., [1, 7], ...]
+E     
+E     At index 8 diff: [1, 10] != [2, 3]
+E     Left contains 9 more items, first extra item: [6, 8]
+E     Use -v to get more diff
+___________________ test_subsequences[input_data6-expected6] ___________________
+python_testcases/test_subsequences.py:15: in test_subsequences
+    assert subsequences(*input_data) == expected
+E   assert [[1, 2, 3, 4,...4, 6, 7], ...] == [[1, 2, 3, 4,...4, 6, 8], ...]
+E     
+E     At index 4 diff: [1, 2, 3, 4, 5, 10] != [1, 2, 3, 4, 6, 7]
+E     Left contains 126 more items, first extra item: [1, 3, 4, 6, 8, 10]
+E     Use -v to get more diff
+___________________ test_subsequences[input_data7-expected7] ___________________
+python_testcases/test_subsequences.py:15: in test_subsequences
+    assert subsequences(*input_data) == expected
+E   assert [[1, 2, 3, 4]...2, 3, 9], ...] == [[1, 2, 3, 4]...2, 3, 9], ...]
+E     
+E     At index 6 diff: [1, 2, 3, 10] != [1, 2, 4, 5]
+E     Left contains 84 more items, first extra item: [2, 5, 7, 10]
+E     Use -v to get more diff
+___________________ test_subsequences[input_data8-expected8] ___________________
+python_testcases/test_subsequences.py:15: in test_subsequences
+    assert subsequences(*input_data) == expected
+E   assert [[1], [2], [3...[5], [6], ...] == [[1], [2], [3...[5], [6], ...]
+E     
+E     Left contains one more item: [10]
+E     Use -v to get more diff
+___________________ test_subsequences[input_data9-expected9] ___________________
+python_testcases/test_subsequences.py:15: in test_subsequences
+    assert subsequences(*input_data) == expected
+E   assert [[5, 6, 7, 8,...12, ...], ...] == [[5, 6, 7, 8,...11, ...], ...]
+E     
+E     At index 2 diff: [5, 6, 7, 8, 9, 10, 13] != [5, 6, 7, 8, 9, 11, 12]
+E     Left contains 28 more items, first extra item: [5, 6, 7, 8, 10, 12, ...]
+E     Use -v to get more diff
+--------------------- generated xml file: /work/.junit.xml ---------------------
+8 failed, 4 passed in 0.04s
+

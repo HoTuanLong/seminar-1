@@ -1,0 +1,30 @@
+--- a/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
++++ b/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
+@@ -95,6 +95,13 @@ public class ProperFractionFormat extends FractionFormat {
+         // parse numerator
+         Number num = getNumeratorFormat().parse(source, pos);
+         if (num == null) {
++            // If the numerator cannot be parsed, reject inputs where the
++            // numerator begins with a minus sign. Proper fractions only allow
++            // a leading minus on the whole part.
++            if (pos.getErrorIndex() < 0) {
++                pos.setErrorIndex(pos.getIndex());
++            }
++            pos.setIndex(initialIndex);
+             // invalid integer number
+             // set index back to initial, error index should already be set
+             // character examined.
+@@ -132,6 +139,13 @@ public class ProperFractionFormat extends FractionFormat {
+         // parse denominator
+         Number den = getDenominatorFormat().parse(source, pos);
+         if (den == null) {
++            // If the denominator cannot be parsed, reject inputs where the
++            // denominator begins with a minus sign. Proper fractions only
++            // allow a leading minus on the whole part.
++            if (pos.getErrorIndex() < 0) {
++                pos.setErrorIndex(pos.getIndex());
++            }
++            pos.setIndex(initialIndex);
+             // invalid integer number
+             // set index back to initial, error index should already be set
+             // character examined.

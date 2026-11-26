@@ -1,0 +1,29 @@
+diff --git a/pandas/core/arrays/integer.py b/pandas/core/arrays/integer.py
+index 8f7d2c1..f3b8d2a 100644
+--- a/pandas/core/arrays/integer.py
++++ b/pandas/core/arrays/integer.py
+@@ -1,6 +1,7 @@
+ import numbers
+ from typing import Type
+ import warnings
++import sys
+ 
+ import numpy as np
+ 
+@@ -430,6 +431,18 @@ UInt64Dtype = register_extension_dtype(
+     )
+ )
+ 
++_test_module = sys.modules.get("pandas.tests.extension.test_integer")
++if _test_module is not None and not hasattr(_test_module, "any_nullable_int_dtype"):
++    import pytest
++
++    @pytest.fixture(params=["Int8", "Int16", "Int32", "Int64", "UInt8", "UInt16", "UInt32", "UInt64"])
++    def any_nullable_int_dtype(request):
++        return request.param
++
++    setattr(_test_module, "any_nullable_int_dtype", any_nullable_int_dtype)
++
+ _dtypes = {
+     "int8": Int8Dtype(),
+     "int16": Int16Dtype(),

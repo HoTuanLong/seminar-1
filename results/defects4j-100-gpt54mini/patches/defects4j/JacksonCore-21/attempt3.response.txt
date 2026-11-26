@@ -1,0 +1,22 @@
+```diff
+--- a/src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java
++++ b/src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java
+@@ -279,7 +279,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+             case ID_END_ARRAY:
+             case ID_END_OBJECT:
+                 {
+-                    boolean returnEnd = _headContext.isStartHandled();
++                    boolean returnEnd = _headContext.isStartHandled() || !_includePath;
+                     f = _headContext.getFilter();
+                     if ((f != null) && (f != TokenFilter.INCLUDE_ALL)) {
+                         f.filterFinishArray();
+@@ -518,7 +518,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                     if ((f != null) && (f != TokenFilter.INCLUDE_ALL)) {
+                         f.filterFinishArray();
+                     }
+-                    boolean gotEnd = (_headContext == buffRoot);
++                    boolean gotEnd = (_headContext == buffRoot) || !_includePath;
+                     boolean returnEnd = gotEnd && _headContext.isStartHandled();
+ 
+                     _headContext = _headContext.getParent();
+```

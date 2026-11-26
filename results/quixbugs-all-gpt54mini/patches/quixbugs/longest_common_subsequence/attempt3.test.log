@@ -1,0 +1,38 @@
+ Container apr-d374fcb90c5a Creating 
+ Container apr-d374fcb90c5a Created 
+...F.FFF..                                                               [100%]
+=================================== FAILURES ===================================
+_____________ test_longest_common_subsequence[input_data3-tsitest] _____________
+python_testcases/test_longest_common_subsequence.py:15: in test_longest_common_subsequence
+    assert longest_common_subsequence(*input_data) == expected
+E   AssertionError: assert 'tiitest' == 'tsitest'
+E     
+E     - tsitest
+E     ?  ^
+E     + tiitest
+E     ?  ^
+______________ test_longest_common_subsequence[input_data5-bcba] _______________
+python_testcases/test_longest_common_subsequence.py:15: in test_longest_common_subsequence
+    assert longest_common_subsequence(*input_data) == expected
+E   AssertionError: assert 'bbdab' == 'bcba'
+E     
+E     - bcba
+E     + bbdab
+______________ test_longest_common_subsequence[input_data6-TAAG] _______________
+python_testcases/test_longest_common_subsequence.py:15: in test_longest_common_subsequence
+    assert longest_common_subsequence(*input_data) == expected
+E   AssertionError: assert 'TAAGC' == 'TAAG'
+E     
+E     - TAAG
+E     + TAAGC
+E     ?     +
+______________ test_longest_common_subsequence[input_data7-BCBA] _______________
+python_testcases/test_longest_common_subsequence.py:15: in test_longest_common_subsequence
+    assert longest_common_subsequence(*input_data) == expected
+E   AssertionError: assert 'BBDAB' == 'BCBA'
+E     
+E     - BCBA
+E     + BBDAB
+--------------------- generated xml file: /work/.junit.xml ---------------------
+4 failed, 6 passed in 0.27s
+

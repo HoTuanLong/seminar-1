@@ -1,0 +1,7 @@
+ Container apr-f0251c79c5b2 Creating 
+ Container apr-f0251c79c5b2 Created 
+...s...                                                                  [100%]
+--------------------- generated xml file: /work/.junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] python_testcases/test_levenshtein.py:19: Takes too long to pass!
+6 passed, 1 skipped in 3.81s

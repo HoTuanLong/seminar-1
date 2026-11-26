@@ -1,0 +1,81 @@
+diff --git a/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java b/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+--- a/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
++++ b/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+@@ -1,4 +1,4 @@
+ /*
+  * Copyright 2006 The Closure Compiler Authors.
+  *
+@@ -145,7 +145,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+   @Override
+   public void process(Node externs, Node root) {
+     new NodeTraversal(compiler, this).traverse(root);
+-
++    
+     for (Node n : defineCalls) {
+       replaceGoogDefines(n);
+     }
+@@ -153,7 +153,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+     for (ProvidedName pn : providedNames.values()) {
+       pn.replace();
+     }
+-
++    
+     if (requiresLevel.isOn()) {
+       for (UnrecognizedRequire r : unrecognizedRequires) {
+         DiagnosticType error;
+@@ -165,7 +165,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+         } else {
+           error = MISSING_PROVIDE_ERROR;
+         }
+-
++        
+         compiler.report(JSError.make(
+             r.inputName, r.requireNode, requiresLevel, error, r.namespace));
+       }
+@@ -232,7 +232,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+               if (arg.isString()) {
+                 int dot = arg.getString().indexOf('.');
+                 if (dot == -1) {
+-                  exportedVariables.add(arg.getString());
++                  exportedVariables.add(arg.getString());
+                 } else {
+                   exportedVariables.add(arg.getString().substring(0, dot));
+                 }
+@@ -1000,7 +1000,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+     private void setSourceInfo(Node newNode) {
+       Node provideStringNode = getProvideStringNode();
+       int offset = getSourceInfoOffset(provideStringNode);
+-      Node sourceInfoNode = provideStringNode == null
++      Node sourceInfoNode = provideStringNode == null
+           ? firstNode : provideStringNode;
+       newNode.copyInformationFromForTree(sourceInfoNode);
+       if (offset != 0) {
+@@ -1018,7 +1018,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+       if (provideStringNode == null) {
+         return 0;
+       }
+-
++      
+       int indexOfLastDot = namespace.lastIndexOf('.');
+ 
+       // +1 for the opening quote
+@@ -1028,7 +1028,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+       // so elegant!
+       return 2 + indexOfLastDot;
+     }
+-
++    
+     private Node getProvideStringNode() {
+       return (firstNode.getFirstChild() != null &&
+               NodeUtil.isExprCall(firstNode)) ?
+@@ -1048,7 +1048,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+     }
+ 
+     return value != null
+-      && value.isObjectLit()
+-      && !value.hasChildren();
++      && value.isObjectLit()
++      && !value.hasChildren();
+   }
+ 
+   /**

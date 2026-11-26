@@ -1,0 +1,37 @@
+```diff
+--- a/youtube_dl/jsinterp.py
++++ b/youtube_dl/jsinterp.py
+@@ -175,7 +175,7 @@ class JSInterpreter(object):
+             return val[idx]
+ 
+         for op, opfunc in _OPERATORS:
+-            m = re.match(r'(?P<x>.+?)%s(?P<y>.+)' % re.escape(op), expr)
++            m = re.match(r'(?P<x>.+?)%s(?P<y>.+)' % re.escape(op), expr)
+             if not m:
+                 continue
+             x, abort = self.interpret_statement(
+@@ -198,7 +198,7 @@ class JSInterpreter(object):
+         m = re.match(
+             r'^(?P<func>%s)\((?P<args>[a-zA-Z0-9_$,]+)\)$' % _NAME_RE, expr)
+         if m:
+-            fname = m.group('func')
++            fname = m.group('func')
+             argvals = tuple([
+                 int(v) if v.isdigit() else local_vars[v]
+                 for v in m.group('args').split(',')])
+@@ -206,6 +206,15 @@ class JSInterpreter(object):
+                 self._functions[fname] = self.extract_function(fname)
+             return self._functions[fname](argvals)
+ 
++        m = re.match(
++            r'^(?P<func>%s)\(\)$' % _NAME_RE, expr)
++        if m:
++            fname = m.group('func')
++            if fname not in self._functions:
++                self._functions[fname] = self.extract_function(fname)
++            return self._functions[fname](tuple())
++
+         raise ExtractorError('Unsupported JS expression %r' % expr)
+ 
+     def extract_object(self, objname):
+```

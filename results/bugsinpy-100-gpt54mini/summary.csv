@@ -1,0 +1,201 @@
+dataset,task_id,strategy,attempts,status,correctness,correctness_checked,tests_passed,tests_failed,duration_seconds,input_tokens,output_tokens,patch_path,reason
+bugsinpy,ansible-1,direct,1,FAILED,,False,0,1,21.73,11992,346,patches/bugsinpy/ansible-1/attempt1.patch,
+bugsinpy,ansible-1,feedback,3,FAILED,,False,0,1,49.14,37842,984,patches/bugsinpy/ansible-1/attempt3.patch,
+bugsinpy,ansible-18,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,ansible-18,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,ansible-2,direct,1,PASSED,UNVERIFIED,True,2,0,24.5,2976,189,patches/bugsinpy/ansible-2/attempt1.patch,
+bugsinpy,ansible-2,feedback,1,PASSED,UNVERIFIED,True,2,0,24.5,2976,189,patches/bugsinpy/ansible-2/attempt1.patch,
+bugsinpy,ansible-4,direct,1,FAILED,,False,0,1,21.13,912,308,patches/bugsinpy/ansible-4/attempt1.patch,
+bugsinpy,ansible-4,feedback,3,PASSED,UNVERIFIED,True,1,0,55.48,4386,975,patches/bugsinpy/ansible-4/attempt3.patch,
+bugsinpy,ansible-5,direct,1,COMPILE_ERROR,,False,0,0,15.57,4276,218,patches/bugsinpy/ansible-5/attempt1.patch,
+bugsinpy,ansible-5,feedback,3,PASSED,UNVERIFIED,True,1,0,38.24,13475,547,patches/bugsinpy/ansible-5/attempt3.patch,
+bugsinpy,black-10,direct,1,FAILED,,False,0,1,23.6,2464,481,patches/bugsinpy/black-10/attempt1.patch,
+bugsinpy,black-10,feedback,3,FAILED,,False,0,1,40.89,9550,1443,patches/bugsinpy/black-10/attempt3.patch,
+bugsinpy,black-11,direct,1,FAILED,,False,0,1,11.99,29398,133,patches/bugsinpy/black-11/attempt1.patch,
+bugsinpy,black-11,feedback,3,INVALID_PATCH,,False,,,35.81,89686,905,patches/bugsinpy/black-11/attempt3.patch,
+bugsinpy,black-22,direct,1,FAILED,,False,0,1,9.65,15202,189,patches/bugsinpy/black-22/attempt1.patch,
+bugsinpy,black-22,feedback,3,INVALID_PATCH,,False,,,35.52,47234,612,patches/bugsinpy/black-22/attempt3.patch,
+bugsinpy,black-23,direct,1,FAILED,,False,0,1,10.99,13165,575,patches/bugsinpy/black-23/attempt1.patch,
+bugsinpy,black-23,feedback,3,FAILED,,False,0,1,42.81,42136,1425,patches/bugsinpy/black-23/attempt3.patch,
+bugsinpy,black-6,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,black-6,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,cookiecutter-1,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,cookiecutter-1,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,cookiecutter-4,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,cookiecutter-4,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,fastapi-10,direct,1,INVALID_PATCH,,False,,,13.96,7058,2803,patches/bugsinpy/fastapi-10/attempt1.patch,
+bugsinpy,fastapi-10,feedback,3,FAILED,,False,0,1,37.8,24806,3405,patches/bugsinpy/fastapi-10/attempt3.patch,
+bugsinpy,fastapi-12,direct,1,PASSED,UNVERIFIED,True,1,0,22.97,1738,356,patches/bugsinpy/fastapi-12/attempt1.patch,
+bugsinpy,fastapi-12,feedback,1,PASSED,UNVERIFIED,True,1,0,22.97,1738,356,patches/bugsinpy/fastapi-12/attempt1.patch,
+bugsinpy,fastapi-13,direct,1,PASSED,UNVERIFIED,True,1,0,20.42,4942,227,patches/bugsinpy/fastapi-13/attempt1.patch,
+bugsinpy,fastapi-13,feedback,1,PASSED,UNVERIFIED,True,1,0,20.42,4942,227,patches/bugsinpy/fastapi-13/attempt1.patch,
+bugsinpy,fastapi-3,direct,1,FAILED,,False,0,8,22.19,8795,236,patches/bugsinpy/fastapi-3/attempt1.patch,
+bugsinpy,fastapi-3,feedback,3,FAILED,,False,0,8,73.09,28577,739,patches/bugsinpy/fastapi-3/attempt3.patch,
+bugsinpy,fastapi-9,direct,1,FAILED,,False,0,1,21.23,5203,333,patches/bugsinpy/fastapi-9/attempt1.patch,
+bugsinpy,fastapi-9,feedback,3,FAILED,,False,0,1,39.89,17463,1003,patches/bugsinpy/fastapi-9/attempt3.patch,
+bugsinpy,keras-11,direct,1,INVALID_PATCH,,False,,,22.6,14620,1297,patches/bugsinpy/keras-11/attempt1.patch,
+bugsinpy,keras-11,feedback,3,INVALID_PATCH,,False,,,65.37,45779,2209,patches/bugsinpy/keras-11/attempt3.patch,
+bugsinpy,keras-19,direct,1,FAILED,,False,0,2,30.3,39591,438,patches/bugsinpy/keras-19/attempt1.patch,
+bugsinpy,keras-19,feedback,3,FAILED,,False,0,2,108.51,121227,1306,patches/bugsinpy/keras-19/attempt3.patch,
+bugsinpy,keras-20,direct,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,keras-20,feedback,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,keras-22,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,keras-22,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,keras-36,direct,1,FAILED,,False,0,1,41.37,32091,214,patches/bugsinpy/keras-36/attempt1.patch,
+bugsinpy,keras-36,feedback,3,FAILED,,False,0,1,117.21,98215,542,patches/bugsinpy/keras-36/attempt3.patch,
+bugsinpy,keras-39,direct,1,PASSED,UNVERIFIED,True,1,0,85.44,4159,125,patches/bugsinpy/keras-39/attempt1.patch,
+bugsinpy,keras-39,feedback,1,PASSED,UNVERIFIED,True,1,0,85.44,4159,125,patches/bugsinpy/keras-39/attempt1.patch,
+bugsinpy,keras-44,direct,1,FAILED,,False,0,1,44.0,18460,623,patches/bugsinpy/keras-44/attempt1.patch,
+bugsinpy,keras-44,feedback,3,INVALID_PATCH,,False,,,95.33,57426,1615,patches/bugsinpy/keras-44/attempt3.patch,
+bugsinpy,keras-6,direct,1,PASSED,UNVERIFIED,True,1,0,108.16,5976,216,patches/bugsinpy/keras-6/attempt1.patch,
+bugsinpy,keras-6,feedback,1,PASSED,UNVERIFIED,True,1,0,108.16,5976,216,patches/bugsinpy/keras-6/attempt1.patch,
+bugsinpy,keras-7,direct,1,FAILED,,False,0,1,64.27,3715,187,patches/bugsinpy/keras-7/attempt1.patch,
+bugsinpy,keras-7,feedback,3,FAILED,,False,0,1,157.24,12947,561,patches/bugsinpy/keras-7/attempt3.patch,
+bugsinpy,keras-8,direct,1,FAILED,,False,0,1,44.54,12418,526,patches/bugsinpy/keras-8/attempt1.patch,
+bugsinpy,keras-8,feedback,3,FAILED,,False,0,1,118.32,39644,1398,patches/bugsinpy/keras-8/attempt3.patch,
+bugsinpy,luigi-1,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-1,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-11,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-11,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-14,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-14,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-2,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-2,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-29,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-29,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-3,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-3,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-33,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-33,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-5,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,luigi-5,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-10,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-10,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-12,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-12,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-5,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-5,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-7,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-7,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-9,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,matplotlib-9,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-102,direct,1,INVALID_PATCH,,False,,,32.22,5329,375,patches/bugsinpy/pandas-102/attempt1.patch,
+bugsinpy,pandas-102,feedback,3,FAILED,,False,0,1,74.74,16721,815,patches/bugsinpy/pandas-102/attempt3.patch,
+bugsinpy,pandas-104,direct,1,FAILED,,False,0,1,46.44,19277,474,patches/bugsinpy/pandas-104/attempt1.patch,
+bugsinpy,pandas-104,feedback,3,FAILED,,False,0,1,109.82,60430,1381,patches/bugsinpy/pandas-104/attempt3.patch,
+bugsinpy,pandas-106,direct,1,PASSED,UNVERIFIED,True,1,0,72.91,40014,284,patches/bugsinpy/pandas-106/attempt1.patch,
+bugsinpy,pandas-106,feedback,1,PASSED,UNVERIFIED,True,1,0,72.91,40014,284,patches/bugsinpy/pandas-106/attempt1.patch,
+bugsinpy,pandas-107,direct,1,FAILED,,False,0,1,45.18,67456,229,patches/bugsinpy/pandas-107/attempt1.patch,
+bugsinpy,pandas-107,feedback,3,FAILED,,False,0,1,108.91,204544,499,patches/bugsinpy/pandas-107/attempt3.patch,
+bugsinpy,pandas-11,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-11,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-113,direct,1,FAILED,,False,0,2,28.92,6716,267,patches/bugsinpy/pandas-113/attempt1.patch,
+bugsinpy,pandas-113,feedback,3,FAILED,,False,0,2,63.71,22202,906,patches/bugsinpy/pandas-113/attempt3.patch,
+bugsinpy,pandas-114,direct,1,FAILED,,False,0,1,31.52,40343,299,patches/bugsinpy/pandas-114/attempt1.patch,
+bugsinpy,pandas-114,feedback,2,PASSED,UNVERIFIED,True,1,0,75.59,81785,603,patches/bugsinpy/pandas-114/attempt2.patch,
+bugsinpy,pandas-132,direct,1,FAILED,,False,1,1,25.74,44732,1429,patches/bugsinpy/pandas-132/attempt1.patch,
+bugsinpy,pandas-132,feedback,3,FAILED,,False,1,1,78.88,138446,3403,patches/bugsinpy/pandas-132/attempt3.patch,
+bugsinpy,pandas-134,direct,1,FAILED,,False,0,1,15.47,4260,193,patches/bugsinpy/pandas-134/attempt1.patch,
+bugsinpy,pandas-134,feedback,3,FAILED,,False,0,1,70.56,14169,721,patches/bugsinpy/pandas-134/attempt3.patch,
+bugsinpy,pandas-146,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-146,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-149,direct,1,FAILED,,False,0,1,36.61,3085,618,patches/bugsinpy/pandas-149/attempt1.patch,
+bugsinpy,pandas-149,feedback,3,FAILED,,False,0,1,92.2,11957,1521,patches/bugsinpy/pandas-149/attempt3.patch,
+bugsinpy,pandas-151,direct,1,FAILED,,False,1,1,37.11,4487,398,patches/bugsinpy/pandas-151/attempt1.patch,
+bugsinpy,pandas-151,feedback,3,FAILED,,False,1,1,96.26,15151,1240,patches/bugsinpy/pandas-151/attempt3.patch,
+bugsinpy,pandas-2,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-2,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-34,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-34,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-39,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-39,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-41,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-41,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-46,direct,1,FAILED,,False,0,1,14.89,27331,704,patches/bugsinpy/pandas-46/attempt1.patch,
+bugsinpy,pandas-46,feedback,3,FAILED,,False,0,1,41.53,84755,1854,patches/bugsinpy/pandas-46/attempt3.patch,
+bugsinpy,pandas-53,direct,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,pandas-53,feedback,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,pandas-59,direct,1,FAILED,,False,0,1,13.45,17204,165,patches/bugsinpy/pandas-59/attempt1.patch,
+bugsinpy,pandas-59,feedback,3,FAILED,,False,0,1,32.79,53875,843,patches/bugsinpy/pandas-59/attempt3.patch,
+bugsinpy,pandas-6,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-6,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,pandas-65,direct,1,FAILED,,False,0,1,11.41,31791,428,patches/bugsinpy/pandas-65/attempt1.patch,
+bugsinpy,pandas-65,feedback,3,FAILED,,False,0,1,45.17,97897,1284,patches/bugsinpy/pandas-65/attempt3.patch,
+bugsinpy,pandas-66,direct,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,pandas-66,feedback,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,pandas-72,direct,1,FAILED,,False,0,1,12.63,23071,179,patches/bugsinpy/pandas-72/attempt1.patch,
+bugsinpy,pandas-72,feedback,3,FAILED,,False,0,1,41.64,70446,515,patches/bugsinpy/pandas-72/attempt3.patch,
+bugsinpy,pandas-77,direct,1,FAILED,,False,0,1,13.76,3903,478,patches/bugsinpy/pandas-77/attempt1.patch,
+bugsinpy,pandas-77,feedback,3,PASSED,UNVERIFIED,True,1,0,64.93,14147,977,patches/bugsinpy/pandas-77/attempt3.patch,
+bugsinpy,pandas-80,direct,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,pandas-80,feedback,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,pandas-82,direct,1,FAILED,,False,0,1,13.12,4400,420,patches/bugsinpy/pandas-82/attempt1.patch,
+bugsinpy,pandas-82,feedback,3,FAILED,,False,0,1,43.61,14808,1077,patches/bugsinpy/pandas-82/attempt3.patch,
+bugsinpy,pandas-86,direct,1,PASSED,UNVERIFIED,True,1,0,35.72,6472,245,patches/bugsinpy/pandas-86/attempt1.patch,
+bugsinpy,pandas-86,feedback,1,PASSED,UNVERIFIED,True,1,0,35.72,6472,245,patches/bugsinpy/pandas-86/attempt1.patch,
+bugsinpy,pandas-87,direct,1,FAILED,,False,0,1,23.24,6088,210,patches/bugsinpy/pandas-87/attempt1.patch,
+bugsinpy,pandas-87,feedback,3,FAILED,,False,0,1,43.85,19866,809,patches/bugsinpy/pandas-87/attempt3.patch,
+bugsinpy,pandas-92,direct,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,pandas-92,feedback,0,SKIPPED,,,,,,,,,buggy source files exceed 300000 characters
+bugsinpy,pandas-97,direct,1,FAILED,,False,0,1,7.1,4993,291,patches/bugsinpy/pandas-97/attempt1.patch,
+bugsinpy,pandas-97,feedback,3,FAILED,,False,0,1,21.05,16618,891,patches/bugsinpy/pandas-97/attempt3.patch,
+bugsinpy,sanic-1,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (COMPILE_ERROR)
+bugsinpy,sanic-1,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (COMPILE_ERROR)
+bugsinpy,sanic-4,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (COMPILE_ERROR)
+bugsinpy,sanic-4,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (COMPILE_ERROR)
+bugsinpy,scrapy-15,direct,1,PASSED,UNVERIFIED,True,1,0,10.91,3112,195,patches/bugsinpy/scrapy-15/attempt1.patch,
+bugsinpy,scrapy-15,feedback,1,PASSED,UNVERIFIED,True,1,0,10.91,3112,195,patches/bugsinpy/scrapy-15/attempt1.patch,
+bugsinpy,scrapy-17,direct,1,PASSED,UNVERIFIED,True,1,0,8.73,1238,147,patches/bugsinpy/scrapy-17/attempt1.patch,
+bugsinpy,scrapy-17,feedback,1,PASSED,UNVERIFIED,True,1,0,8.73,1238,147,patches/bugsinpy/scrapy-17/attempt1.patch,
+bugsinpy,scrapy-18,direct,1,PASSED,UNVERIFIED,True,1,0,8.98,1474,148,patches/bugsinpy/scrapy-18/attempt1.patch,
+bugsinpy,scrapy-18,feedback,1,PASSED,UNVERIFIED,True,1,0,8.98,1474,148,patches/bugsinpy/scrapy-18/attempt1.patch,
+bugsinpy,scrapy-23,direct,1,FAILED,,False,0,2,4.68,1448,172,patches/bugsinpy/scrapy-23/attempt1.patch,
+bugsinpy,scrapy-23,feedback,2,PASSED,UNVERIFIED,True,2,0,11.62,3887,346,patches/bugsinpy/scrapy-23/attempt2.patch,
+bugsinpy,scrapy-3,direct,1,FAILED,,False,0,1,5.55,1303,290,patches/bugsinpy/scrapy-3/attempt1.patch,
+bugsinpy,scrapy-3,feedback,3,FAILED,,False,0,1,15.67,4963,919,patches/bugsinpy/scrapy-3/attempt3.patch,
+bugsinpy,scrapy-33,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,scrapy-33,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,scrapy-35,direct,1,FAILED,,False,0,1,4.25,1931,353,patches/bugsinpy/scrapy-35/attempt1.patch,
+bugsinpy,scrapy-35,feedback,3,FAILED,,False,0,1,22.75,6858,843,patches/bugsinpy/scrapy-35/attempt3.patch,
+bugsinpy,scrapy-7,direct,1,FAILED,,False,0,1,6.33,2168,207,patches/bugsinpy/scrapy-7/attempt1.patch,
+bugsinpy,scrapy-7,feedback,2,PASSED,INCORRECT,True,1,0,14.89,4744,472,patches/bugsinpy/scrapy-7/attempt2.patch,
+bugsinpy,scrapy-9,direct,1,PASSED,UNVERIFIED,True,1,0,9.47,1538,213,patches/bugsinpy/scrapy-9/attempt1.patch,
+bugsinpy,scrapy-9,feedback,1,PASSED,UNVERIFIED,True,1,0,9.47,1538,213,patches/bugsinpy/scrapy-9/attempt1.patch,
+bugsinpy,spacy-4,direct,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,spacy-4,feedback,0,SKIPPED,,,,,,,,,baseline: reference fix does not pass the tests (FAILED)
+bugsinpy,thefuck-2,direct,1,PASSED,UNVERIFIED,True,1,0,7.7,3033,221,patches/bugsinpy/thefuck-2/attempt1.patch,
+bugsinpy,thefuck-2,feedback,1,PASSED,UNVERIFIED,True,1,0,7.7,3033,221,patches/bugsinpy/thefuck-2/attempt1.patch,
+bugsinpy,thefuck-20,direct,1,FAILED,,False,0,1,5.11,1254,137,patches/bugsinpy/thefuck-20/attempt1.patch,
+bugsinpy,thefuck-20,feedback,3,FAILED,,False,0,1,16.35,5703,665,patches/bugsinpy/thefuck-20/attempt3.patch,
+bugsinpy,thefuck-21,direct,1,PASSED,UNVERIFIED,True,1,0,7.25,926,137,patches/bugsinpy/thefuck-21/attempt1.patch,
+bugsinpy,thefuck-21,feedback,1,PASSED,UNVERIFIED,True,1,0,7.25,926,137,patches/bugsinpy/thefuck-21/attempt1.patch,
+bugsinpy,thefuck-30,direct,1,INVALID_PATCH,,False,,,2.45,1549,167,patches/bugsinpy/thefuck-30/attempt1.patch,
+bugsinpy,thefuck-30,feedback,2,PASSED,INCORRECT,True,1,0,23.01,3327,308,patches/bugsinpy/thefuck-30/attempt2.patch,
+bugsinpy,tornado-1,direct,1,PASSED,UNVERIFIED,True,1,0,6.95,13916,179,patches/bugsinpy/tornado-1/attempt1.patch,
+bugsinpy,tornado-1,feedback,1,PASSED,UNVERIFIED,True,1,0,6.95,13916,179,patches/bugsinpy/tornado-1/attempt1.patch,
+bugsinpy,tornado-10,direct,1,INVALID_PATCH,,False,,,3.94,38018,209,patches/bugsinpy/tornado-10/attempt1.patch,
+bugsinpy,tornado-10,feedback,3,INVALID_PATCH,,False,,,12.5,114600,627,patches/bugsinpy/tornado-10/attempt3.patch,
+bugsinpy,tornado-6,direct,1,INVALID_PATCH,,False,,,4.37,13035,534,patches/bugsinpy/tornado-6/attempt1.patch,
+bugsinpy,tornado-6,feedback,3,FAILED,,False,0,2,15.44,40390,1284,patches/bugsinpy/tornado-6/attempt3.patch,
+bugsinpy,tornado-9,direct,1,PASSED,UNVERIFIED,True,1,0,7.81,8158,336,patches/bugsinpy/tornado-9/attempt1.patch,
+bugsinpy,tornado-9,feedback,1,PASSED,UNVERIFIED,True,1,0,7.81,8158,336,patches/bugsinpy/tornado-9/attempt1.patch,
+bugsinpy,tqdm-7,direct,1,FAILED,,False,0,1,5.32,3142,373,patches/bugsinpy/tqdm-7/attempt1.patch,
+bugsinpy,tqdm-7,feedback,3,FAILED,,False,0,1,16.4,12748,1063,patches/bugsinpy/tqdm-7/attempt3.patch,
+bugsinpy,tqdm-8,direct,1,FAILED,,False,0,1,4.91,7883,165,patches/bugsinpy/tqdm-8/attempt1.patch,
+bugsinpy,tqdm-8,feedback,3,FAILED,,False,0,1,16.43,25889,795,patches/bugsinpy/tqdm-8/attempt3.patch,
+bugsinpy,youtube-dl-16,direct,1,INVALID_PATCH,,False,,,4.31,40651,335,patches/bugsinpy/youtube-dl-16/attempt1.patch,
+bugsinpy,youtube-dl-16,feedback,3,FAILED,,False,0,1,14.59,122756,680,patches/bugsinpy/youtube-dl-16/attempt3.patch,
+bugsinpy,youtube-dl-21,direct,1,FAILED,,False,0,1,5.57,32042,158,patches/bugsinpy/youtube-dl-21/attempt1.patch,
+bugsinpy,youtube-dl-21,feedback,3,PASSED,UNVERIFIED,True,1,0,18.84,96928,525,patches/bugsinpy/youtube-dl-21/attempt3.patch,
+bugsinpy,youtube-dl-29,direct,1,PASSED,UNVERIFIED,True,1,0,10.17,20838,105,patches/bugsinpy/youtube-dl-29/attempt1.patch,
+bugsinpy,youtube-dl-29,feedback,1,PASSED,UNVERIFIED,True,1,0,10.17,20838,105,patches/bugsinpy/youtube-dl-29/attempt1.patch,
+bugsinpy,youtube-dl-30,direct,1,PASSED,UNVERIFIED,True,1,0,12.37,18718,257,patches/bugsinpy/youtube-dl-30/attempt1.patch,
+bugsinpy,youtube-dl-30,feedback,1,PASSED,UNVERIFIED,True,1,0,12.37,18718,257,patches/bugsinpy/youtube-dl-30/attempt1.patch,
+bugsinpy,youtube-dl-33,direct,1,PASSED,UNVERIFIED,True,1,0,6.47,15171,290,patches/bugsinpy/youtube-dl-33/attempt1.patch,
+bugsinpy,youtube-dl-33,feedback,1,PASSED,UNVERIFIED,True,1,0,6.47,15171,290,patches/bugsinpy/youtube-dl-33/attempt1.patch,
+bugsinpy,youtube-dl-36,direct,1,FAILED,,False,0,1,6.05,1714,416,patches/bugsinpy/youtube-dl-36/attempt1.patch,
+bugsinpy,youtube-dl-36,feedback,3,FAILED,,False,0,1,15.97,6183,854,patches/bugsinpy/youtube-dl-36/attempt3.patch,
+bugsinpy,youtube-dl-4,direct,1,PASSED,UNVERIFIED,True,1,0,8.88,2838,392,patches/bugsinpy/youtube-dl-4/attempt1.patch,
+bugsinpy,youtube-dl-4,feedback,1,PASSED,UNVERIFIED,True,1,0,8.88,2838,392,patches/bugsinpy/youtube-dl-4/attempt1.patch,
+bugsinpy,youtube-dl-6,direct,1,PASSED,INCORRECT,True,1,0,6.7,21255,129,patches/bugsinpy/youtube-dl-6/attempt1.patch,
+bugsinpy,youtube-dl-6,feedback,1,PASSED,INCORRECT,True,1,0,6.7,21255,129,patches/bugsinpy/youtube-dl-6/attempt1.patch,

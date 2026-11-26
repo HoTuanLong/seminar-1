@@ -1,0 +1,29 @@
+--- a/source/org/jfree/data/time/TimeSeries.java
++++ b/source/org/jfree/data/time/TimeSeries.java
+@@ -878,7 +878,7 @@
+         if (start < 0) {
+             throw new IllegalArgumentException("Requires start >= 0.");
+         }
+-        if (end < start) {
++        if (end < start - 1) {
+             throw new IllegalArgumentException("Requires start <= end.");
+         }
+         TimeSeries copy = (TimeSeries) super.clone();
+@@ -886,7 +886,7 @@
+         copy.data = new java.util.ArrayList();
+         if (this.data.size() > 0) {
+             for (int index = start; index <= end; index++) {
+-                TimeSeriesDataItem item
++                TimeSeriesDataItem item
+                     = (TimeSeriesDataItem) this.data.get(index);
+                 TimeSeriesDataItem clone = (TimeSeriesDataItem) item.clone();
+                 try {
+@@ -938,7 +938,7 @@
+         if (endIndex < 0) {
+             emptyRange = true;
+         }
+-        if (emptyRange) {
++        if (emptyRange || endIndex < startIndex) {
+             TimeSeries copy = (TimeSeries) super.clone();
+             copy.data = new java.util.ArrayList();
+             return copy;

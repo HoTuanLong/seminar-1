@@ -1,0 +1,14 @@
+ Container apr-8aacc43de516 Creating 
+ Container apr-8aacc43de516 Created 
+@@RUN python -m unittest -q tests.test_downloadermiddleware_httpproxy.TestDefaultHeadersMiddleware.test_proxy_auth
+----------------------------------------------------------------------
+Ran 1 test in 0.096s
+
+OK
+@@PASS
+@@RUN python -m unittest -q tests.test_downloadermiddleware_httpproxy.TestDefaultHeadersMiddleware.test_proxy_auth_empty_passwd
+----------------------------------------------------------------------
+Ran 1 test in 0.077s
+
+OK
+@@PASS

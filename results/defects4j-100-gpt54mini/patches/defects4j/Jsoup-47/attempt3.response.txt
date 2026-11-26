@@ -1,0 +1,22 @@
+```diff
+--- a/src/main/java/org/jsoup/nodes/Entities.java
++++ b/src/main/java/org/jsoup/nodes/Entities.java
+@@ -82,11 +82,13 @@ public class Entities {
+                     case '<':
+                         // escape when in character data or when in a xml attribue val; not needed in html attr val
+                         if (!inAttribute)
+                             accum.append("&lt;");
+                         else
+                             accum.append(c);
+                         break;
+                     case '>':
+-                        if (!inAttribute)
++                        // In XML syntax, '>' must be escaped in attribute values to avoid forming "]]>"-like sequences
++                        // and to match XML serialization expectations. In HTML attribute values it remains unescaped.
++                        if (!inAttribute || out.syntax() == Document.OutputSettings.Syntax.xml)
+                             accum.append("&gt;");
+                         else
+                             accum.append(c);
+                         break;
+                     case '"':
+```

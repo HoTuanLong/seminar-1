@@ -1,0 +1,18 @@
+diff --git a/src/com/google/javascript/jscomp/MinimizeExitPoints.java b/src/com/google/javascript/jscomp/MinimizeExitPoints.java
+index 8f7f2d1..f3f4f2a 100644
+--- a/src/com/google/javascript/jscomp/MinimizeExitPoints.java
++++ b/src/com/google/javascript/jscomp/MinimizeExitPoints.java
+@@ -107,7 +107,11 @@ class MinimizeExitPoints
+       if (NodeUtil.hasFinally(n)) {
+         Node finallyBlock = n.getLastChild();
+-        tryMinimizeExits(finallyBlock, exitType, labelName);
++        // Never remove exits from finally blocks. Changing the completion
++        // type of a finally block can alter program semantics, especially for
++        // labeled breaks/continues and returns.
++        if (exitType != Token.BREAK && exitType != Token.CONTINUE
++            && exitType != Token.RETURN) {
++          tryMinimizeExits(finallyBlock, exitType, labelName);
++        }
+       }
+     }
+ 

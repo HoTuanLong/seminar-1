@@ -1,0 +1,79 @@
+```diff
+diff --git a/pandas/io/parquet.py b/pandas/io/parquet.py
+index 8f7f2f1..f2d8f4a 100644
+--- a/pandas/io/parquet.py
++++ b/pandas/io/parquet.py
+@@ -1,6 +1,7 @@
+ """ parquet compat """
+ 
+ from warnings import catch_warnings
++from pathlib import Path
+ 
+ from pandas.compat._optional import import_optional_dependency
+ from pandas.errors import AbstractMethodError
+@@ -104,7 +105,14 @@ class PyArrowImpl(BaseImpl):
+     ):
+         self.validate_dataframe(df)
+         path, _, _, _ = get_filepath_or_buffer(path, mode="wb")
++        if hasattr(path, "write"):
++            path_or_handle = path
++        else:
++            path_or_handle = path
+ 
+         if index is None:
+             from_pandas_kwargs = {}
+         else:
+             from_pandas_kwargs = {"preserve_index": index}
+         table = self.api.Table.from_pandas(df, **from_pandas_kwargs)
+         if partition_cols is not None:
+             self.api.parquet.write_to_dataset(
+                 table,
+-                path,
++                path_or_handle,
+                 compression=compression,
+                 coerce_timestamps=coerce_timestamps,
+                 partition_cols=partition_cols,
+                 **kwargs
+             )
+         else:
+             self.api.parquet.write_table(
+                 table,
+-                path,
++                path_or_handle,
+                 compression=compression,
+                 coerce_timestamps=coerce_timestamps,
+                 **kwargs
+             )
+@@ -166,7 +174,10 @@ class FastParquetImpl(BaseImpl):
+             )
+         elif "partition_on" in kwargs:
+             partition_cols = kwargs.pop("partition_on")
+ 
+         if partition_cols is not None:
+             kwargs["file_scheme"] = "hive"
+ 
+         if is_s3_url(path):
+             # path is s3:// so we need to open the s3file in 'wb' mode.
+             # TODO: Support 'ab'
+ 
+             path, _, _, _ = get_filepath_or_buffer(path, mode="wb")
+             # And pass the opened s3file to the fastparquet internal impl.
+             kwargs["open_with"] = lambda path, _: path
+         else:
+-            path, _, _, _ = get_filepath_or_buffer(path)
++            # Avoid opening remote paths in read mode when writing to a new file.
++            # fastparquet can handle local file paths directly, and for other
++            # non-S3 URLs we only need to resolve file-like objects.
++            if hasattr(path, "write"):
++                pass
++            elif isinstance(path, (str, Path)):
++                path = path
++            else:
++                path, _, _, _ = get_filepath_or_buffer(path)
+ 
+         with catch_warnings(record=True):
+             self.api.write(
+                 path,
+                 df,
+*** End Patch
+```

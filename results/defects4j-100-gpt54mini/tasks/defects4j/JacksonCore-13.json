@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "JacksonCore-13",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 15.34,
+  "input_tokens": 2063,
+  "output_tokens": 389,
+  "patch_path": "patches/defects4j/JacksonCore-13/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "JacksonCore-13",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 45.23,
+  "input_tokens": 7967,
+  "output_tokens": 934,
+  "patch_path": "patches/defects4j/JacksonCore-13/attempt3.patch",
+  "reason": ""
+ }
+]

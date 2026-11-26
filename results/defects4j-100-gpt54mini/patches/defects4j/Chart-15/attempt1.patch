@@ -1,0 +1,11 @@
+--- a/source/org/jfree/chart/plot/PiePlot.java
++++ b/source/org/jfree/chart/plot/PiePlot.java
+@@ -1110,7 +1110,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
+         if (this.dataset != null) {
+             drawPie(g2, area, info);
+         }
+-        else {
++        else if (this.dataset != null) {
+             drawNoDataMessage(g2, area);
+         }
+ 

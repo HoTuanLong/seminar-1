@@ -1,0 +1,24 @@
+diff --git a/tornado/web.py b/tornado/web.py
+--- a/tornado/web.py
++++ b/tornado/web.py
+@@ -884,7 +884,8 @@ class RequestHandler(object):
+             reverse_url=self.reverse_url
+         )
+-        namespace.update(self.ui)
++        if self.ui is not None:
++            namespace.update(self.ui)
+         return namespace
+ 
+     def create_template_loader(self, template_path):
+diff --git a/tornado/websocket.py b/tornado/websocket.py
+--- a/tornado/websocket.py
++++ b/tornado/websocket.py
+@@ -481,7 +481,7 @@ class WebSocketProtocol(object):
+         try:
+             result = callback(*args, **kwargs)
+         except Exception:
+-            app_log.error("Uncaught exception in %s",
++            app_log.error("Uncaught exception in %s", getattr(self.request, 'path', None),
+                           exc_info=True)
+             self._abort()
+         else:

@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Time-25",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 3,
+  "duration_seconds": 31.06,
+  "input_tokens": 11570,
+  "output_tokens": 367,
+  "patch_path": "patches/defects4j/Time-25/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Time-25",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 3,
+  "duration_seconds": 102.96,
+  "input_tokens": 36785,
+  "output_tokens": 875,
+  "patch_path": "patches/defects4j/Time-25/attempt3.patch",
+  "reason": ""
+ }
+]

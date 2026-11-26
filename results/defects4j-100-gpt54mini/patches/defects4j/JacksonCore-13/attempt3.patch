@@ -1,0 +1,25 @@
+--- a/src/main/java/com/fasterxml/jackson/core/json/JsonGeneratorImpl.java
++++ b/src/main/java/com/fasterxml/jackson/core/json/JsonGeneratorImpl.java
+@@ -121,10 +121,10 @@
+     @Override
+     public JsonGenerator enable(Feature f) {
+         super.enable(f);
+         if (f == Feature.QUOTE_FIELD_NAMES) {
+             _cfgUnqNames = false;
+         }
+         return this;
+     }
+ 
+ 
+     @Override
+     protected void _checkStdFeatureChanges(int newFeatureFlags, int changedFeatures) {
+         super._checkStdFeatureChanges(newFeatureFlags, changedFeatures);
+-        _cfgUnqNames = !Feature.QUOTE_FIELD_NAMES.enabledIn(newFeatureFlags);
++        if ((changedFeatures & Feature.QUOTE_FIELD_NAMES.getMask()) != 0) {
++            _cfgUnqNames = !Feature.QUOTE_FIELD_NAMES.enabledIn(newFeatureFlags);
++        }
+     }
+ 
+     @Override
+     public JsonGenerator setHighestNonEscapedChar(int charCode) {
+         _maximumNonEscapedChar = (charCode < 0) ? 0 : charCode;

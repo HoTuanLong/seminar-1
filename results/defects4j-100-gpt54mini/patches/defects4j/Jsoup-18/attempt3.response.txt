@@ -1,0 +1,48 @@
+```diff
+--- a/src/main/java/org/jsoup/parser/CharacterReader.java
++++ b/src/main/java/org/jsoup/parser/CharacterReader.java
+@@ -53,7 +53,7 @@
+     }
+ 
+     String consumeToEnd() {
+-        String data = input.substring(pos, input.length() - 1);
++        String data = input.substring(pos);
+         pos = input.length();
+         return data;
+     }
+@@ -61,7 +61,7 @@
+     String consumeLetterSequence() {
+         int start = pos;
+         while (!isEmpty()) {
+-            char c = input.charAt(pos);
++            char c = current();
+             if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
+                 pos++;
+             else
+@@ -73,7 +73,7 @@
+     String consumeHexSequence() {
+         int start = pos;
+         while (!isEmpty()) {
+-            char c = input.charAt(pos);
++            char c = current();
+             if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'F') || (c >= 'a' && c <= 'f'))
+                 pos++;
+             else
+@@ -85,7 +85,7 @@
+     String consumeDigitSequence() {
+         int start = pos;
+         while (!isEmpty()) {
+-            char c = input.charAt(pos);
++            char c = current();
+             if (c >= '0' && c <= '9')
+                 pos++;
+             else
+@@ -95,7 +95,7 @@
+ 
+     boolean matches(char c) {
+         return !isEmpty() && input.charAt(pos) == c;
+-
+     }
+ 
+     boolean matches(String seq) {
+```

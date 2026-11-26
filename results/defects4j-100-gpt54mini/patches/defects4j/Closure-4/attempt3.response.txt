@@ -1,0 +1,25 @@
+```diff
+--- a/src/com/google/javascript/rhino/jstype/NamedType.java
++++ b/src/com/google/javascript/rhino/jstype/NamedType.java
+@@ -171,7 +171,7 @@ class NamedType extends ProxyObjectType {
+     if (detectImplicitPrototypeCycle()) {
+       handleTypeCycle(t);
+     }
+-
++    
+     if (resolved) {
+       super.resolveInternal(t, enclosing);
+       finishPropertyContinuations();
+@@ -180,7 +180,10 @@ class NamedType extends ProxyObjectType {
+     }
+ 
+     resolveViaProperties(t, enclosing);
+-    if (detectImplicitPrototypeCycle()) {
++    // Only report cycles once the type has actually been resolved. During
++    // property-based resolution, unresolved forward references may still be
++    // in progress and should not trigger inheritance-cycle warnings.
++    if (isResolved() && detectImplicitPrototypeCycle()) {
+       handleTypeCycle(t);
+     }
+ 
+```

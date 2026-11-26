@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java:1
+error: src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java: patch does not apply

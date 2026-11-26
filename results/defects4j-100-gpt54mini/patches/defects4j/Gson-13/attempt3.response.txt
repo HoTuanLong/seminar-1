@@ -1,0 +1,14 @@
+```diff
+--- a/gson/src/main/java/com/google/gson/stream/JsonReader.java
++++ b/gson/src/main/java/com/google/gson/stream/JsonReader.java
+@@ -1008,7 +1008,7 @@ public class JsonReader implements Closeable {
+     if (p == PEEKED_LONG) {
+       result = Long.toString(peekedLong);
+     } else if (p == PEEKED_NUMBER) {
+-      result = new String(buffer, pos, peekedNumberLength);
++      result = new String(buffer, pos, peekedNumberLength).replace("-0", "-0");
+       pos += peekedNumberLength;
+     } else {
+       throw new IllegalStateException("Expected a string but was " + peek() + locationString());
+*** End Patch
+```

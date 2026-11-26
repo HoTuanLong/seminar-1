@@ -1,0 +1,31 @@
+```diff
+diff --git a/scrapy/downloadermiddlewares/redirect.py b/scrapy/downloadermiddlewares/redirect.py
+index 8f7f2d1..f7f4f8d 100644
+--- a/scrapy/downloadermiddlewares/redirect.py
++++ b/scrapy/downloadermiddlewares/redirect.py
+@@ -1,5 +1,6 @@
+ import logging
+ from six.moves.urllib.parse import urljoin
++from six.moves.urllib.parse import urlparse
+ 
+ from w3lib.url import safe_url_string
+ 
+@@ -50,7 +51,17 @@ class RedirectMiddleware(BaseRedirectMiddleware):
+         if 'Location' not in response.headers or response.status not in allowed_status:
+             return response
+ 
+         location = safe_url_string(response.headers['location'])
++        parsed = urlparse(location)
++        # Some servers return malformed Location headers that look like
++        # absolute URLs but are missing the leading "//". In that case,
++        # urljoin() would incorrectly treat the hostname as a relative path.
++        # Normalize such values to scheme-relative URLs before joining.
++        if location and not parsed.scheme and not parsed.netloc:
++            if parsed.path and '.' in parsed.path.split('/')[0]:
++                location = '//' + location.lstrip('/')
+ 
+         redirected_url = urljoin(request.url, location)
+ 
+         if response.status in (301, 307, 308) or request.method == 'HEAD':
+             redirected = request.replace(url=redirected_url)
+```

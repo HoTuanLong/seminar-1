@@ -1,0 +1,22 @@
+--- a/src/com/google/javascript/jscomp/parsing/IRFactory.java
++++ b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@ -1,4 +1,4 @@
+ /*
+  * Copyright 2009 The Closure Compiler Authors.
+  *
+@@ -286,6 +286,13 @@
+     Node processFunctionNode(FunctionNode functionNode) {
+       Name name = functionNode.getFunctionName();
+       Boolean isUnnamedFunction = false;
++      // Rhino represents function statements without a name as a FUNCTION
++      // node with an empty NAME child. These are invalid in JavaScript and
++      // should be reported as parse errors rather than silently transformed.
++      if (functionNode.getParent() instanceof com.google.javascript.jscomp.mozilla.rhino.ast.ExpressionStatement
++          && (name == null || name.getIdentifier().length() == 0)) {
++        processIllegalToken(functionNode);
++      }
+       if (name == null) {
+         name = new Name();
+         name.setIdentifier("");
+         isUnnamedFunction = true;
+       }

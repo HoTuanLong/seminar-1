@@ -1,0 +1,7 @@
+ Container apr-06027bb0e111 Creating 
+ Container apr-06027bb0e111 Created 
+.........s                                                               [100%]
+--------------------- generated xml file: /work/.junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] python_testcases/test_knapsack.py:44: Takes about 4 mins to pass!
+9 passed, 1 skipped in 0.03s

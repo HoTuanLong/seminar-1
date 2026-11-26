@@ -1,0 +1,40 @@
+```diff
+diff --git a/src/main/java/org/jsoup/parser/TokeniserState.java b/src/main/java/org/jsoup/parser/TokeniserState.java
+--- a/src/main/java/org/jsoup/parser/TokeniserState.java
++++ b/src/main/java/org/jsoup/parser/TokeniserState.java
+@@ -100,7 +100,7 @@ enum TokeniserState {
+                 case '>':
+                     t.emitTagPending();
+                     t.transition(Data);
+-                    break;
++                    return;
+                 case nullChar: // replacement
+                     t.tagPending.appendTagName(replacementStr);
+                     break;
+@@ -109,6 +109,7 @@ enum TokeniserState {
+                     t.eofError(this);
+                     t.transition(Data);
+                 // no default, as covered with above consumeToAny
++                    break;
+             }
+         }
+     },
+@@ -1008,7 +1009,7 @@ enum TokeniserState {
+         if (r.matchesLetter()) {
+             String name = r.consumeLetterSequence();
+             t.dataBuffer.append(name);
+-            t.emit(name);
++            t.emit(name.toLowerCase());
+             return;
+         }
+ 
+@@ -1024,7 +1025,7 @@ enum TokeniserState {
+                 case '>':
+                     t.emitTagPending();
+                     t.transition(Data);
+-                    break;
++                    return;
+                 default:
+                     t.dataBuffer.append(c);
+                     needsExitTransition = true;
+```

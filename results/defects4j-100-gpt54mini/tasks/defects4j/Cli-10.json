@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Cli-10",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 15.67,
+  "input_tokens": 3469,
+  "output_tokens": 78,
+  "patch_path": "patches/defects4j/Cli-10/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Cli-10",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 1,
+  "duration_seconds": 32.7,
+  "input_tokens": 12018,
+  "output_tokens": 536,
+  "patch_path": "patches/defects4j/Cli-10/attempt3.patch",
+  "reason": ""
+ }
+]

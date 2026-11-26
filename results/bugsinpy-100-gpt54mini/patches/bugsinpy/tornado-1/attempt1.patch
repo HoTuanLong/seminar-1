@@ -1,0 +1,18 @@
+diff --git a/tornado/websocket.py b/tornado/websocket.py
+index 8f7f3f1..f2f4f4a 100644
+--- a/tornado/websocket.py
++++ b/tornado/websocket.py
+@@ -558,8 +558,10 @@ class WebSocketHandler(tornado.web.RequestHandler):
+         See `.BaseIOStream.set_nodelay` for additional details.
+ 
+         .. versionadded:: 3.1
+         """
+-        assert self.stream is not None
++        if self.stream is None:
++            assert self.ws_connection is not None
++            self.stream = self.ws_connection.stream
+         self.stream.set_nodelay(value)
+ 
+     def on_connection_close(self) -> None:
+         if self.ws_connection:
+             self.ws_connection.on_connection_close()

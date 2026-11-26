@@ -1,0 +1,27 @@
+diff --git a/src/com/google/javascript/jscomp/Compiler.java b/src/com/google/javascript/jscomp/Compiler.java
+--- a/src/com/google/javascript/jscomp/Compiler.java
++++ b/src/com/google/javascript/jscomp/Compiler.java
+@@ -1090,6 +1090,7 @@ public class Compiler extends AbstractCompiler {
+       if (options.dependencyOptions.needsManagement() &&
+           !options.skipAllPasses &&
+           options.closurePass) {
++        List<CompilerInput> originalInputs = inputs;
+         for (CompilerInput input : inputs) {
+           // Forward-declare all the provided types, so that they
+           // are not flagged even if they are dropped from the process.
+@@ -1118,6 +1119,7 @@ public class Compiler extends AbstractCompiler {
+           }
+         }
+         } catch (MissingProvideException e) {
++          inputs = originalInputs;
+           report(JSError.make(
+               MISSING_ENTRY_ERROR, e.getMessage()));
+ 
+@@ -1128,6 +1130,7 @@ public class Compiler extends AbstractCompiler {
+           }
+         }
+       }
++      inputs = originalInputs;
+ 
+       for (CompilerInput input : inputs) {
+         Node n = input.getAstRoot(this);

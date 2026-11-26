@@ -1,0 +1,10 @@
+--- a/tqdm/_tqdm.py
++++ b/tqdm/_tqdm.py
+@@ -145,6 +145,7 @@ class tqdm(object):
+                 if '{bar}' in bar_format:
+                     # Format left/right sides of the bar, and format the bar
+                     # later in the remaining space (avoid breaking display)
++                    bar_format = bar_format.replace('{n_fmt}', '{n_fmt:>' + str(len(str(n_fmt))) + '}').replace('{total_fmt}', '{total_fmt:>' + str(len(str(total_fmt))) + '}')
+                     l_bar_user, r_bar_user = bar_format.split('{bar}')
+                     l_bar, r_bar = l_bar.format(**bar_args), r_bar.format(**bar_args)
+                 else:

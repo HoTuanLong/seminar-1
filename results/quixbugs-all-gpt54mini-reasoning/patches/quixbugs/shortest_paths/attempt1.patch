@@ -1,0 +1,32 @@
+--- a/python_programs/shortest_paths.py
++++ b/python_programs/shortest_paths.py
+@@ -1,14 +1,20 @@
+-
+ def shortest_paths(source, weight_by_edge):
+-    weight_by_node = {
+-        v: float('inf') for u, v in weight_by_edge
+-    }
++    weight_by_node = {}
++    for u, v in weight_by_edge:
++        weight_by_node[u] = float('inf')
++        weight_by_node[v] = float('inf')
+     weight_by_node[source] = 0
+ 
+-    for i in range(len(weight_by_node) - 1):
+-        for (u, v), weight in weight_by_edge.items():
+-            weight_by_edge[u, v] = min(
+-                weight_by_node[u] + weight,
+-                weight_by_node[v]
+-            )
++    for _ in range(len(weight_by_node) - 1):
++        updated = False
++        for (u, v), weight in weight_by_edge.items():
++            new_weight = weight_by_node[u] + weight
++            if new_weight < weight_by_node[v]:
++                weight_by_node[v] = new_weight
++                updated = True
++        if not updated:
++            break
+ 
+     return weight_by_node
+ 

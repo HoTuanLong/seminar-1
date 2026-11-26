@@ -1,0 +1,15 @@
+--- a/pandas/core/frame.py
++++ b/pandas/core/frame.py
+@@ -2157,7 +2157,7 @@ class DataFrame(NDFrame):
+             other = DataFrame(
+                 other.values.reshape((1, len(other))),
+                 index=index,
+                 columns=combined_columns,
+             )
+-            other = other._convert(datetime=True, timedelta=True)
++            other = other._convert(datetime=True, timedelta=True, copy=False)
+             if not self.columns.equals(combined_columns):
+                 self = self.reindex(columns=combined_columns)
+         elif isinstance(other, list):
+             if not other:
+                 pass

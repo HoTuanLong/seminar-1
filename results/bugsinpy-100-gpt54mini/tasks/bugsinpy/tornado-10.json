@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "tornado-10",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "INVALID_PATCH",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": null,
+  "duration_seconds": 3.94,
+  "input_tokens": 38018,
+  "output_tokens": 209,
+  "patch_path": "patches/bugsinpy/tornado-10/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "tornado-10",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "INVALID_PATCH",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": null,
+  "duration_seconds": 12.5,
+  "input_tokens": 114600,
+  "output_tokens": 627,
+  "patch_path": "patches/bugsinpy/tornado-10/attempt3.patch",
+  "reason": ""
+ }
+]

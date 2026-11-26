@@ -1,0 +1,13 @@
+ Container apr-6ad03395f466 Creating 
+ Container apr-6ad03395f466 Created 
+@@RUN pytest pandas/tests/extension/decimal/test_decimal.py::test_indexing_no_materialize 
+============================= test session starts ==============================
+platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+rootdir: /work/pandas, inifile: setup.cfg
+plugins: hypothesis-5.16.0
+collected 1 item
+
+pandas/tests/extension/decimal/test_decimal.py .                         [100%]
+
+============================== 1 passed in 0.12s ===============================
+@@PASS

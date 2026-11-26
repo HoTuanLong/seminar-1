@@ -1,0 +1,34 @@
+```diff
+--- a/pandas/core/reshape/pivot.py
++++ b/pandas/core/reshape/pivot.py
+@@ -445,18 +445,28 @@
+ 
+ 
+ def _get_names(arrs, names, prefix: str = "row"):
+     if names is None:
+         names = []
+         for i, arr in enumerate(arrs):
+             if isinstance(arr, ABCSeries) and arr.name is not None:
+-                names.append(arr.name)
++                name = arr.name
++                # GH 18321
++                # A tuple-valued Series.name should be treated as a single
++                # label, not as multiple names for a MultiIndex level.
++                # This is important for crosstab/pivot_table where tuple
++                # names are valid scalar labels.
++                names.append(name)
+             else:
+                 names.append("{prefix}_{i}".format(prefix=prefix, i=i))
+     else:
+         if len(names) != len(arrs):
+             raise AssertionError("arrays and names must have the same length")
+         if not isinstance(names, list):
+             names = list(names)
+ 
++    # If there is only one array, a tuple name should remain a scalar name.
++    # Downstream code may otherwise interpret it as multiple level names.
++    if len(arrs) == 1 and len(names) == 1 and isinstance(names[0], tuple):
++        names = names[0]
++
+     return names
+```

@@ -1,0 +1,16 @@
+```diff
+--- a/python_programs/reverse_linked_list.py
++++ b/python_programs/reverse_linked_list.py
+@@ -1,8 +1,8 @@
+ def reverse_linked_list(node):
+     prevnode = None
+     while node:
+         nextnode = node.successor
+         node.successor = prevnode
++        prevnode = node
+         node = nextnode
+     return prevnode
+ 
+ 
+ """
+```

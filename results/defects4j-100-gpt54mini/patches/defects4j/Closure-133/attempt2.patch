@@ -1,0 +1,23 @@
+diff --git a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+--- a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
++++ b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+@@ -1490,11 +1490,17 @@
+             if (option != WhitespaceOption.PRESERVE) {
+               multilineText = multilineText.trim();
+             }
+ 
+             int endLineno = stream.getLineno();
+-            int endCharno = stream.getCharno();
++            int endCharno = stream.getCharno();
++            if (multilineText.length() > 0 && endCharno < startCharno) {
++              // When the extracted text ends on the same line it started on,
++              // the tokenizer may already have advanced past the text, leaving
++              // the current character position before the recorded start.
++              // Clamp the end position so we never record an invalid range.
++              endCharno = startCharno + multilineText.length();
++            }
+ 
+             if (multilineText.length() > 0) {
+               jsdocBuilder.markText(multilineText, startLineno, startCharno,
+                   endLineno, endCharno);
+             }

@@ -1,0 +1,14 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java b/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+--- a/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
++++ b/src/com/google/javascript/jscomp/ProcessClosurePrimitives.java
+@@ -145,7 +145,7 @@ class ProcessClosurePrimitives extends AbstractPostOrderCallback
+   @Override
+   public void process(Node externs, Node root) {
+     new NodeTraversal(compiler, this).traverse(root);
+-
++    providedNames.remove(GOOG);
+     for (Node n : defineCalls) {
+       replaceGoogDefines(n);
+     }
+```

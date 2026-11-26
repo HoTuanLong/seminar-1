@@ -1,0 +1,18 @@
+time="2026-11-24T17:57:32+07:00" level=warning msg="Found orphan containers (apr-5a3fce76bef0) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container apr-a63ea200b5f4 Creating 
+ Container apr-a63ea200b5f4 Created 
+@@RUN python -m unittest -q test.test_all_urls.TestAllURLsMatching.test_facebook_matching
+======================================================================
+FAIL: test_facebook_matching (test.test_all_urls.TestAllURLsMatching)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/youtube-dl/test/test_all_urls.py", line 102, in test_facebook_matching
+    self.assertTrue(FacebookIE.suitable('https://www.facebook.com/cindyweather?fref=ts#!/photo.php?v=10152183998945793'))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+@@FAIL
+

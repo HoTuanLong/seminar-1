@@ -1,0 +1,44 @@
+```diff
+--- a/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
++++ b/src/java/org/apache/commons/math/fraction/ProperFractionFormat.java
+@@ -95,6 +95,13 @@ public class ProperFractionFormat extends FractionFormat {
+         // parse numerator
+         Number num = getNumeratorFormat().parse(source, pos);
+         if (num == null) {
++            int errorIndex = pos.getErrorIndex();
++            if (errorIndex < 0) {
++                errorIndex = pos.getIndex();
++            }
++            pos.setIndex(initialIndex);
++            pos.setErrorIndex(errorIndex);
+             // invalid integer number
+             // set index back to initial, error index should already be set
+             // character examined.
+@@ -132,6 +139,13 @@ public class ProperFractionFormat extends FractionFormat {
+         // parse denominator
+         Number den = getDenominatorFormat().parse(source, pos);
+         if (den == null) {
++            int errorIndex = pos.getErrorIndex();
++            if (errorIndex < 0) {
++                errorIndex = pos.getIndex();
++            }
++            pos.setIndex(initialIndex);
++            pos.setErrorIndex(errorIndex);
+             // invalid integer number
+             // set index back to initial, error index should already be set
+             // character examined.
+@@ -141,7 +155,13 @@ public class ProperFractionFormat extends FractionFormat {
+         }
+         
+             // minus signs must be leading, invalid
+-
++        if (num.intValue() < 0 || den.intValue() < 0) {
++            pos.setIndex(initialIndex);
++            pos.setErrorIndex(startIndex);
++            return null;
++        }
++        
+         int w = whole.intValue();
+         int n = num.intValue();
+         int d = den.intValue();
+```

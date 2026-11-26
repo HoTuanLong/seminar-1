@@ -1,0 +1,23 @@
+```diff
+--- a/lib/ansible/galaxy/collection.py
++++ b/lib/ansible/galaxy/collection.py
+@@ -662,6 +662,10 @@ def verify_collections(collections, search_paths, apis, validate_certs, ignore_er
+                     if os.path.isfile(b_collection) or urlparse(collection[0]).scheme.lower() in ['http', 'https'] or len(collection[0].split('.')) != 2:
+                         raise AnsibleError(message="'%s' is not a valid collection name. The format namespace.name is expected." % collection[0])
+ 
++                    # verify_collections historically accepts either a single API object or an iterable of APIs.
++                    if not isinstance(apis, (list, tuple)):
++                        apis = [apis]
++
+                     collection_name = collection[0]
+                     namespace, name = collection_name.split('.')
+                     collection_version = collection[1]
+@@ -676,7 +680,7 @@ def verify_collections(collections, search_paths, apis, validate_certs, ignore_er
+                     # Download collection on a galaxy server for comparison
+                     try:
+-                        remote_collection = CollectionRequirement.from_name(collection_name, apis, collection_version, False, parent=None,
++                        remote_collection = CollectionRequirement.from_name(collection_name, apis, collection_version, False, parent=None,
+                                                                             allow_pre_release=allow_pre_release)
+                     except AnsibleError as e:
+                         if e.message == 'Failed to find collection %s:%s' % (collection[0], collection[1]):
+```

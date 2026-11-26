@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "bugsinpy",
+  "task_id": "youtube-dl-36",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "duration_seconds": 6.05,
+  "input_tokens": 1714,
+  "output_tokens": 416,
+  "patch_path": "patches/bugsinpy/youtube-dl-36/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "bugsinpy",
+  "task_id": "youtube-dl-36",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "duration_seconds": 15.97,
+  "input_tokens": 6183,
+  "output_tokens": 854,
+  "patch_path": "patches/bugsinpy/youtube-dl-36/attempt3.patch",
+  "reason": ""
+ }
+]

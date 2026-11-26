@@ -1,0 +1,29 @@
+ Container apr-782acda52ac5 Creating 
+ Container apr-782acda52ac5 Created 
+@@RUN python -m unittest -q tests.test_black.BlackTestCase.test_comments3
+Traceback (most recent call last):
+  File "/opt/py/3.8.3/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/py/3.8.3/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/opt/py/3.8.3/lib/python3.8/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+  File "/opt/py/3.8.3/lib/python3.8/unittest/main.py", line 100, in __init__
+    self.parseArgs(argv)
+  File "/opt/py/3.8.3/lib/python3.8/unittest/main.py", line 147, in parseArgs
+    self.createTests()
+  File "/opt/py/3.8.3/lib/python3.8/unittest/main.py", line 158, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+  File "/opt/py/3.8.3/lib/python3.8/unittest/loader.py", line 220, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+  File "/opt/py/3.8.3/lib/python3.8/unittest/loader.py", line 220, in <listcomp>
+    suites = [self.loadTestsFromName(name, module) for name in names]
+  File "/opt/py/3.8.3/lib/python3.8/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/work/black/tests/test_black.py", line 13, in <module>
+    import black
+  File "/work/black/black.py", line 165, in <module>
+    loop: BaseEventLoop,
+NameError: name 'BaseEventLoop' is not defined
+@@FAIL
+

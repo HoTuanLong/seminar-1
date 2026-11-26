@@ -1,0 +1,41 @@
+```diff
+--- a/tqdm/_main.py
++++ b/tqdm/_main.py
+@@ -1,6 +1,7 @@
+ from ._tqdm import tqdm, TqdmTypeError, TqdmKeyError
+ from ._version import __version__  # NOQA
+ import sys
++import ast
+ import re
+ import logging
+ __all__ = ["main"]
+@@ -20,11 +21,11 @@
+     if typ == 'bool':
+         if (val == 'True') or (val == ''):
+             return True
+-        elif val == 'False':
++        elif val == 'False' or val == 'None':
+             return False
+         else:
+             raise TqdmTypeError(val + ' : ' + typ)
+     try:
+-        return eval(typ + '("' + val + '")')
++        return ast.literal_eval(val) if typ in ('int', 'float', 'complex') and re.match(r'^[\[\{\(\'"]', val) else eval(typ + '("' + val + '")')
+     except:
+         if typ == 'chr':
+             return chr(ord(eval('"' + val + '"')))
+@@ -111,7 +112,7 @@
+     log.debug(opts)
+     opts.pop('log', True)
+ 
+     tqdm_args = {'file': fp}
+     try:
+         for (o, v) in opts.items():
+             try:
+-                tqdm_args[o] = cast(v, opt_types[o])
++                tqdm_args[o.rstrip('s')] = cast(v, opt_types[o])
+             except KeyError as e:
+                 raise TqdmKeyError(str(e))
+         log.debug('args:' + str(tqdm_args))
+*** End Patch
+```

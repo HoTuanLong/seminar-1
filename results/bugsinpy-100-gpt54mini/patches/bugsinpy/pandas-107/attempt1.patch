@@ -1,0 +1,27 @@
+--- a/pandas/core/frame.py
++++ b/pandas/core/frame.py
+@@ -1,6 +1,7 @@
+ """
+ DataFrame
+ ---------
+ An efficient 2D container for potentially mixed-type time series or other
+ labeled data series.
+@@ -2140,7 +2141,7 @@ class DataFrame(NDFrame):
+         if isinstance(other, (Series, dict)):
+             if isinstance(other, dict):
+                 other = Series(other)
+             if other.name is None and not ignore_index:
+                 raise TypeError(
+@@ -2160,7 +2161,7 @@ class DataFrame(NDFrame):
+             other = DataFrame(
+                 other.values.reshape((1, len(other))),
+                 index=index,
+                 columns=combined_columns,
+             )
+-            other = other._convert(datetime=True, timedelta=True)
++            other = other._convert(datetime=True, timedelta=True, copy=False)
+             if not self.columns.equals(combined_columns):
+                 self = self.reindex(columns=combined_columns)
+         elif isinstance(other, list):
+             if not other:
+                 pass

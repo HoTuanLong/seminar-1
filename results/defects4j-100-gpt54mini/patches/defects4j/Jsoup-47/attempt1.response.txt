@@ -1,0 +1,13 @@
+```diff
+--- a/src/main/java/org/jsoup/nodes/Entities.java
++++ b/src/main/java/org/jsoup/nodes/Entities.java
+@@ -84,6 +84,8 @@ public class Entities {
+                     case '>':
+                         if (!inAttribute)
+                             accum.append("&gt;");
++                        else if (out.syntax() == Document.OutputSettings.Syntax.xml)
++                            accum.append("&gt;");
+                         else
+                             accum.append(c);
+                         break;
+```

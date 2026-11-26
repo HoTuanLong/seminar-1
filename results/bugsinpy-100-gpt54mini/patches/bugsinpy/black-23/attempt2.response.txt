@@ -1,0 +1,49 @@
+```diff
+diff --git a/black.py b/black.py
+--- a/black.py
++++ b/black.py
+@@ -548,6 +548,12 @@ def whitespace(leaf: Leaf) -> str:  # noqa C901
+     elif p.type == syms.import_from:
+         if t == token.DOT:
+             if prev and prev.type == token.DOT:
+                 return NO
++
++        elif t == token.NAME:
++            if v == 'import':
++                return SPACE
++
++            if prev and prev.type == token.DOT:
++                return NO
+ 
+         elif t == token.NAME:
+             if v == 'import':
+                 return SPACE
+@@ -555,6 +561,12 @@ def whitespace(leaf: Leaf) -> str:  # noqa C901
+             if prev and prev.type == token.DOT:
+                 return NO
+ 
++    elif p.type == syms.print_stmt:
++        if t == token.RIGHTSHIFT:
++            return NO
++
++        if prev and prev.type == token.RIGHTSHIFT:
++            return SPACE
++
+     elif p.type == syms.sliceop:
+         return NO
+ 
+diff --git a/blib2to3/pygram.py b/blib2to3/pygram.py
+--- a/blib2to3/pygram.py
++++ b/blib2to3/pygram.py
+@@ -24,6 +24,7 @@
+ python_grammar = driver.load_packaged_grammar("blib2to3", _GRAMMAR_FILE)
+ 
+ python_symbols = Symbols(python_grammar)
++setattr(python_symbols, "print_stmt", python_grammar.symbol2number.get("print_stmt", 0))
+ 
+ python_grammar_no_print_statement = python_grammar.copy()
+ del python_grammar_no_print_statement.keywords["print"]
+ 
+ pattern_grammar = driver.load_packaged_grammar("blib2to3", _PATTERN_GRAMMAR_FILE)
+ pattern_symbols = Symbols(pattern_grammar)
+```

@@ -1,0 +1,16 @@
+```diff
+--- a/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
++++ b/src/com/google/javascript/jscomp/ReferenceCollectingCallback.java
+@@ -286,7 +286,7 @@
+      */
+     private boolean isInitializingAssignmentAt(int index) {
+       if (index < references.size() && index > 0) {
+-        Reference maybeDecl = references.get(index - 1);
++        Reference maybeDecl = references.get(index - 1).cloneWithNewScope(references.get(index).getScope());
+         if (maybeDecl.isVarDeclaration()) {
+           Preconditions.checkState(!maybeDecl.isInitializingDeclaration());
+           Reference maybeInit = references.get(index);
+           if (maybeInit.isSimpleAssignmentToName()) {
+             return true;
+*** End Patch
+```

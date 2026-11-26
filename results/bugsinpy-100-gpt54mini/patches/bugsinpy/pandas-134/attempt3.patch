@@ -1,0 +1,24 @@
+--- a/pandas/tseries/holiday.py
++++ b/pandas/tseries/holiday.py
+@@ -171,7 +171,7 @@ class Holiday:
+         if self.year is not None:
+             dt = Timestamp(datetime(self.year, self.month, self.day))
+             if return_name:
+-                return Series(self.name, index=[dt])
++                return Series(self.name, index=[self.observance(dt) if self.observance is not None else dt])
+             else:
+-                return [dt]
++                return [self.observance(dt) if self.observance is not None else dt]
+ 
+         dates = self._reference_dates(start_date, end_date)
+         holiday_dates = self._apply_rule(dates)
+@@ -214,7 +214,7 @@ class Holiday:
+         if self.start_date is not None:
+             start_date = self.start_date.tz_localize(start_date.tz)
+ 
+         if self.end_date is not None:
+-            end_date = self.end_date.tz_localize(start_date.tz)
++            end_date = self.end_date.tz_localize(end_date.tz)
+ 
+         year_offset = DateOffset(years=1)
+         reference_start_date = Timestamp(

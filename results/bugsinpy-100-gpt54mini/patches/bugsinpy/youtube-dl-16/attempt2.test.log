@@ -1,0 +1,19 @@
+ Container apr-b2a3dc4916a5 Creating 
+ Container apr-b2a3dc4916a5 Created 
+@@RUN python -m unittest -q test.test_utils.TestUtil.test_dfxp2srt
+======================================================================
+ERROR: test_dfxp2srt (test.test_utils.TestUtil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/youtube-dl/test/test_utils.py", line 1159, in test_dfxp2srt
+    self.assertEqual(dfxp2srt(dfxp_data_non_utf8), srt_data)
+  File "/work/youtube-dl/youtube_dl/utils.py", line 2587, in dfxp2srt
+    dfxp_data = dfxp_data.decode('utf-8')
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)
+@@FAIL
+

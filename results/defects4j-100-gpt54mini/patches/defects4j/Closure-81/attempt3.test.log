@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/parsing/IRFactory.java:294
+error: src/com/google/javascript/jscomp/parsing/IRFactory.java: patch does not apply

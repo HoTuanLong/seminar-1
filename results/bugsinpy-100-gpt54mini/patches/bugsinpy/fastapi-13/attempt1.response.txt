@@ -1,0 +1,32 @@
+```diff
+--- a/fastapi/routing.py
++++ b/fastapi/routing.py
+@@ -1,6 +1,7 @@
+ import asyncio
+ import inspect
+ import logging
++from copy import deepcopy
+ from typing import Any, Callable, Dict, List, Optional, Type, Union
+ 
+ from fastapi import params
+@@ -214,7 +215,7 @@
+         for route in router.routes:
+             if isinstance(route, APIRoute):
+                 if responses is None:
+-                    responses = {}
+-                responses = {**responses, **route.responses}
++                    responses = {}
++                route_responses = {**responses, **deepcopy(route.responses)}
+                 self.add_api_route(
+                     prefix + route.path,
+                     route.endpoint,
+@@ -224,7 +225,7 @@
+                     summary=route.summary,
+                     description=route.description,
+                     response_description=route.response_description,
+-                    responses=responses,
++                    responses=route_responses,
+                     deprecated=route.deprecated,
+                     methods=route.methods,
+                     operation_id=route.operation_id,
+```

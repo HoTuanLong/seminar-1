@@ -1,0 +1,98 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java b/src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
+index 8f7f4d1..f2f7f8a 100644
+--- a/src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
++++ b/src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
+@@ -1,6 +1,7 @@
+ /*
+  * Licensed to the Apache Software Foundation (ASF) under one
+  * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information regarding
+  * this work for additional information regarding copyright ownership.
+  * The ASF licenses this file
+  * to you under the Apache License, Version 2.0 (the
+@@ -58,7 +59,7 @@ public class ArArchiveInputStream extends ArchiveInputStream {
+         if (offset == 0) {
+             final byte[] expected = ArArchiveEntry.HEADER.getBytes();
+             final byte[] realized = new byte[expected.length]; 
+-            final int read = read(realized);
++            final int read = readFully(realized);
+             if (read != expected.length) {
+                 throw new IOException("failed to read header");
+             }
+@@ -74,7 +75,7 @@ public class ArArchiveInputStream extends ArchiveInputStream {
+         }
+ 
+         if (offset % 2 != 0) {
+-            read();
++            readFully();
+         }
+         final byte[] name = new byte[16];
+         final byte[] lastmodified = new byte[12];
+@@ -84,13 +85,13 @@ public class ArArchiveInputStream extends ArchiveInputStream {
+         final byte[] length = new byte[10];
+ 
+         read(name);
+-        read(lastmodified);
+-        read(userid);
+-        read(groupid);
+-        read(filemode);
+-        read(length);
++        readFully(lastmodified);
++        readFully(userid);
++        readFully(groupid);
++        readFully(filemode);
++        readFully(length);
+ 
+         {
+             final byte[] expected = ArArchiveEntry.TRAILER.getBytes();
+             final byte[] realized = new byte[expected.length]; 
+-            final int read = read(realized);
++            final int read = readFully(realized);
+             if (read != expected.length) {
+                 throw new IOException("failed to read entry header");
+             }
+@@ -126,15 +127,34 @@ public class ArArchiveInputStream extends ArchiveInputStream {
+     }
+ 
+     public int read() throws IOException {
+         final int ret = input.read();
+-        offset += (ret > 0 ? 1 : 0);
++        offset += (ret >= 0 ? 1 : 0);
+         return ret;
+     }
+@@ -145,9 +165,28 @@ public class ArArchiveInputStream extends ArchiveInputStream {
+     }
+ 
+     public int read(byte[] b, final int off, final int len) throws IOException {
+-        int toRead = len;
+-        final int ret = this.input.read(b, off, toRead);
+-        offset += (ret > 0 ? ret : 0);
++        final int ret = this.input.read(b, off, len);
++        offset += (ret > 0 ? ret : 0);
+         return ret;
+     }
++
++    private int readFully(final byte[] b) throws IOException {
++        return readFully(b, 0, b.length);
++    }
++
++    private int readFully(final byte[] b, final int off, final int len) throws IOException {
++        int count = 0;
++        while (count < len) {
++            final int ret = read(b, off + count, len - count);
++            if (ret == -1) {
++                break;
++            }
++            count += ret;
++        }
++        return count;
++    }
++
++    private int readFully() throws IOException {
++        return read();
++    }
+ 
+     public static boolean matches(byte[] signature, int length) {
+         // 3c21 7261 6863 0a3e
+```

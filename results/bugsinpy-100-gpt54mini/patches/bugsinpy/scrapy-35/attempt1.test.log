@@ -1,0 +1,17 @@
+ Container apr-b05d9b74fd69 Creating 
+ Container apr-b05d9b74fd69 Created 
+@@RUN python -m unittest -q tests.test_crawler.CrawlerRunnerTestCase.test_spidermanager_deprecation
+======================================================================
+FAIL: test_spidermanager_deprecation (tests.test_crawler.CrawlerRunnerTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/scrapy/tests/test_crawler.py", line 101, in test_spidermanager_deprecation
+    self.assertIsInstance(runner.spider_loader, CustomSpiderLoader)
+AssertionError: <scrapy.spiderloader.SpiderLoader object at 0x74f9023f03a0> is not an instance of <class 'tests.test_crawler.CustomSpiderLoader'>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+@@FAIL
+

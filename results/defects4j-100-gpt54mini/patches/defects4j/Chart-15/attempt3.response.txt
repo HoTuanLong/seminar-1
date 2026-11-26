@@ -1,0 +1,25 @@
+```diff
+--- a/source/org/jfree/chart/plot/PiePlot.java
++++ b/source/org/jfree/chart/plot/PiePlot.java
+@@ -1107,11 +1107,11 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
+         g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 
+                 getForegroundAlpha()));
+ 
+-        if (!DatasetUtilities.isEmptyOrNull(this.dataset)) {
++        if (this.dataset != null && !DatasetUtilities.isEmptyOrNull(this.dataset)) {
+             drawPie(g2, area, info);
+         }
+         else {
+-            drawNoDataMessage(g2, area);
++            if (this.dataset != null) {
++                drawNoDataMessage(g2, area);
++            }
+         }
+ 
+         g2.setClip(savedClip);
+         g2.setComposite(originalComposite);
+-
+         drawOutline(g2, area);
+ 
+     }
+```

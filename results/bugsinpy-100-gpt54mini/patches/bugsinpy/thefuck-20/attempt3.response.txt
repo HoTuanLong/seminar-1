@@ -1,0 +1,40 @@
+```diff
+--- a/thefuck/rules/dirty_unzip.py
++++ b/thefuck/rules/dirty_unzip.py
+@@ -1,6 +1,7 @@
+ import os
+ import zipfile
++from shlex import split
+ from thefuck.utils import for_app
+ 
+ 
+@@ -11,15 +12,18 @@
+ 
+ 
+ def _zip_file(command):
+     # unzip works that way:
+     # unzip [-flags] file[.zip] [file(s) ...] [-x file(s) ...]
+     #                ^          ^ files to unzip from the archive
+     #                archive to unzip
+-    for c in command.script.split()[1:]:
++    for c in split(command.script)[1:]:
+         if not c.startswith('-'):
+             if c.endswith('.zip'):
+                 return c
+             else:
+                 return '{}.zip'.format(c)
+@@ -29,10 +33,10 @@
+ def match(command):
+     return ('-d' not in command.script
+             and _is_bad_zip(_zip_file(command)))
+ 
+ 
+ def get_new_command(command):
+-    return '{} -d {}'.format(command.script, _zip_file(command)[:-4])
++    return '{} -d {}'.format(command.script, _zip_file(command)[:-4].replace("'", r"'\''"))
+ 
+ 
+ def side_effect(old_cmd, command):
+     with zipfile.ZipFile(_zip_file(old_cmd), 'r') as archive:
+         for file in archive.namelist():
+```

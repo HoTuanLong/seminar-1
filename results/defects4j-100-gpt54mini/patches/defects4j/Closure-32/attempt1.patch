@@ -1,0 +1,100 @@
+diff --git a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+index 7f4f2f1..f2f8f8d 100644
+--- a/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
++++ b/src/com/google/javascript/jscomp/parsing/JsDocInfoParser.java
+@@ -1,4 +1,4 @@
+-/*
++/*
+  * Copyright 2007 The Closure Compiler Authors.
+  *
+  * Licensed under the Apache License, Version 2.0 (the "License");
+@@ -1000,7 +1000,7 @@ public final class JsDocInfoParser {
+     StringBuilder builder = new StringBuilder();
+     builder.append(line);
+ 
+-    state = State.SEARCHING_ANNOTATION;
++    state = State.SEARCHING_NEWLINE;
+     token = next();
+ 
+     boolean ignoreStar = false;
+@@ -1021,7 +1021,7 @@ public final class JsDocInfoParser {
+           if (ignoreStar) {
+             // Mark the position after the star as the new start of the line.
+           } else {
+-            // The star is part of the comment.
++            // The star is part of the comment.
+             if (builder.length() > 0) {
+               builder.append(' ');
+             }
+@@ -1038,7 +1038,7 @@ public final class JsDocInfoParser {
+           continue;
+ 
+         default:
+-          ignoreStar = false;
++          ignoreStar = false;
+           state = State.SEARCHING_ANNOTATION;
+ 
+               // All tokens must be separated by a space.
+@@ -1058,7 +1058,7 @@ public final class JsDocInfoParser {
+             return new ExtractionInfo(multilineText, token);
+           }
+ 
+-          if (builder.length() > 0) {
++          if (builder.length() > 0) {
+             builder.append(' ');
+           }
+           builder.append(toString(token));
+@@ -1068,7 +1068,7 @@ public final class JsDocInfoParser {
+           if (option != WhitespaceOption.PRESERVE) {
+             line = trimEnd(line);
+           }
+-
++          
+           builder.append(line);
+           token = next();
+       }
+@@ -1088,7 +1088,7 @@ public final class JsDocInfoParser {
+   private ExtractionInfo extractBlockComment(JsDocToken token) {
+     StringBuilder builder = new StringBuilder();
+ 
+-    boolean ignoreStar = true;
++    boolean ignoreStar = true;
+ 
+     do {
+       switch (token) {
+@@ -1100,7 +1100,7 @@ public final class JsDocInfoParser {
+         case STAR:
+           if (!ignoreStar) {
+             if (builder.length() > 0) {
+-              builder.append(' ');
++              builder.append(' ');
+             }
+ 
+             builder.append('*');
+@@ -1110,7 +1110,7 @@ public final class JsDocInfoParser {
+           continue;
+ 
+         case EOL:
+-          ignoreStar = true;
++          ignoreStar = true;
+           builder.append('\n');
+           token = next();
+           continue;
+@@ -1118,7 +1118,7 @@ public final class JsDocInfoParser {
+         default:
+           if (!ignoreStar && builder.length() > 0) {
+             builder.append(' ');
+-          }
++          }
+ 
+           ignoreStar = false;
+ 
+@@ -1126,7 +1126,7 @@ public final class JsDocInfoParser {
+ 
+           String line = stream.getRemainingJSDocLine();
+           line = trimEnd(line);
+-          builder.append(line);
++          builder.append(line);
+           token = next();
+       }
+     } while (true);

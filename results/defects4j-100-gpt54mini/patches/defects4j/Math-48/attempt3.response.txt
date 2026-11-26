@@ -1,0 +1,47 @@
+```diff
+--- a/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
++++ b/src/main/java/org/apache/commons/math/analysis/solvers/BaseSecantSolver.java
+@@ -145,6 +145,13 @@ public abstract class BaseSecantSolver
+             // Update from [x0, x1] to [x0, x].
+             x1 = x;
+             f1 = fx;
++
++            // If the interval has collapsed to a single point, the secant
++            // update can no longer make progress. In this case, stop iterating
++            // and let the convergence checks below select the best admissible
++            // endpoint instead of looping until the evaluation budget is
++            // exhausted.
++            if (x1 == x0) {
++                break;
++            }
+ 
+             // If the function value of the last approximation is too small,
+             // given the function value accuracy, then we can't get closer to
+@@ -157,7 +164,7 @@ public abstract class BaseSecantSolver
+                 case ANY_SIDE:
+                     return x1;
+                 case LEFT_SIDE:
+-                    if (inverted) {
++                    if (!inverted) {
+                         return x1;
+                     }
+                     break;
+@@ -165,7 +172,7 @@ public abstract class BaseSecantSolver
+                     if (!inverted) {
+                         return x1;
+                     }
+-                    break;
++                    break;
+                 case BELOW_SIDE:
+                     if (f1 <= 0) {
+                         return x1;
+@@ -183,7 +190,7 @@ public abstract class BaseSecantSolver
+                 case ANY_SIDE:
+                     return x1;
+                 case LEFT_SIDE:
+-                    return inverted ? x1 : x0;
++                    return inverted ? x0 : x1;
+                 case RIGHT_SIDE:
+                     return inverted ? x0 : x1;
+                 case BELOW_SIDE:
+```

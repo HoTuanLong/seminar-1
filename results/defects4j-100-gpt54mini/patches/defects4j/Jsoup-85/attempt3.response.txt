@@ -1,0 +1,27 @@
+```diff
+--- a/src/main/java/org/jsoup/nodes/Attribute.java
++++ b/src/main/java/org/jsoup/nodes/Attribute.java
+@@ -37,8 +37,8 @@ public class Attribute implements Map.Entry<String, String>, Cloneable  {
+      * @param parent the containing Attributes (this Attribute is not automatically added to said Attributes)
+      * @see #createFromEncoded*/
+     public Attribute(String key, String val, Attributes parent) {
+         Validate.notNull(key);
+-        this.key = key.trim();
+         Validate.notEmpty(key); // trimming could potentially make empty, so validate here
++        this.key = key.trim();
+         this.val = val;
+         this.parent = parent;
+     }
+@@ -61,6 +61,7 @@ public class Attribute implements Map.Entry<String, String>, Cloneable  {
+      * @param key the new key; must not be null
+      */
+     public void setKey(String key) {
+         Validate.notNull(key);
++        Validate.notEmpty(key); // trimming could potentially make empty, so validate here
+         key = key.trim();
+         Validate.notEmpty(key); // trimming could potentially make empty, so validate here
+         if (parent != null) {
+             int i = parent.indexOfKey(this.key);
+             if (i != Attributes.NotFound)
+*** End Patch
+```

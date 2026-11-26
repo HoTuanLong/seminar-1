@@ -1,0 +1,8 @@
+ Container apr-e5a4b46c4093 Creating 
+ Container apr-e5a4b46c4093 Created 
+@@RUN python -m unittest -q tests.test_responsetypes.ResponseTypesTest.test_from_content_disposition
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK
+@@PASS

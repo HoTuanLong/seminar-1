@@ -1,0 +1,24 @@
+ Container apr-eda5a0d50a21 Creating 
+ Container apr-eda5a0d50a21 Created 
+@@RUN python -m unittest -q test.test_utils.TestUtil.test_dfxp2srt
+======================================================================
+ERROR: test_dfxp2srt (test.test_utils.TestUtil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/youtube-dl/test/test_utils.py", line 1159, in test_dfxp2srt
+    self.assertEqual(dfxp2srt(dfxp_data_non_utf8), srt_data)
+  File "/work/youtube-dl/youtube_dl/utils.py", line 2685, in dfxp2srt
+    dfxp = compat_etree_fromstring(dfxp_data.encode('utf-8'))
+  File "/work/youtube-dl/youtube_dl/compat.py", line 2510, in compat_etree_fromstring
+    return etree.XML(text, parser=etree.XMLParser(target=_TreeBuilder()))
+  File "/opt/py/3.7.4/lib/python3.7/xml/etree/ElementTree.py", line 1315, in XML
+    parser.feed(text)
+  File "<string>", line None
+xml.etree.ElementTree.ParseError: encoding specified in XML declaration is incorrect: line 1, column 30
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (errors=1)
+@@FAIL
+

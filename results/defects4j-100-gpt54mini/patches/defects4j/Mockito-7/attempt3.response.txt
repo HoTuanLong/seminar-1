@@ -1,0 +1,43 @@
+```diff
+--- a/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
++++ b/src/org/mockito/internal/util/reflection/GenericMetadataSupport.java
+@@ -398,6 +398,13 @@
+         private Class<?> extractRawTypeOf(Type type) {
++            if (type == null) {
++                /*
++                 * Unresolved type variables can happen when a generic method is invoked
++                 * on a raw type. In that case, fall back to Object so deep stubs can
++                 * continue without failing.
++                 */
++                return Object.class;
++            }
+             if (type instanceof Class) {
+                 return (Class<?>) type;
+             }
+@@ -423,6 +430,10 @@
+         }
+ 
+         private Type extractActualBoundedTypeOf(Type type) {
++            if (type == null) {
++                return Object.class;
++            }
+             if (type instanceof TypeVariable) {
+                 /*
+                 If type is a TypeVariable, then it is needed to gather data elsewhere. Usually TypeVariables are declared
+@@ -430,7 +441,7 @@
+                 */
+                 return extractActualBoundedTypeOf(contextualActualTypeParameters.get(type));
+             }
+-            if (type instanceof BoundedType) {
++            if (type instanceof BoundedType) {
+                 Type actualFirstBound = extractActualBoundedTypeOf(((BoundedType) type).firstBound());
+                 if (!(actualFirstBound instanceof BoundedType)) {
+                     return type; // avoid going one step further, ie avoid : O(TypeVar) -> K(TypeVar) -> Some ParamType
+@@ -438,7 +449,7 @@
+                 return actualFirstBound;
+             }
+             return type; // irrelevant, we don't manage other types as they are not bounded.
+         }
+     }
+*** End Patch
+```

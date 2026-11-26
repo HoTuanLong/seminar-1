@@ -1,0 +1,57 @@
+ Container apr-771e7c1a59a9 Creating 
+ Container apr-771e7c1a59a9 Created 
+@@RUN python -m unittest -q tests.test_downloadermiddleware_httpproxy.TestDefaultHeadersMiddleware.test_proxy_auth
+======================================================================
+ERROR: test_proxy_auth (tests.test_downloadermiddleware_httpproxy.TestDefaultHeadersMiddleware)
+test_proxy_auth
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/scrapy/env/lib/python3.8/site-packages/twisted/internet/defer.py", line 151, in maybeDeferred
+    result = f(*args, **kw)
+  File "/work/scrapy/env/lib/python3.8/site-packages/twisted/internet/utils.py", line 221, in runWithWarningsSuppressed
+    reraise(exc_info[1], exc_info[2])
+  File "/work/scrapy/env/lib/python3.8/site-packages/twisted/python/compat.py", line 464, in reraise
+    raise exception.with_traceback(traceback)
+  File "/work/scrapy/env/lib/python3.8/site-packages/twisted/internet/utils.py", line 217, in runWithWarningsSuppressed
+    result = f(*a, **kw)
+  File "/work/scrapy/tests/test_downloadermiddleware_httpproxy.py", line 53, in test_proxy_auth
+    assert mw.process_request(req, spider) is None
+  File "/work/scrapy/scrapy/downloadermiddlewares/httpproxy.py", line 50, in process_request
+    self._set_proxy(request, scheme)
+  File "/work/scrapy/scrapy/downloadermiddlewares/httpproxy.py", line 56, in _set_proxy
+    request.headers['Proxy-Authorization'] = 'Basic ' + creds
+TypeError: can only concatenate str (not "bytes") to str
+
+----------------------------------------------------------------------
+Ran 1 test in 0.061s
+
+FAILED (errors=1)
+@@FAIL
+@@RUN python -m unittest -q tests.test_downloadermiddleware_httpproxy.TestDefaultHeadersMiddleware.test_proxy_auth_empty_passwd
+======================================================================
+ERROR: test_proxy_auth_empty_passwd (tests.test_downloadermiddleware_httpproxy.TestDefaultHeadersMiddleware)
+test_proxy_auth_empty_passwd
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/scrapy/env/lib/python3.8/site-packages/twisted/internet/defer.py", line 151, in maybeDeferred
+    result = f(*args, **kw)
+  File "/work/scrapy/env/lib/python3.8/site-packages/twisted/internet/utils.py", line 221, in runWithWarningsSuppressed
+    reraise(exc_info[1], exc_info[2])
+  File "/work/scrapy/env/lib/python3.8/site-packages/twisted/python/compat.py", line 464, in reraise
+    raise exception.with_traceback(traceback)
+  File "/work/scrapy/env/lib/python3.8/site-packages/twisted/internet/utils.py", line 217, in runWithWarningsSuppressed
+    result = f(*a, **kw)
+  File "/work/scrapy/tests/test_downloadermiddleware_httpproxy.py", line 61, in test_proxy_auth_empty_passwd
+    assert mw.process_request(req, spider) is None
+  File "/work/scrapy/scrapy/downloadermiddlewares/httpproxy.py", line 50, in process_request
+    self._set_proxy(request, scheme)
+  File "/work/scrapy/scrapy/downloadermiddlewares/httpproxy.py", line 56, in _set_proxy
+    request.headers['Proxy-Authorization'] = 'Basic ' + creds
+TypeError: can only concatenate str (not "bytes") to str
+
+----------------------------------------------------------------------
+Ran 1 test in 0.096s
+
+FAILED (errors=1)
+@@FAIL
+

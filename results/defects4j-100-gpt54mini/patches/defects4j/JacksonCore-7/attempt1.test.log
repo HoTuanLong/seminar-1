@@ -1,0 +1,5 @@
+ Container apr-56b36dbce4c1 Creating 
+ Container apr-56b36dbce4c1 Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

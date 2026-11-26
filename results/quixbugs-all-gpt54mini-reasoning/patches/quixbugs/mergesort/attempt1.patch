@@ -1,0 +1,20 @@
+--- a/python_programs/mergesort.py
++++ b/python_programs/mergesort.py
+@@ -1,7 +1,7 @@
+ 
+ def mergesort(arr):
+     def merge(left, right):
+         result = []
+         i = 0
+         j = 0
+@@ -13,7 +13,7 @@
+         return result
+ 
+-    if len(arr) == 0:
++    if len(arr) <= 1:
+         return arr
+     else:
+         middle = len(arr) // 2
+         left = mergesort(arr[:middle])
+         right = mergesort(arr[middle:])
+         return merge(left, right)

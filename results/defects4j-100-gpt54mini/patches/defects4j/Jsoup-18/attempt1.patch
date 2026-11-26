@@ -1,0 +1,24 @@
+--- a/src/main/java/org/jsoup/parser/CharacterReader.java
++++ b/src/main/java/org/jsoup/parser/CharacterReader.java
+@@ -1,6 +1,7 @@
+ package org.jsoup.parser;
+ 
+ import org.jsoup.helper.Validate;
++import java.util.Arrays;
+ 
+ /**
+  CharacterReader cosumes tokens off a string. To replace the old TokenQueue.
+@@ -53,7 +54,13 @@
+     }
+ 
+     String consumeToEnd() {
+-        String data = input.substring(pos, input.length() - 1);
++        String data = input.substring(pos);
++        // Normalize carriage returns to line feeds to match HTML parsing behavior.
++        // This reader is used on tokenized input where CR should be treated as LF.
++        if (data.indexOf('\r') != -1) {
++            data = data.replace('\r', '\n');
++        }
+         pos = input.length();
+         return data;
+     }

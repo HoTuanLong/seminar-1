@@ -1,0 +1,23 @@
+diff --git a/keras/engine/training_utils.py b/keras/engine/training_utils.py
+--- a/keras/engine/training_utils.py
++++ b/keras/engine/training_utils.py
+@@ -1,6 +1,6 @@
+ """Training-related utilities.
+ """
+-from __future__ import absolute_import
++from __future__ import absolute_import
+ from __future__ import division
+ from __future__ import print_function
+ 
+@@ -258,7 +258,10 @@ def weighted_masked_objective(fn):
+             #  the loss per batch should be proportional
+             #  to the number of unmasked samples.
+             score_array /= K.mean(mask)
++            score_array = K.switch(K.equal(K.mean(mask), 0),
++                                    K.zeros_like(score_array),
++                                    score_array)
+ 
+         # apply sample weighting
+         if weights is not None:
+             # reduce score_array to same ndim as weight array
+             ndim = K.ndim(score_array)

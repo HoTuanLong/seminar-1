@@ -1,0 +1,17 @@
+--- a/src/com/google/javascript/rhino/jstype/UnionType.java
++++ b/src/com/google/javascript/rhino/jstype/UnionType.java
+@@ -286,11 +286,11 @@ public class UnionType extends JSType {
+     boolean changed = false;
+     ImmutableSet.Builder<JSType> resolvedTypes = ImmutableSet.builder();
+     for (JSType alternate : alternates) {
+       JSType newAlternate = alternate.resolve(t, scope);
+       changed |= (alternate != newAlternate);
+-      resolvedTypes.add(alternate);
++      resolvedTypes.add(newAlternate);
+     }
+     if (changed) {
+       alternates = resolvedTypes.build();
+     }
+     return this;
+   }
+ }

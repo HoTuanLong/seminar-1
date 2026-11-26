@@ -1,0 +1,24 @@
+--- a/src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java
+@@ -79,6 +79,10 @@ public class DOMNodePointer extends NodePointer {
+             if (node.getNodeType() != Node.ELEMENT_NODE) {
+                 return false;
+             }
++            String nodeNamespaceURI = DOMNodePointer.getNamespaceURI(node);
++            if (nodeNamespaceURI == null) {
++                nodeNamespaceURI = "";
++            }
+ 
+             NodeNameTest nodeNameTest = (NodeNameTest) test;
+             QName testName = nodeNameTest.getNodeName();
+@@ -89,8 +93,8 @@ public class DOMNodePointer extends NodePointer {
+             if (wildcard
+                 || testName.getName()
+                         .equals(DOMNodePointer.getLocalName(node))) {
+-                String nodeNS = DOMNodePointer.getNamespaceURI(node);
+-                return equalStrings(namespaceURI, nodeNS);
++                String testNamespaceURI = namespaceURI == null ? "" : namespaceURI;
++                return equalStrings(testNamespaceURI, nodeNamespaceURI);
+             }
+             return false;
+         }

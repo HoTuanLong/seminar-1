@@ -1,0 +1,52 @@
+```diff
+--- a/src/main/java/org/jsoup/nodes/Document.java
++++ b/src/main/java/org/jsoup/nodes/Document.java
+@@ -84,6 +84,7 @@
+         if (body() == null)
+             htmlEl.appendElement("body");
+ 
++        normaliseStructure(htmlEl);
+         // pull text nodes out of root, html, and head els, and push into body. non-text nodes are already taken care
+         // of. do in inverse order to maintain text order.
+         normaliseTextNodes(head());
+@@ -94,6 +95,43 @@
+         return this;
+     }
+ 
++    // merge multiple <head> or <body> contents into one, delete the remainder, and ensure they are owned by <html>
++    private void normaliseStructure(Element htmlEl) {
++        Element head = head();
++        Element body = body();
++        if (head == null || body == null)
++            return;
++
++        List<Node> htmlChildren = new ArrayList<Node>(htmlEl.childNodes);
++        for (Node child : htmlChildren) {
++            if (!(child instanceof Element))
++                continue;
++
++            Element el = (Element) child;
++            String name = el.nodeName();
++            if (name.equals("head") && el != head) {
++                moveChildren(el, head);
++                el.remove();
++            } else if (name.equals("body") && el != body) {
++                moveChildren(el, body);
++                el.remove();
++            }
++        }
++    }
++
++    private void moveChildren(Element source, Element dest) {
++        List<Node> children = new ArrayList<Node>(source.childNodes);
++        for (Node child : children) {
++            child.remove();
++            dest.appendChild(child);
++        }
++    }
++
+     // does not recurse.
+     private void normaliseTextNodes(Element element) {
+         List<Node> toMove = new ArrayList<Node>();
+*** End Patch
+```

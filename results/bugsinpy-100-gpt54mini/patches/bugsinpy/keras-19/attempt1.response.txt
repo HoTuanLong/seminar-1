@@ -1,0 +1,42 @@
+```diff
+diff --git a/keras/backend/cntk_backend.py b/keras/backend/cntk_backend.py
+index 8f4f2f1..f2f7f4d 100644
+--- a/keras/backend/cntk_backend.py
++++ b/keras/backend/cntk_backend.py
+@@ -1000,7 +1000,7 @@ class ConvertToBatch(C.ops.functions.UserFunction):
+ 
+     def infer_outputs(self):
+         batch_axis = C.Axis.default_batch_axis()
+         return [
+             C.output_variable(
+-                self.inputs[0].shape[1:],
++                self.inputs[0].shape,
+                 self.inputs[0].dtype,
+                 [batch_axis])]
+ 
+diff --git a/keras/layers/recurrent.py b/keras/layers/recurrent.py
+index 7f8f0f8..f0f4f2a 100644
+--- a/keras/layers/recurrent.py
++++ b/keras/layers/recurrent.py
+@@ -1040,7 +1040,7 @@ class RNN(Layer):
+         if self.unroll and timesteps in [None, 1]:
+             raise ValueError('Cannot unroll a RNN if the '
+                              'time dimension is undefined or equal to 1. \n'
+@@ -1060,7 +1060,7 @@ class RNN(Layer):
+         if constants:
+             if not has_arg(self.cell.call, 'constants'):
+                 raise ValueError('RNN cell does not support constants')
+ 
+             def step(inputs, states):
+-                constants = states[-self._num_constants:]
+-                states = states[:-self._num_constants]
+-                return self.cell.call(inputs, states, constants=constants,
++                step_constants = states[-self._num_constants:]
++                step_states = states[:-self._num_constants]
++                return self.cell.call(inputs, step_states, constants=step_constants,
+                                       **kwargs)
+         else:
+             def step(inputs, states):
+                 return self.cell.call(inputs, states, **kwargs)
+*** End Patch
+```

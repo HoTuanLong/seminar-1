@@ -1,0 +1,25 @@
+--- a/gson/src/main/java/com/google/gson/TypeInfoFactory.java
++++ b/gson/src/main/java/com/google/gson/TypeInfoFactory.java
+@@ -57,6 +57,10 @@ final class TypeInfoFactory {
+ 
+   private static Type getActualType(
+       Type typeToEvaluate, Type parentType, Class<?> rawParentClass) {
++    if (typeToEvaluate instanceof TypeVariable<?> && parentType instanceof Class<?>) {
++      // The field is declared with a type variable, but the containing type is raw.
++      return Object.class;
++    }
+     if (typeToEvaluate instanceof Class<?>) {
+       return typeToEvaluate;
+     } else if (typeToEvaluate instanceof ParameterizedType) {
+@@ -82,7 +86,7 @@ final class TypeInfoFactory {
+         // For example, class Foo<A> { A a; }
+         // new Foo<Integer>(); defines the actual type of A to be Integer.
+         // So, to find the type of the field a, we will have to look at the class'
+         // actual type arguments.
+         TypeVariable<?> fieldTypeVariable = (TypeVariable<?>) typeToEvaluate;
+-        TypeVariable<?>[] classTypeVariables = rawParentClass.getTypeParameters();
++        TypeVariable<?>[] classTypeVariables = rawParentClass.getTypeParameters();
+         ParameterizedType objParameterizedType = (ParameterizedType) parentType;
+         int indexOfActualTypeArgument = getIndex(classTypeVariables, fieldTypeVariable);
+         Type[] actualTypeArguments = objParameterizedType.getActualTypeArguments();
+         return actualTypeArguments[indexOfActualTypeArgument];

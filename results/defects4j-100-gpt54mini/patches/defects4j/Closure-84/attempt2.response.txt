@@ -1,0 +1,17 @@
+```diff
+--- a/src/com/google/javascript/jscomp/parsing/IRFactory.java
++++ b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@ -387,10 +387,11 @@ public class IRFactory {
+     Node processArrayLiteral(ArrayLiteral literalNode) {
+       if (literalNode.isDestructuring()) {
+         reportDestructuringAssign(literalNode);
++        return newNode(Token.EMPTY);
+       }
+ 
+       Node node = newNode(Token.ARRAYLIT);
+-      int skipCount = 0;
++      int skipCount = 0;
+       for (AstNode child : literalNode.getElements()) {
+         Node c = transform(child);
+         if (c.getType() == Token.EMPTY) {
+```

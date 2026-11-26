@@ -1,0 +1,42 @@
+```diff
+--- a/fastapi/dependencies/utils.py
++++ b/fastapi/dependencies/utils.py
+@@ -1,6 +1,7 @@
+ import asyncio
+ import inspect
+ from copy import deepcopy
++from typing import get_args, get_origin
+ from typing import (
+     Any,
+     Callable,
+@@ -286,6 +287,18 @@
+ def get_schema_compatible_field(*, field: Field) -> Field:
+     out_field = field
+     if lenient_issubclass(field.type_, UploadFile):
+@@ -303,6 +316,24 @@
+             schema=field.schema,
+         )
++    elif field.shape in sequence_shapes and field.sub_fields:
++        sub_field = field.sub_fields[0]
++        sub_type = sub_field.type_
++        origin = get_origin(sub_type)
++        if origin is Union:
++            args = [arg for arg in get_args(sub_type) if arg is not type(None)]
++            if len(args) == 1:
++                sub_type = args[0]
++        if lenient_issubclass(sub_type, UploadFile):
++            use_type: type = List[bytes]
++            out_field = Field(
++                name=field.name,
++                type_=use_type,
++                class_validators=field.class_validators,
++                model_config=field.model_config,
++                default=field.default,
++                required=field.required,
++                alias=field.alias,
++                schema=field.schema,
++            )
+     return out_field
+ 
+ 
+```

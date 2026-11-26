@@ -1,0 +1,21 @@
+ Container apr-f1eddc09fdf1 Creating 
+ Container apr-f1eddc09fdf1 Created 
+@@RUN python -m unittest -q tests.test_http_request.FormRequestTest.test_spaces_in_action
+======================================================================
+FAIL: test_spaces_in_action (tests.test_http_request.FormRequestTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/scrapy/tests/test_http_request.py", line 1007, in test_spaces_in_action
+    self.assertEqual(req.url, 'http://example.com/path')
+AssertionError: 'http://example.com/%20path' != 'http://example.com/path'
+- http://example.com/%20path
+?                    ---
++ http://example.com/path
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+@@FAIL
+

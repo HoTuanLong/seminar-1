@@ -1,0 +1,53 @@
+```diff
+diff --git a/pandas/io/common.py b/pandas/io/common.py
+--- a/pandas/io/common.py
++++ b/pandas/io/common.py
+@@ -1,6 +1,7 @@
+ """Common IO api utilities"""
+ 
+ import bz2
++from codecs import getreader
+ from collections import abc
+ import gzip
+ from io import BufferedIOBase, BytesIO
+@@ -314,6 +315,13 @@ def get_handle(
+         handles.append(f)
+ 
+     # Convert BytesIO or file objects passed with an encoding
++    if encoding and not is_text and not compression and isinstance(f, BufferedIOBase):
++        # Binary file handles should be decoded when an encoding is supplied.
++        # This is needed for parsers that may receive binary buffers directly.
++        f = getreader(encoding)(f)
++        if not isinstance(f, BufferedIOBase):
++            handles.append(f)
++
+     if is_text and (compression or isinstance(f, need_text_wrapping)):
+         from io import TextIOWrapper
+ 
+diff --git a/pandas/io/parsers.py b/pandas/io/parsers.py
+--- a/pandas/io/parsers.py
++++ b/pandas/io/parsers.py
+@@ -1,6 +1,7 @@
+ """
+ Module contains tools for processing files into DataFrames or other objects
+ """
+ 
++from codecs import getreader
+ from collections import abc, defaultdict
+ import csv
+ import datetime
+@@ -2368,6 +2369,13 @@ class PythonParser(ParserBase):
+         self.comment = kwds["comment"]
+         self._comment_lines = []
+ 
++        if self.encoding and isinstance(f, BufferedIOBase):
++            # Binary buffers need to be decoded before being consumed by the
++            # csv module. This mirrors the behavior of text-mode file handles.
++            f = getreader(self.encoding)(f)
++            if hasattr(f, "close"):
++                self.handles.append(f)
++
+         f, handles = get_handle(
+             f,
+             "r",
+```

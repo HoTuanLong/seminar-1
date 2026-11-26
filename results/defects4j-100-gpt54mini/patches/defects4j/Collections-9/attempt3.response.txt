@@ -1,0 +1,38 @@
+```diff
+--- a/src/java/org/apache/commons/collections/ExtendedProperties.java
++++ b/src/java/org/apache/commons/collections/ExtendedProperties.java
+@@ -286,11 +286,18 @@ public class ExtendedProperties extends Hashtable {
+     private static String unescape(String s) {
+         StringBuffer buf = new StringBuffer(s);
+         for (int i = 0; i < buf.length() - 1; i++) {
+             char c1 = buf.charAt(i);
+             char c2 = buf.charAt(i + 1);
+-            if (c1 == '\\' && c2 == '\\') {
++            if (c1 == '\\' && c2 == '\\') {
+                 buf.deleteCharAt(i);
++            } else if (c1 == '\\' && c2 == ',') {
++                /*
++                 * Preserve escaped commas when the token is not being split
++                 * by the tokenizer (for example, values containing backslashes
++                 * such as UNC paths). Only remove the escape when it is
++                 * actually used to escape a comma.
++                 */
++                buf.deleteCharAt(i);
+             }
+         }
+         return buf.toString();
+     }
+@@ -447,11 +454,11 @@ public class ExtendedProperties extends Hashtable {
+                     if (str.indexOf(PropertiesTokenizer.DELIMITER) > 0) {
+                         // token contains commas, so must be split apart then added
+                         PropertiesTokenizer tokenizer = new PropertiesTokenizer(str);
+                         while (tokenizer.hasMoreTokens()) {
+                             String token = tokenizer.nextToken();
+-                            addPropertyInternal(key, unescape(token));
++                            addPropertyInternal(key, unescape(token));
+                         }
+                     } else {
+                         // token contains no commas, so can be simply added
+                         addPropertyInternal(key, unescape(str));
+                     }
+```

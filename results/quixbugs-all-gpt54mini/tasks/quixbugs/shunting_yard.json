@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "quixbugs",
+  "task_id": "shunting_yard",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 6,
+  "tests_failed": 0,
+  "duration_seconds": 3.11,
+  "input_tokens": 1074,
+  "output_tokens": 196,
+  "patch_path": "patches/quixbugs/shunting_yard/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "quixbugs",
+  "task_id": "shunting_yard",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "VERIFIED",
+  "correctness_checked": true,
+  "tests_passed": 6,
+  "tests_failed": 0,
+  "duration_seconds": 3.11,
+  "input_tokens": 1074,
+  "output_tokens": 196,
+  "patch_path": "patches/quixbugs/shunting_yard/attempt1.patch",
+  "reason": ""
+ }
+]

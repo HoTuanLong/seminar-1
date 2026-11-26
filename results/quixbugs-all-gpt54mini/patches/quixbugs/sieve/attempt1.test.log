@@ -1,0 +1,39 @@
+time="2026-11-24T14:42:19+07:00" level=warning msg="Found orphan containers (apr-f6a08734678f) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container apr-9eb6f0b0da92 Creating 
+ Container apr-9eb6f0b0da92 Created 
+..FFFF                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_sieve[input_data2-expected2] _______________________
+python_testcases/test_sieve.py:15: in test_sieve
+    assert sieve(*input_data) == expected
+E   assert [2, 3, 4] == [2, 3]
+E     
+E     Left contains one more item: 4
+E     Use -v to get more diff
+______________________ test_sieve[input_data3-expected3] _______________________
+python_testcases/test_sieve.py:15: in test_sieve
+    assert sieve(*input_data) == expected
+E   assert [2, 3, 4, 5, 6, 7] == [2, 3, 5, 7]
+E     
+E     At index 2 diff: 4 != 5
+E     Left contains 2 more items, first extra item: 6
+E     Use -v to get more diff
+______________________ test_sieve[input_data4-expected4] _______________________
+python_testcases/test_sieve.py:15: in test_sieve
+    assert sieve(*input_data) == expected
+E   assert [2, 3, 4, 5, 6, 7, ...] == [2, 3, 5, 7, 11, 13, ...]
+E     
+E     At index 2 diff: 4 != 5
+E     Left contains 11 more items, first extra item: 10
+E     Use -v to get more diff
+______________________ test_sieve[input_data5-expected5] _______________________
+python_testcases/test_sieve.py:15: in test_sieve
+    assert sieve(*input_data) == expected
+E   assert [2, 3, 4, 5, 6, 7, ...] == [2, 3, 5, 7, 11, 13, ...]
+E     
+E     At index 2 diff: 4 != 5
+E     Left contains 34 more items, first extra item: 17
+E     Use -v to get more diff
+--------------------- generated xml file: /work/.junit.xml ---------------------
+4 failed, 2 passed in 0.03s
+

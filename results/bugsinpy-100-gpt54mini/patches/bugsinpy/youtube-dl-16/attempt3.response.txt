@@ -1,0 +1,23 @@
+```diff
+diff --git a/youtube_dl/utils.py b/youtube_dl/utils.py
+--- a/youtube_dl/utils.py
++++ b/youtube_dl/utils.py
+@@ -2668,6 +2668,11 @@ def dfxp2srt(dfxp_data):
+         ('http://www.w3.org/ns/ttml#styling', [
+             'http://www.w3.org/ns/ttml#style',
+         ]),
+     )
++
++    if isinstance(dfxp_data, bytes):
++        for encoding in ('utf-8', 'utf-16', 'utf-16-le', 'utf-16-be', 'latin-1'):
++            try:
++                dfxp_data = dfxp_data.decode(encoding)
++                break
++            except UnicodeDecodeError:
++                pass
+ 
+     SUPPORTED_STYLING = [
+         'color',
+         'fontFamily',
+         'fontSize',
+```

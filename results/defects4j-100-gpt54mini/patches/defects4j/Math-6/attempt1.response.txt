@@ -1,0 +1,107 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/math3/optim/BaseOptimizer.java b/src/main/java/org/apache/commons/math3/optim/BaseOptimizer.java
+index 7f4f2f1..f2f8f4d 100644
+--- a/src/main/java/org/apache/commons/math3/optim/BaseOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/BaseOptimizer.java
+@@ -109,10 +109,10 @@ public abstract class BaseOptimizer<PAIR> {
+         throws TooManyEvaluationsException,
+                TooManyIterationsException {
+         // Parse options.
+-        parseOptimizationData(optData);
+-
+         // Reset counters.
+         evaluations.resetCount();
+         iterations.resetCount();
++        parseOptimizationData(optData);
++
+         // Perform optimization.
+         return doOptimize();
+     }
+diff --git a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
+index 8f0f0f1..f0d8d8a 100644
+--- a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/gradient/NonLinearConjugateGradientOptimizer.java
+@@ -171,7 +171,7 @@ public class NonLinearConjugateGradientOptimizer
+         double delta = 0;
+         for (int i = 0; i < n; ++i) {
+             delta += r[i] * searchDirection[i];
+-        }
++        }        
+ 
+         PointValuePair current = null;
+         int iter = 0;
+@@ -183,7 +183,7 @@ public class NonLinearConjugateGradientOptimizer
+             final double objective = computeObjectiveValue(point);
+             PointValuePair previous = current;
+             current = new PointValuePair(point, objective);
+-            if (previous != null) {
++            if (previous != null && checker != null) {
+                 if (checker.converged(iter, previous, current)) {
+                     // We have found an optimum.
+                     return current;
+diff --git a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java
+index 2f0f0f1..3f0f0f2 100644
+--- a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/CMAESOptimizer.java
+@@ -286,7 +286,7 @@ public class CMAESOptimizer
+             if (bestValue > bestFitness) {
+                 bestValue = bestFitness;
+                 lastResult = optimum;
+-                optimum = new PointValuePair(fitfun.repair(bestArx.getColumn(0)),
++                optimum = new PointValuePair(bestArx.getColumn(0),
+                                              isMinimize ? bestFitness : -bestFitness);
+                 if (getConvergenceChecker() != null &&
+                     lastResult != null) {
+diff --git a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/PowellOptimizer.java b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/PowellOptimizer.java
+index 4f0f0f1..5f0f0f2 100644
+--- a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/PowellOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/PowellOptimizer.java
+@@ -145,7 +145,7 @@ public class PowellOptimizer
+             final PointValuePair previous = new PointValuePair(x1, fX);
+             final PointValuePair current = new PointValuePair(x, fVal);
+             if (!stop) { // User-defined stopping criteria.
+-                if (checker != null) {
++                if (checker != null && previous != null) {
+                     stop = checker.converged(iter, previous, current);
+                 }
+             }
+diff --git a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/SimplexOptimizer.java b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/SimplexOptimizer.java
+index 6f0f0f1..7f0f0f2 100644
+--- a/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/SimplexOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/nonlinear/scalar/noderiv/SimplexOptimizer.java
+@@ -118,7 +118,7 @@ public class SimplexOptimizer extends MultivariateOptimizer {
+                 }
+             }
+ 
+-            // We still need to search.
++            // We still need to search.            
+             previous = simplex.getPoints();
+             simplex.iterate(evalFunc, comparator);
+ 
+diff --git a/src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/GaussNewtonOptimizer.java b/src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/GaussNewtonOptimizer.java
+index 1f0f0f1..2f0f0f2 100644
+--- a/src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/GaussNewtonOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/GaussNewtonOptimizer.java
+@@ -92,7 +92,7 @@ public class GaussNewtonOptimizer extends AbstractLeastSquaresOptimizer {
+             final double[] currentResiduals = computeResiduals(currentObjective);
+             final RealMatrix weightedJacobian = computeWeightedJacobian(currentPoint);
+             current = new PointVectorValuePair(currentPoint, currentObjective);
+-
++            
+             // build the linear problem
+             final double[]   b = new double[nC];
+             final double[][] a = new double[nC][nC];
+diff --git a/src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/LevenbergMarquardtOptimizer.java b/src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/LevenbergMarquardtOptimizer.java
+index 3f0f0f1..4f0f0f2 100644
+--- a/src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/LevenbergMarquardtOptimizer.java
++++ b/src/main/java/org/apache/commons/math3/optim/nonlinear/vector/jacobian/LevenbergMarquardtOptimizer.java
+@@ -236,7 +236,7 @@ public class LevenbergMarquardtOptimizer
+             // QR decomposition of the jacobian matrix
+             qrDecomposition(computeWeightedJacobian(currentPoint));
+ 
+-            weightedResidual = weightMatrixSqrt.operate(currentResiduals);
++            weightedResidual = weightMatrixSqrt.operate(currentResiduals);            
+             for (int i = 0; i < nR; i++) {
+                 qtf[i] = weightedResidual[i];
+             }
+```

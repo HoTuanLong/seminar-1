@@ -1,0 +1,26 @@
+--- a/youtube_dl/extractor/facebook.py
++++ b/youtube_dl/extractor/facebook.py
+@@ -13,10 +13,10 @@
+ class FacebookIE(InfoExtractor):
+     _VALID_URL = r'''(?x)
+         https?://(?:\w+\.)?facebook\.com/
+-        (?:[^#?]*\#!/)?
+-        (?:video/video\.php|photo\.php|video/embed)\?(?:.*?)
+-        (?:v|video_id)=(?P<id>[0-9]+)
+-        (?:.*)'''
++        (?:[^#?]*\#!/)?(?:[^#?]*?)?
++        (?:video/video\.php|photo\.php|video/embed)\?(?:.*?)
++        (?:v|video_id)=(?P<id>[0-9]+)(?:.*)
++        |(?:[^#?]*\#!/)?photo\.php\?(?:.*?)(?:v|video_id)=(?P<id2>[0-9]+)(?:.*)'''
+     _LOGIN_URL = 'https://www.facebook.com/login.php?next=http%3A%2F%2Ffacebook.com%2Fhome.php&login_attempt=1'
+     _CHECKPOINT_URL = 'https://www.facebook.com/checkpoint/?next=http%3A%2F%2Ffacebook.com%2Fhome.php&_fb_noscript=1'
+     _NETRC_MACHINE = 'facebook'
+@@ -67,7 +67,7 @@
+ 
+     def _real_extract(self, url):
+         mobj = re.match(self._VALID_URL, url)
+-        video_id = mobj.group('id')
++        video_id = mobj.group('id') or mobj.group('id2')
+ 
+         url = 'https://www.facebook.com/video/video.php?v=%s' % video_id
+         webpage = self._download_webpage(url, video_id)

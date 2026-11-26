@@ -1,0 +1,5 @@
+ Container apr-193268deb45a Creating 
+ Container apr-193268deb45a Created 
+Running ant (compile.tests)................................................ OK
+Running ant (run.dev.tests)................................................ OK
+Failing tests: 0

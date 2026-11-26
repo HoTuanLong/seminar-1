@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/Compiler.java:1118
+error: src/com/google/javascript/jscomp/Compiler.java: patch does not apply

@@ -1,0 +1,45 @@
+ Container apr-38c34428d709 Creating 
+ Container apr-38c34428d709 Created 
+@@RUN pytest test/units/playbook/test_collectionsearch.py::test_collection_static_warning
+============================= test session starts ==============================
+platform linux -- Python 3.6.9, pytest-3.10.1, py-1.11.0, pluggy-1.0.0
+rootdir: /work/ansible, inifile:
+collected 1 item
+
+test/units/playbook/test_collectionsearch.py F                           [100%]
+
+=================================== FAILURES ===================================
+________________________ test_collection_static_warning ________________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x75bb49a25c50>
+
+    def test_collection_static_warning(capsys):
+        """Test that collection name is not templated.
+    
+        Also, make sure that users see the warning message for the referenced name.
+        """
+    
+        collection_name = 'foo.{{bar}}'
+        cs = CollectionSearch()
+>       assert collection_name in cs._load_collections(None, [collection_name])
+
+test/units/playbook/test_collectionsearch.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <ansible.playbook.collectionsearch.CollectionSearch object at 0x75bb49a282b0>
+attr = None, ds = ['foo.{{bar}}', 'ansible.legacy']
+
+    def _load_collections(self, attr, ds):
+        # this will only be called if someone specified a value; call the shared value
+        _ensure_default_collection(collection_list=ds)
+    
+        if isinstance(ds, list):
+            for collection in ds:
+                if isinstance(collection, string_types) and '{{' in collection and '}}' in collection:
+>                   raise AnsibleParserError('[WARNING]: "collections" is not templatable, but we found: %s' % collection)
+E                   ansible.errors.AnsibleParserError: [WARNING]: "collections" is not templatable, but we found: foo.{{bar}}
+
+build/lib/ansible/playbook/collectionsearch.py:45: AnsibleParserError
+=========================== 1 failed in 1.06 seconds ===========================
+@@FAIL
+

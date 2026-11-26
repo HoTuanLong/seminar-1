@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: src/com/google/javascript/jscomp/Scope.java:1
+error: src/com/google/javascript/jscomp/Scope.java: patch does not apply

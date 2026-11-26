@@ -1,0 +1,25 @@
+```diff
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -3380,7 +3380,7 @@ public class StringUtils {
+         if (!iterator.hasNext()) {
+             return ObjectUtils.toString(first);
+         }
+-
++        
+         // two or more elements
+         StringBuilder buf = new StringBuilder(256); // Java default is 16, probably too small
+         if (first != null) {
+@@ -3388,7 +3388,9 @@ public class StringUtils {
+         }
+ 
+         while (iterator.hasNext()) {
+-            buf.append(separator);
++            if (separator != null) {
++                buf.append(separator);
++            }
+             Object obj = iterator.next();
+             if (obj != null) {
+                 buf.append(obj);
+```

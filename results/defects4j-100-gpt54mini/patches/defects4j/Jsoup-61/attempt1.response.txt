@@ -1,0 +1,47 @@
+```diff
+--- a/src/main/java/org/jsoup/nodes/Element.java
++++ b/src/main/java/org/jsoup/nodes/Element.java
+@@ -548,7 +548,7 @@ public class Element extends Node {
+      */
+     public boolean hasClass(String className) {
+         final String classAttr = attributes.get("class");
+-        final int len = classAttr.length();
++        final int len = classAttr.trim().length();
+         final int wantLen = className.length();
+ 
+         if (len == 0 || len < wantLen) {
+@@ -560,7 +560,7 @@ public class Element extends Node {
+             return className.equalsIgnoreCase(classAttr);
+         }
+ 
+-        // otherwise, scan for whitespace and compare regions (with no string or arraylist allocations)
++        // otherwise, scan for whitespace and compare regions (with no string or arraylist allocations)
+         boolean inClass = false;
+         int start = 0;
+         for (int i = 0; i < len; i++) {
+@@ -568,7 +568,7 @@ public class Element extends Node {
+                 if (inClass) {
+                     // white space ends a class name, compare it with the requested one, ignore case
+                     if (i - start == wantLen && classAttr.regionMatches(true, start, className, 0, wantLen)) {
+                         return true;
+                     }
+                     inClass = false;
+                 }
+             } else {
+                 if (!inClass) {
+                     // we're in a class name : keep the start of the substring
+                     inClass = true;
+                     start = i;
+                 }
+             }
+         }
+ 
+         // check the last entry
+-        if (inClass && len - start == wantLen) {
++        if (inClass && len - start == wantLen) {
+             return classAttr.regionMatches(true, start, className, 0, wantLen);
+         }
+ 
+         return false;
+     }
+```

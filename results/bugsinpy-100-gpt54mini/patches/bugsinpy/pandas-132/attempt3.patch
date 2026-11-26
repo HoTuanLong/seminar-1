@@ -1,0 +1,100 @@
+diff --git a/pandas/core/nanops.py b/pandas/core/nanops.py
+--- a/pandas/core/nanops.py
++++ b/pandas/core/nanops.py
+@@ -1,6 +1,7 @@
+ import functools
+ import itertools
+ import operator
++import warnings
+ from typing import Any, Optional, Tuple, Union
+ 
+ import numpy as np
+@@ -27,6 +28,7 @@
+     is_float_dtype,
+     is_integer,
+     is_integer_dtype,
++    is_timedelta64_dtype,
+     is_numeric_dtype,
+     is_object_dtype,
+     is_scalar,
+@@ -41,6 +43,15 @@
+ _BOTTLENECK_INSTALLED = bn is not None
+ _USE_BOTTLENECK = False
+ 
++_INVALID_TD_REDUCTIONS = {"skew", "kurt", "sem", "prod", "var"}
++
++
++def _maybe_raise_timedelta_reduction(values, name: str) -> None:
++    if name in _INVALID_TD_REDUCTIONS and is_timedelta64_dtype(values):
++        raise TypeError(
++            "reduction operation '{}' not allowed for this dtype".format(name)
++        )
++
+ 
+ def set_use_bottleneck(v=True):
+     # set/unset to use bottleneck
+@@ -406,6 +417,7 @@
+ def nanstd(values, axis=None, skipna=True, ddof=1, mask=None):
+@@ -425,6 +437,7 @@
+     """
++    _maybe_raise_timedelta_reduction(values, "std")
+     result = np.sqrt(nanvar(values, axis=axis, skipna=skipna, ddof=ddof, mask=mask))
+     return _wrap_results(result, values.dtype)
+@@ -434,6 +447,7 @@
+ def nanvar(values, axis=None, skipna=True, ddof=1, mask=None):
+@@ -453,6 +467,7 @@
+     """
++    _maybe_raise_timedelta_reduction(values, "var")
+     values = lib.values_from_object(values)
+     dtype = values.dtype
+     mask = _maybe_get_mask(values, skipna, mask)
+@@ -492,6 +507,7 @@
+ def nansem(values, axis=None, skipna=True, ddof=1, mask=None):
+@@ -511,6 +527,7 @@
+     """
++    _maybe_raise_timedelta_reduction(values, "sem")
+ 
+     # This checks if non-numeric-like data is passed with numeric_only=False
+     # and raises a TypeError otherwise
+@@ -548,6 +565,7 @@
+ def nanskew(values, axis=None, skipna=True, mask=None):
+@@ -566,6 +584,7 @@
+     """
++    _maybe_raise_timedelta_reduction(values, "skew")
+     values = lib.values_from_object(values)
+     mask = _maybe_get_mask(values, skipna, mask)
+     if not is_float_dtype(values.dtype):
+@@ -614,6 +633,7 @@
+ def nankurt(values, axis=None, skipna=True, mask=None):
+@@ -632,6 +652,7 @@
+     """
++    _maybe_raise_timedelta_reduction(values, "kurt")
+     values = lib.values_from_object(values)
+     mask = _maybe_get_mask(values, skipna, mask)
+     if not is_float_dtype(values.dtype):
+@@ -658,6 +679,7 @@
+ def nanprod(values, axis=None, skipna=True, min_count=0, mask=None):
+@@ -676,6 +698,7 @@
+     """
++    _maybe_raise_timedelta_reduction(values, "prod")
+     mask = _maybe_get_mask(values, skipna, mask)
+ 
+     if skipna and mask is not None:
+diff --git a/pandas/core/series.py b/pandas/core/series.py
+--- a/pandas/core/series.py
++++ b/pandas/core/series.py
+@@ -1450,6 +1450,7 @@
+     def _reduce(
+         self, op, name, axis=0, skipna=True, numeric_only=None, filter_type=None, **kwds
+     ):
+@@ -1458,6 +1459,10 @@
+         """
+         delegate = self._values
+ 
++        if name in {"skew", "kurt", "sem", "prod", "var"}:
++            if is_timedelta64_dtype(delegate):
++                raise TypeError("reduction operation '{}' not allowed for this dtype".format(name))
++
+         if axis is not None:
+             self._get_axis_number(axis)
+ 

@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "defects4j",
+  "task_id": "Gson-7",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 3,
+  "duration_seconds": 16.51,
+  "input_tokens": 13993,
+  "output_tokens": 779,
+  "patch_path": "patches/defects4j/Gson-7/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "defects4j",
+  "task_id": "Gson-7",
+  "strategy": "feedback",
+  "attempts": 3,
+  "status": "FAILED",
+  "correctness": "",
+  "correctness_checked": false,
+  "tests_passed": null,
+  "tests_failed": 11,
+  "duration_seconds": 46.17,
+  "input_tokens": 44617,
+  "output_tokens": 1800,
+  "patch_path": "patches/defects4j/Gson-7/attempt3.patch",
+  "reason": ""
+ }
+]

@@ -1,0 +1,28 @@
+--- a/pandas/core/indexes/base.py
++++ b/pandas/core/indexes/base.py
+@@ -4498,7 +4498,13 @@
+         if isinstance(s, (ExtensionArray, Index)) and is_scalar(key):
+             # GH 20882, 21257
+             # Unify Index and ExtensionArray treatment
+-            # First try to convert the key to a location
++            # First try to convert the key to a location.
++            #
++            # Avoid materializing the underlying Series values here, since
++            # boolean indexing can pass an ExtensionArray-backed boolean
++            # Series as `key`. In that case, using `series._values` preserves
++            # the array without forcing a numpy conversion of the data.
++            s = series._values
+             # If that fails, raise a KeyError if an integer
+             # index, otherwise, see if key is an integer, and
+             # try that
+@@ -4508,7 +4514,6 @@
+                 if len(self) > 0 and (self.holds_integer() or self.is_boolean()):
+                     raise
+                 elif is_integer(key):
+-                    return s[key]
++                    return s[key]
+ 
+-        s = com.values_from_object(series)
+         k = com.values_from_object(key)
+ 
+         k = self._convert_scalar_indexer(k, kind="getitem")

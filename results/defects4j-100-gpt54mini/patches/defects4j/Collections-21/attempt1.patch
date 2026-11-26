@@ -1,0 +1,25 @@
+diff --git a/src/main/java/org/apache/commons/collections4/list/SetUniqueList.java b/src/main/java/org/apache/commons/collections4/list/SetUniqueList.java
+index 7f4f2f1..f2f8f2a 100644
+--- a/src/main/java/org/apache/commons/collections4/list/SetUniqueList.java
++++ b/src/main/java/org/apache/commons/collections4/list/SetUniqueList.java
+@@ -1,6 +1,7 @@
+ /*
+  * Licensed to the Apache Software Foundation (ASF) under one or more
+  * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
+  * this work for additional information regarding copyright ownership.
+  * The ASF licenses this file to You under the Apache License, Version 2.0
+  * (the "License"); you may not use this file except in compliance with
+@@ -236,8 +237,8 @@ public class SetUniqueList<E> extends AbstractSerializableListDecorator<E> {
+      */
+     @Override
+     public List<E> subList(final int fromIndex, final int toIndex) {
+-        final List<E> superSubList = super.subList(fromIndex, toIndex);
+-        final Set<E> subSet = createSetBasedOnList(set, superSubList);
+-        return new SetUniqueList<E>(superSubList, subSet);
++        final List<E> superSubList = super.subList(fromIndex, toIndex);
++        final Set<E> subSet = createSetBasedOnList(set, superSubList);
++        return UnmodifiableList.unmodifiableList(new SetUniqueList<E>(superSubList, subSet));
+     }
+ 
+     /**

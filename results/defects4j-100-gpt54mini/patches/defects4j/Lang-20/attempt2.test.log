@@ -1,0 +1,30 @@
+ Container apr-bbd62f94627a Creating 
+ Container apr-bbd62f94627a Created 
+Running ant (compile)...................................................... FAIL
+Executed command:  cd /work/repo && /benchmarks/defects4j/major/bin/ant -f /benchmarks/defects4j/framework/projects/defects4j.build.xml -Dd4j.home=/benchmarks/defects4j -Dd4j.dir.projects=/benchmarks/defects4j/framework/projects -Dbasedir=/work/repo  compile 2>&1
+Buildfile: /benchmarks/defects4j/framework/projects/defects4j.build.xml
+
+init:
+     [echo] -------- commons-lang 3.0 --------
+
+compile:
+    [javac] Compiling 1 source file to /work/repo/target/classes
+    [javac] warning: [options] bootstrap class path not set in conjunction with -source 6
+    [javac] warning: [options] source value 6 is obsolete and will be removed in a future release
+    [javac] warning: [options] target value 1.6 is obsolete and will be removed in a future release
+    [javac] warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+    [javac] /work/repo/src/main/java/org/apache/commons/lang3/StringUtils.java:3431: error: bad operand types for binary operator '!='
+    [javac]             if (separator != null) {
+    [javac]                           ^
+    [javac]   first type:  char
+    [javac]   second type: <null>
+    [javac] 1 error
+    [javac] 4 warnings
+
+BUILD FAILED
+/work/repo/build.xml:63: Compile failed; see the compiler error output for details.
+
+Total time: 2 seconds
+Cannot compile sources! at /benchmarks/defects4j/framework/bin/d4j/d4j-compile line 82.
+Compilation failed in require at /benchmarks/defects4j/framework/bin/defects4j line 195.
+

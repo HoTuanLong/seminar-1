@@ -1,0 +1,15 @@
+--- a/python_programs/powerset.py
++++ b/python_programs/powerset.py
+@@ -1,9 +1,11 @@
+ 
+ def powerset(arr):
+     if arr:
+         first, *rest = arr #python3 just like car and cdr (in this case anyway..)
+         rest_subsets = powerset(rest)
+-        return [[first] + subset for subset in rest_subsets]
++        return rest_subsets + [[first] + subset for subset in rest_subsets]
+     else:
+         return [[]]
+ 
+ 
+ """

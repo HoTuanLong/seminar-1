@@ -1,0 +1,20 @@
+```diff
+--- a/thefuck/rules/dirty_unzip.py
++++ b/thefuck/rules/dirty_unzip.py
+@@ -1,6 +1,7 @@
+ import os
+ import zipfile
++from shlex import quote
+ from thefuck.utils import for_app
+ 
+ 
+@@ -24,7 +25,7 @@
+ 
+ 
+ def get_new_command(command):
+-    return '{} -d {}'.format(command.script, _zip_file(command)[:-4])
++    return '{} -d {}'.format(command.script, quote(_zip_file(command)[:-4]))
+ 
+ 
+ def side_effect(old_cmd, command):
+```

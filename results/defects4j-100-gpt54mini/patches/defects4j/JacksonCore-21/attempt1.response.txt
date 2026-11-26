@@ -1,0 +1,353 @@
+```diff
+--- a/src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java
++++ b/src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java
+@@ -171,7 +171,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 if (t != null) {
+                     _currToken = t;
+                     return t;
+-                }
++                } 
+                 // all done with buffered stuff?
+                 if (ctxt == _headContext) {
+                     _exposedContext = null;
+@@ -180,7 +180,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                         _currToken = t;
+                         return t;
+                     }
+-
++                    
+                     // Almost! Most likely still have the current token;
+                     // with the sole exception of 
+                     /*
+@@ -188,7 +188,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                     if (t != JsonToken.FIELD_NAME) {
+                         _currToken = t;
+                         return t;
+-                    }
++                    } 
+                     */
+                     break;
+                 }
+@@ -197,7 +197,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 _exposedContext = ctxt;
+                 if (ctxt == null) { // should never occur
+                     throw _constructError("Unexpected problem: chain of filtered context broken");
+-                }
++                } 
+             }
+         }
+ 
+@@ -214,7 +214,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 return (_currToken = t);
+             }
+             if (f == null) { // does this occur?
+-                delegate.skipChildren();
++                delegate.skipChildren(); 
+                 break;
+             }
+             // Otherwise still iffy, need to check
+@@ -223,7 +223,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 break;
+             }
+             if (f != TokenFilter.INCLUDE_ALL) {
+-                f = f.filterStartArray();
++                f = f.filterStartArray(); 
+             }
+             _itemFilter = f;
+             if (f == TokenFilter.INCLUDE_ALL) {
+@@ -236,7 +236,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 if (t != null) {
+                     _currToken = t;
+                     return t;
+-                }
++                } 
+             }
+             break;
+ 
+@@ -249,7 +249,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 return (_currToken = t);
+             }
+             if (f == null) { // does this occur?
+-                delegate.skipChildren();
++                delegate.skipChildren(); 
+                 break;
+             }
+             // Otherwise still iffy, need to check
+@@ -258,7 +258,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 break;
+             }
+             if (f != TokenFilter.INCLUDE_ALL) {
+-                f = f.filterStartObject();
++                f = f.filterStartObject(); 
+             }
+             _itemFilter = f;
+             if (f == TokenFilter.INCLUDE_ALL) {
+@@ -267,7 +267,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+             }
+             _headContext = _headContext.createChildObjectContext(f, false);
+             // Also: only need buffering if parent path to be included
+-            if (_includePath) {
++            if (_includePath) { 
+                 t = _nextTokenWithBuffering(_headContext);
+                 if (t != null) {
+                     _currToken = t;
+@@ -281,7 +281,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 boolean returnEnd = _headContext.isStartHandled();
+                 f = _headContext.getFilter();
+                 if ((f != null) && (f != TokenFilter.INCLUDE_ALL)) {
+-                    f.filterFinishArray();
++                    f.filterFinishArray(); 
+                 }
+                 _headContext = _headContext.getParent();
+                 _itemFilter = _headContext.getFilter();
+@@ -296,7 +296,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 final String name = delegate.getCurrentName();
+                 // note: this will also set 'needToHandleName'
+                 f = _headContext.setFieldName(name);
+-                if (f == TokenFilter.INCLUDE_ALL) {
++                if (f == TokenFilter.INCLUDE_ALL) { 
+                     _itemFilter = f;
+                     if (!_includePath) {
+                         // Minor twist here: if parent NOT included, may need to induce output of
+@@ -307,7 +307,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                         }
+                     }
+                     return (_currToken = t);
+-                }
++                } 
+                 if (f == null) {
+                     delegate.nextToken();
+                     delegate.skipChildren();
+@@ -318,7 +318,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                     delegate.skipChildren();
+                     break;
+                 }
+-                _itemFilter = f;
++                _itemFilter = f; 
+                 if (f == TokenFilter.INCLUDE_ALL) {
+                     if (_includePath) {
+                         return (_currToken = t);
+@@ -329,7 +329,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                     if (t != null) {
+                         _currToken = t;
+                         return t;
+-                    }
++                    } 
+                 }
+                 break;
+             }
+@@ -341,7 +341,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 return (_currToken = t);
+             }
+             if (f != null) {
+-                f = _headContext.checkValue(f);
++                f = _headContext.checkValue(f); 
+                 if ((f == TokenFilter.INCLUDE_ALL)
+                         || ((f != null) && f.includeValue(delegate))) {
+                     return (_currToken = t);
+@@ -362,7 +362,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+             if (t == null) { // is this even legal?
+                 _currToken = t;
+                 return t;
+-            }
++            } 
+             TokenFilter f;
+ 
+             switch (t.id()) {
+@@ -375,7 +375,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 }
+                 if (f == null) { // does this occur?
+                     delegate.skipChildren();
+-                    continue main_loop;
++                    continue main_loop; 
+                 }
+                 // Otherwise still iffy, need to check
+                 f = _headContext.checkValue(f);
+@@ -386,7 +386,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 }
+                 if (f != TokenFilter.INCLUDE_ALL) {
+                     f = f.filterStartArray();
+-                }
++                } 
+                 _itemFilter = f;
+                 if (f == TokenFilter.INCLUDE_ALL) {
+                     _headContext = _headContext.createChildArrayContext(f, true);
+@@ -408,7 +408,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 }
+                 if (f != TokenFilter.INCLUDE_ALL) {
+                     f = f.filterStartObject();
+-                }
++                } 
+                 _itemFilter = f;
+                 if (f == TokenFilter.INCLUDE_ALL) {
+                     _headContext = _headContext.createChildObjectContext(f, true);
+@@ -425,7 +425,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                     if ((f != null) && (f != TokenFilter.INCLUDE_ALL)) {
+                         f.filterFinishArray();
+                     }
+-                    _headContext = _headContext.getParent();
++                    _headContext = _headContext.getParent(); 
+                     _itemFilter = _headContext.getFilter();
+                     if (returnEnd) {
+                         return (_currToken = t);
+@@ -438,7 +438,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 final String name = delegate.getCurrentName();
+                 f = _headContext.setFieldName(name);
+                 if (f == TokenFilter.INCLUDE_ALL) {
+-                    _itemFilter = f;
++                    _itemFilter = f; 
+                     return (_currToken = t);
+                 }
+                 if (f == null) { // filter out the value
+@@ -449,7 +449,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 if (f == null) { // filter out the value
+                     delegate.nextToken();
+                     delegate.skipChildren();
+-                    continue main_loop;
++                    continue main_loop; 
+                 }
+                 _itemFilter = f;
+                 if (f == TokenFilter.INCLUDE_ALL) {
+@@ -470,7 +470,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 if (f == TokenFilter.INCLUDE_ALL) {
+                     _headContext = _headContext.createChildArrayContext(f, true);
+                     return (_currToken = t);
+-                }
++                } 
+                 if (f == null) { // does this occur?
+                     delegate.skipChildren();
+                     continue main_loop;
+@@ -481,7 +481,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 }
+                 if (f != TokenFilter.INCLUDE_ALL) {
+                     f = f.filterStartArray();
+-                }
++                } 
+                 _itemFilter = f;
+                 if (f == TokenFilter.INCLUDE_ALL) {
+                     _headContext = _headContext.createChildArrayContext(f, true);
+@@ -503,7 +503,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 }
+                 if (f != TokenFilter.INCLUDE_ALL) {
+                     f = f.filterStartObject();
+-                }
++                } 
+                 _itemFilter = f;
+                 if (f == TokenFilter.INCLUDE_ALL) {
+                     _headContext = _headContext.createChildObjectContext(f, true);
+@@ -520,7 +520,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                     if ((f != null) && (f != TokenFilter.INCLUDE_ALL)) {
+                         f.filterFinishArray();
+                     }
+-                    boolean gotEnd = (_headContext == buffRoot);
++                    boolean gotEnd = (_headContext == buffRoot); 
+                     boolean returnEnd = gotEnd && _headContext.isStartHandled();
+ 
+                     _headContext = _headContext.getParent();
+@@ -541,7 +541,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                     if (f == null) { // filter out the value
+                         delegate.nextToken();
+                         delegate.skipChildren();
+-                        continue main_loop;
++                        continue main_loop; 
+                     }
+                     f = f.includeProperty(name);
+                     if (f == null) { // filter out the value
+@@ -550,7 +550,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                         continue main_loop;
+                     }
+                     _itemFilter = f;
+-                    if (f == TokenFilter.INCLUDE_ALL) {
++                    if (f == TokenFilter.INCLUDE_ALL) { 
+                         return _nextBuffered(buffRoot);
+                     }
+                 }
+@@ -562,7 +562,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+                 if (f == TokenFilter.INCLUDE_ALL) {
+                     return _nextBuffered(buffRoot);
+                 }
+-                if (f != null) {
++                if (f != null) { 
+                     f = _headContext.checkValue(f);
+                     if ((f == TokenFilter.INCLUDE_ALL)
+                             || ((f != null) && f.includeValue(delegate))) {
+@@ -580,7 +580,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+         if (t != null) {
+             return t;
+         }
+-        while (true) {
++        while (true) { 
+             // all done with buffered stuff?
+             if (ctxt == _headContext) {
+                 throw _constructError("Internal error: failed to locate expected buffered tokens");
+@@ -591,7 +591,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+             _exposedContext = ctxt;
+             if (ctxt == null) { // should never occur
+                 throw _constructError("Unexpected problem: chain of filtered context broken");
+-            }
++            } 
+             t = _exposedContext.nextTokenToRead();
+             if (t != null) {
+                 return t;
+@@ -611,7 +611,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+         if ((_currToken != JsonToken.START_OBJECT)
+             && (_currToken != JsonToken.START_ARRAY)) {
+             return this;
+-        }
++        } 
+         int open = 1;
+ 
+         // Since proper matching of start/end markers is handled
+@@ -621,7 +621,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+             if (t == null) { // not ideal but for now, just return
+                 return this;
+             }
+-            if (t.isStructStart()) {
++            if (t.isStructStart()) { 
+                 ++open;
+             } else if (t.isStructEnd()) {
+                 if (--open == 0) {
+@@ -638,7 +638,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+     @Override public String getText() throws IOException { return delegate.getText();  }
+     @Override public boolean hasTextCharacters() { return delegate.hasTextCharacters(); }
+     @Override public char[] getTextCharacters() throws IOException { return delegate.getTextCharacters(); }
+-    @Override public int getTextLength() throws IOException { return delegate.getTextLength(); }
++    @Override public int getTextLength() throws IOException { return delegate.getTextLength(); } 
+     @Override public int getTextOffset() throws IOException { return delegate.getTextOffset(); }
+@@ -655,7 +655,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+     @Override
+     public boolean getBooleanValue() throws IOException { return delegate.getBooleanValue(); }
+     
+-    @Override
++    @Override 
+     public byte getByteValue() throws IOException { return delegate.getByteValue(); }
+ 
+     @Override
+@@ -684,7 +684,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+     @Override public long getValueAsLong(long defaultValue) throws IOException { return delegate.getValueAsLong(defaultValue); }
+     @Override public double getValueAsDouble() throws IOException { return delegate.getValueAsDouble(); }
+     @Override public double getValueAsDouble(double defaultValue) throws IOException { return delegate.getValueAsDouble(defaultValue); }
+-    @Override public boolean getValueAsBoolean() throws IOException { return delegate.getValueAsBoolean(); }
++    @Override public boolean getValueAsBoolean() throws IOException { return delegate.getValueAsBoolean(); } 
+     @Override public boolean getValueAsBoolean(boolean defaultValue) throws IOException { return delegate.getValueAsBoolean(defaultValue); }
+     @Override public String getValueAsString() throws IOException { return delegate.getValueAsString(); }
+     @Override public String getValueAsString(String defaultValue) throws IOException { return delegate.getValueAsString(defaultValue); }
+@@ -699,7 +699,7 @@ public class FilteringParserDelegate extends JsonParserDelegate
+     @Override public byte[] getBinaryValue(Base64Variant b64variant) throws IOException { return delegate.getBinaryValue(b64variant); }
+     @Override public int readBinaryValue(Base64Variant b64variant, OutputStream out) throws IOException { return delegate.readBinaryValue(b64variant, out); }
+     @Override public JsonLocation getTokenLocation() { return delegate.getTokenLocation(); }
+-
++ 
+     /*
+     /**********************************************************
+     /* Internal helper methods
+@@ -710,6 +710,6 @@ public class FilteringParserDelegate extends JsonParserDelegate
+         if (_exposedContext != null) {
+             return _exposedContext;
+         }
+-        return _headContext;
++        return _headContext; 
+     }
+   
+ }
+```

@@ -1,0 +1,30 @@
+--- a/scrapy/mail.py
++++ b/scrapy/mail.py
+@@ -1,6 +1,7 @@
+ """
+ Mail sending helpers
+ 
+ See documentation in docs/topics/email.rst
+ """
+ import logging
++from collections import Iterable
+ 
+ from six.moves import cStringIO as StringIO
+ import six
+@@ -48,13 +49,17 @@
+         msg['From'] = self.mailfrom
+         msg['To'] = COMMASPACE.join(to)
+         msg['Date'] = formatdate(localtime=True)
+         msg['Subject'] = subject
+-        rcpts = to[:]
++        if isinstance(to, six.string_types):
++            to = [to]
++        rcpts = to[:]
+         if cc:
++            if isinstance(cc, six.string_types):
++                cc = [cc]
+             rcpts.extend(cc)
+             msg['Cc'] = COMMASPACE.join(cc)
+ 
+         if charset:
+             msg.set_charset(charset)

@@ -1,0 +1,31 @@
+```diff
+--- a/src/java/org/apache/commons/collections/ExtendedProperties.java
++++ b/src/java/org/apache/commons/collections/ExtendedProperties.java
+@@ -286,15 +286,15 @@ public class ExtendedProperties extends Hashtable {
+     private static String unescape(String s) {
+         StringBuffer buf = new StringBuffer(s);
+         for (int i = 0; i < buf.length() - 1; i++) {
+             char c1 = buf.charAt(i);
+             char c2 = buf.charAt(i + 1);
+-            if (c1 == '\\' && c2 == '\\') {
++            if (c1 == '\\' && (c2 == '\\' || c2 == ',')) {
+                 buf.deleteCharAt(i);
+             }
+         }
+         return buf.toString();
+     }
+@@ -447,11 +447,11 @@ public class ExtendedProperties extends Hashtable {
+                     if (str.indexOf(PropertiesTokenizer.DELIMITER) > 0) {
+                         // token contains commas, so must be split apart then added
+                         PropertiesTokenizer tokenizer = new PropertiesTokenizer(str);
+                         while (tokenizer.hasMoreTokens()) {
+                             String token = tokenizer.nextToken();
+-                            addPropertyInternal(key, unescape(token));
++                            addPropertyInternal(key, unescape(token));
+                         }
+                     } else {
+                         // token contains no commas, so can be simply added
+                         addPropertyInternal(key, unescape(str));
+                     }
+*** End Patch
+```

@@ -1,0 +1,11 @@
+--- a/src/main/java/org/joda/time/Partial.java
++++ b/src/main/java/org/joda/time/Partial.java
+@@ -271,7 +271,7 @@ public final class Partial
+                         } else if (compare == 0) {
+                             DurationField rangeField = fieldType.getRangeDurationType().getField(iChronology);
+                             DurationField loopRangeField = loopType.getRangeDurationType().getField(iChronology);
+-                            if (rangeField.compareTo(loopRangeField) > 0) {
++                            if (rangeField.compareTo(loopRangeField) < 0) {
+                                 break;
+                             }
+                         }

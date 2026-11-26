@@ -1,0 +1,49 @@
+```diff
+diff --git a/pandas/core/ops/array_ops.py b/pandas/core/ops/array_ops.py
+index 8f4f2f1..f2d8f7a 100644
+--- a/pandas/core/ops/array_ops.py
++++ b/pandas/core/ops/array_ops.py
+@@ -267,18 +267,21 @@ def na_logical_op(x: np.ndarray, y, op):
+     try:
+         # For exposition, write:
+         #  yarr = isinstance(y, np.ndarray)
+@@ -273,18 +276,21 @@ def na_logical_op(x: np.ndarray, y, op):
+         #  xint = x.dtype.kind == "i"
+         #  xbool = x.dtype.kind == "b"
+         # Then Cases where this goes through without raising include:
+         #  (xint or xbool) and (yint or bool)
+         result = op(x, y)
+     except TypeError:
+         if isinstance(y, np.ndarray):
+             # bool-bool dtype operations should be OK, should not get here
+             assert not (is_bool_dtype(x.dtype) and is_bool_dtype(y.dtype))
+             x = ensure_object(x)
+             y = ensure_object(y)
+-            result = libops.vec_binop(x, y, op)
++            if x.ndim > 1:
++                result = np.empty(x.size, dtype=object)
++                result[:] = [op(xr, yr) for xr, yr in zip(x.ravel(), y.ravel())]
++            else:
++                result = libops.vec_binop(x, y, op)
+         else:
+             # let null fall thru
+             assert lib.is_scalar(y)
+             if not isna(y):
+                 y = bool(y)
+             try:
+                 result = libops.scalar_binop(x, y, op)
+             except (
+                 TypeError,
+                 ValueError,
+                 AttributeError,
+                 OverflowError,
+                 NotImplementedError,
+             ):
+                 typ = type(y).__name__
+                 raise TypeError(
+                     f"Cannot perform '{op.__name__}' with a dtyped [{x.dtype}] array "
+                     f"and scalar of type [{typ}]"
+                 )
+ 
+     return result
+```

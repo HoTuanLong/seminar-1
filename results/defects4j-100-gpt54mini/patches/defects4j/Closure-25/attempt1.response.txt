@@ -1,0 +1,16 @@
+```diff
+diff --git a/src/com/google/javascript/jscomp/TypeInference.java b/src/com/google/javascript/jscomp/TypeInference.java
+--- a/src/com/google/javascript/jscomp/TypeInference.java
++++ b/src/com/google/javascript/jscomp/TypeInference.java
+@@ -611,7 +611,7 @@ class TypeInference
+           if (var != null && var.isTypeInferred()) {
+             var.setType(oldType == null ?
+                 valueType : oldType.getLeastSupertype(oldType));
+           }
+ 
+           scope.inferQualifiedSlot(name, qKeyName,
+               oldType == null ? getNativeType(UNKNOWN_TYPE) : oldType,
+               valueType);
+         }
+*** End Patch
+```

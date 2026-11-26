@@ -1,0 +1,60 @@
+diff --git a/src/main/java/org/jsoup/parser/TokeniserState.java b/src/main/java/org/jsoup/parser/TokeniserState.java
+--- a/src/main/java/org/jsoup/parser/TokeniserState.java
++++ b/src/main/java/org/jsoup/parser/TokeniserState.java
+@@ -1,6 +1,7 @@
+ package org.jsoup.parser;
+ 
+ import java.util.Arrays;
++import java.util.Locale;
+ 
+ /**
+  * States and transition activations for the Tokeniser.
+@@ -100,7 +101,7 @@ enum TokeniserState {
+                 case '>':
+                     t.emitTagPending();
+                     t.transition(Data);
+-                    break;
++                    return;
+                 case nullChar: // replacement
+                     t.tagPending.appendTagName(replacementStr);
+                     break;
+@@ -109,6 +110,7 @@ enum TokeniserState {
+                     t.eofError(this);
+                     t.transition(Data);
+                 // no default, as covered with above consumeToAny
++                    break;
+             }
+         }
+     },
+@@ -1000,6 +1002,12 @@ enum TokeniserState {
+     private static final char replacementChar = Tokeniser.replacementChar;
+     private static final String replacementStr = String.valueOf(Tokeniser.replacementChar);
+     private static final char eof = CharacterReader.EOF;
++
++    static {
++        Arrays.sort(attributeSingleValueCharsSorted);
++        Arrays.sort(attributeDoubleValueCharsSorted);
++        Arrays.sort(attributeNameCharsSorted);
++        Arrays.sort(attributeValueUnquoted);
++    }
+ 
+     /**
+      * Handles RawtextEndTagName, ScriptDataEndTagName, and ScriptDataEscapedEndTagName. Same body impl, just
+@@ -1008,7 +1016,7 @@ enum TokeniserState {
+         if (r.matchesLetter()) {
+             String name = r.consumeLetterSequence();
+             t.dataBuffer.append(name);
+-            t.emit(name);
++            t.emit(name.toLowerCase(Locale.ENGLISH));
+             return;
+         }
+ 
+@@ -1024,7 +1032,7 @@ enum TokeniserState {
+                 case '>':
+                     t.emitTagPending();
+                     t.transition(Data);
+-                    break;
++                    return;
+                 default:
+                     t.dataBuffer.append(c);
+                     needsExitTransition = true;

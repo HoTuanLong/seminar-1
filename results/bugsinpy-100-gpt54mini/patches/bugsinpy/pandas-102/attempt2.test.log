@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: pandas/core/internals/construction.py:145
+error: pandas/core/internals/construction.py: patch does not apply

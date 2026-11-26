@@ -1,0 +1,14 @@
+--- a/python_programs/gcd.py
++++ b/python_programs/gcd.py
+@@ -1,6 +1,6 @@
+ def gcd(a, b):
+     if b == 0:
+         return a
+     else:
+-        return gcd(a % b, b)
++        return gcd(b, a % b)
+ 
+ 
+ """
+ Input:
+     a: A nonnegative int

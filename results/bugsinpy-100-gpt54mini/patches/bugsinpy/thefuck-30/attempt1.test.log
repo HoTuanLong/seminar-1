@@ -1,0 +1,2 @@
+git apply failed: error: patch failed: thefuck/rules/fix_file.py:31
+error: thefuck/rules/fix_file.py: patch does not apply

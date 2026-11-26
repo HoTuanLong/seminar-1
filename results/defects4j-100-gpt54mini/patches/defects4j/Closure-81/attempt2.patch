@@ -1,0 +1,20 @@
+--- a/src/com/google/javascript/jscomp/parsing/IRFactory.java
++++ b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@ -286,6 +286,15 @@
+     Node processFunctionNode(FunctionNode functionNode) {
+       Name name = functionNode.getFunctionName();
+       Boolean isUnnamedFunction = false;
++      // Unnamed function statements are invalid syntax. Rhino may represent
++      // them as a FUNCTION node in statement position with either a null name
++      // or an empty identifier. Report them as illegal tokens so the parser
++      // surfaces an error instead of silently accepting them.
++      if (functionNode.getParent() instanceof ExpressionStatement &&
++          (name == null || name.getIdentifier().length() == 0)) {
++        processIllegalToken(functionNode);
++        return newNode(Token.EMPTY);
++      }
+       if (name == null) {
+         name = new Name();
+         name.setIdentifier("");
+         isUnnamedFunction = true;
+       }

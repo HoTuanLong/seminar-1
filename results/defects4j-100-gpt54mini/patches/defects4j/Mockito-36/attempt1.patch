@@ -1,0 +1,29 @@
+--- a/src/org/mockito/internal/invocation/Invocation.java
++++ b/src/org/mockito/internal/invocation/Invocation.java
+@@ -43,10 +43,13 @@
+     // expands array varArgs that are given by runtime (1, [a, b]) into true
+     // varArgs (1, a, b);
+     private static Object[] expandVarArgs(final boolean isVarArgs, final Object[] args) {
+-        if (!isVarArgs || args[args.length - 1] != null && !args[args.length - 1].getClass().isArray()) {
+-            return args == null ? new Object[0] : args;
++        if (args == null) {
++            return new Object[0];
+         }
+-
++        if (!isVarArgs || args.length == 0 || args[args.length - 1] != null && !args[args.length - 1].getClass().isArray()) {
++            return args;
++        }
++        
+         final int nonVarArgsCount = args.length - 1;
+         Object[] varArgs;
+         if (args[nonVarArgsCount] == null) {
+@@ -198,6 +201,9 @@
+     }
+ 
+     public Object callRealMethod() throws Throwable {
++        if (realMethod == null) {
++            throw new MockitoException("Cannot call real method on interface");
++        }
+         return realMethod.invoke(mock, rawArguments);
+     }
+ 

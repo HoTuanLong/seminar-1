@@ -1,0 +1,30 @@
+```diff
+--- a/src/com/google/javascript/jscomp/parsing/IRFactory.java
++++ b/src/com/google/javascript/jscomp/parsing/IRFactory.java
+@@ -1,4 +1,4 @@
+ /*
+  * Copyright 2009 The Closure Compiler Authors.
+  *
+@@ -214,6 +214,10 @@ public class IRFactory {
+     Node node = transform(node);
+     if (irNode.getType() != Token.BLOCK) {
+       if (irNode.getType() == Token.EMPTY) {
++        // Preserve the original node type for destructuring assignments so
++        // callers can detect and report them correctly.
++        if (node instanceof ArrayLiteral && ((ArrayLiteral) node).isDestructuring()) {
++          reportDestructuringAssign(node);
++        }
+         irNode.setType(Token.BLOCK);
+         irNode.setWasEmptyNode(true);
+       } else {
+@@ -387,6 +391,10 @@ public class IRFactory {
+     Node processArrayLiteral(ArrayLiteral literalNode) {
+       if (literalNode.isDestructuring()) {
+         reportDestructuringAssign(literalNode);
++        // Continue transforming so the parser can recover and produce a
++        // placeholder node, matching the behavior for other unsupported
++        // syntax.
+       }
+ 
+       Node node = newNode(Token.ARRAYLIT);
+```

@@ -1,0 +1,22 @@
+diff --git a/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java b/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
+index 8f7f4d1..f2f8f2a 100644
+--- a/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
++++ b/src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java
+@@ -74,7 +74,7 @@ public class NullPropertyPointer extends PropertyPointer {
+     public NodePointer createPath(JXPathContext context) {
+         NodePointer newParent = parent.createPath(context);
+         if (isAttribute()) {
+-            return newParent.createAttribute(context, getName());
++            return newParent.createChild(context, getName(), getIndex());
+         }
+         else {
+             // Consider these two use cases:
+@@ -96,7 +96,7 @@ public class NullPropertyPointer extends PropertyPointer {
+     public NodePointer createPath(JXPathContext context, Object value) {
+         NodePointer newParent = parent.createPath(context);
+         if (isAttribute()) {
+-            NodePointer pointer = newParent.createAttribute(context, getName());
++            NodePointer pointer = newParent.createChild(context, getName(), getIndex());
+             pointer.setValue(value);
+             return pointer;
+         }

@@ -1,0 +1,34 @@
+[
+ {
+  "dataset": "quixbugs",
+  "task_id": "breadth_first_search",
+  "strategy": "direct",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": false,
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "duration_seconds": 3.58,
+  "input_tokens": 494,
+  "output_tokens": 183,
+  "patch_path": "patches/quixbugs/breadth_first_search/attempt1.patch",
+  "reason": ""
+ },
+ {
+  "dataset": "quixbugs",
+  "task_id": "breadth_first_search",
+  "strategy": "feedback",
+  "attempts": 1,
+  "status": "PASSED",
+  "correctness": "UNVERIFIED",
+  "correctness_checked": false,
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "duration_seconds": 3.58,
+  "input_tokens": 494,
+  "output_tokens": 183,
+  "patch_path": "patches/quixbugs/breadth_first_search/attempt1.patch",
+  "reason": ""
+ }
+]

@@ -1,0 +1,22 @@
+```diff
+--- a/src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java
++++ b/src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java
+@@ -104,7 +104,7 @@ class BasicMonthOfYearDateTimeField extends ImpreciseDateTimeField {
+         // Quietly force DOM to nearest sane value.
+         //
+         int dayToUse = iChronology.getDayOfMonth(instant, thisYear, thisMonth);
+-        int maxDay = iChronology.getDaysInYearMonth(yearToUse, monthToUse);
++        int maxDay = iChronology.getDaysInMonthMax(yearToUse);
+         if (dayToUse > maxDay) {
+             dayToUse = maxDay;
+         }
+@@ -159,7 +159,7 @@ class BasicMonthOfYearDateTimeField extends ImpreciseDateTimeField {
+ 
+         int dayToUse = iChronology.getDayOfMonth(instant, thisYear, thisMonth);
+-        int maxDay = iChronology.getDaysInYearMonth(i_yearToUse, i_monthToUse);
++        int maxDay = iChronology.getDaysInMonthMax(i_yearToUse);
+         if (dayToUse > maxDay) {
+             dayToUse = maxDay;
+         }
+*** End Patch
+```

@@ -1,0 +1,43 @@
+```diff
+diff --git a/pandas/core/arrays/numpy_.py b/pandas/core/arrays/numpy_.py
+index 8f4f2f1..f2f7f8a 100644
+--- a/pandas/core/arrays/numpy_.py
++++ b/pandas/core/arrays/numpy_.py
+@@ -228,18 +228,24 @@ class PandasArray(ExtensionArray, ExtensionOpsMixin, NDArrayOperatorsMixin):
+     def __setitem__(self, key, value):
+         value = extract_array(value, extract_numpy=True)
+ 
+         if not lib.is_scalar(key) and is_list_like(key):
+             key = np.asarray(key)
+ 
+         if not lib.is_scalar(value):
+             value = np.asarray(value)
+ 
+         values = self._ndarray
+-        t = np.result_type(value, values)
+-        if t != self._ndarray.dtype:
+-            values = values.astype(t, casting="safe")
+-            values[key] = value
+-            self._dtype = PandasDtype(t)
+-            self._ndarray = values
+-        else:
+-            self._ndarray[key] = value
++        try:
++            t = np.result_type(value, values)
++        except TypeError:
++            # Preserve NumPy's assignment semantics for incompatible scalar
++            # values, which should raise on the actual setitem rather than
++            # during dtype inference.
++            self._ndarray[key] = value
++            return
++
++        if t != self._ndarray.dtype:
++            values = values.astype(t, casting="safe")
++            self._dtype = PandasDtype(t)
++            self._ndarray = values
++
++        self._ndarray[key] = value
+ 
+     def __len__(self) -> int:
+         return len(self._ndarray)
+```

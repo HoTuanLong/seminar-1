@@ -1,0 +1,11 @@
+--- a/keras/backend/tensorflow_backend.py
++++ b/keras/backend/tensorflow_backend.py
+@@ -1167,7 +1167,7 @@ def separable_conv1d(x, depthwise_kernel, pointwise_kernel, strides=1,
+     x = tf.expand_dims(x, spatial_start_dim)
+     depthwise_kernel = tf.expand_dims(depthwise_kernel, 0)
+     pointwise_kernel = tf.expand_dims(pointwise_kernel, 0)
+-    dilation_rate = (1,) + dilation_rate
++    dilation_rate = (1, dilation_rate) if isinstance(dilation_rate, int) else (1,) + tuple(dilation_rate)
+ 
+     x = tf.nn.separable_conv2d(x, depthwise_kernel, pointwise_kernel,
+                                strides=strides,

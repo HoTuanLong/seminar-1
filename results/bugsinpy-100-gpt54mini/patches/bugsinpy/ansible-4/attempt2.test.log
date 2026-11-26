@@ -1,0 +1,39 @@
+ Container apr-157cfe31d7d4 Creating 
+ Container apr-157cfe31d7d4 Created 
+@@RUN pytest test/units/playbook/test_collectionsearch.py::test_collection_static_warning
+============================= test session starts ==============================
+platform linux -- Python 3.6.9, pytest-3.10.1, py-1.11.0, pluggy-1.0.0
+rootdir: /work/ansible, inifile:
+collected 1 item
+
+test/units/playbook/test_collectionsearch.py F                           [100%]
+
+=================================== FAILURES ===================================
+________________________ test_collection_static_warning ________________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x76551af65ac8>
+
+    def test_collection_static_warning(capsys):
+        """Test that collection name is not templated.
+    
+        Also, make sure that users see the warning message for the referenced name.
+        """
+    
+        collection_name = 'foo.{{bar}}'
+        cs = CollectionSearch()
+        assert collection_name in cs._load_collections(None, [collection_name])
+    
+        std_out, std_err = capsys.readouterr()
+>       assert '[WARNING]: "collections" is not templatable, but we found: %s' % collection_name in std_err
+E       assert ('[WARNING]: "collections" is not templatable, but we found: %s' % 'foo.{{bar}}') in ''
+
+test/units/playbook/test_collectionsearch.py:37: AssertionError
+=============================== warnings summary ===============================
+test/units/playbook/test_collectionsearch.py::test_collection_static_warning
+  /work/ansible/build/lib/ansible/playbook/collectionsearch.py:48: UserWarning: [WARNING]: "collections" is not templatable, but we found: foo.{{bar}}
+    warnings.warn('[WARNING]: "collections" is not templatable, but we found: %s' % collection)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+===================== 1 failed, 1 warnings in 1.01 seconds =====================
+@@FAIL
+

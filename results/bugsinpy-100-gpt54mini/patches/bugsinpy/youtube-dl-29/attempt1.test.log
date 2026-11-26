@@ -1,0 +1,8 @@
+ Container apr-3ca443304be8 Creating 
+ Container apr-3ca443304be8 Created 
+@@RUN python -m unittest -q test.test_utils.TestUtil.test_unified_dates
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+OK
+@@PASS

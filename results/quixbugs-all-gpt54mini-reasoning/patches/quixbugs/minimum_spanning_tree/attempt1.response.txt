@@ -1,0 +1,41 @@
+```diff
+--- a/python_programs/minimum_spanning_tree.py
++++ b/python_programs/minimum_spanning_tree.py
+@@ -1,15 +1,31 @@
+-
+ def minimum_spanning_tree(weight_by_edge):
+-    group_by_node = {}
++    parent_by_node = {}
++    rank_by_node = {}
+     mst_edges = set()
+ 
++    def find(node):
++        parent = parent_by_node.setdefault(node, node)
++        if parent != node:
++            parent_by_node[node] = find(parent)
++        return parent_by_node[node]
++
++    def union(u, v):
++        ru, rv = find(u), find(v)
++        if ru == rv:
++            return False
++        if rank_by_node.setdefault(ru, 0) < rank_by_node.setdefault(rv, 0):
++            ru, rv = rv, ru
++        parent_by_node[rv] = ru
++        if rank_by_node[ru] == rank_by_node[rv]:
++            rank_by_node[ru] += 1
++        return True
++
+     for edge in sorted(weight_by_edge, key=weight_by_edge.__getitem__):
+         u, v = edge
+-        if group_by_node.setdefault(u, {u}) != group_by_node.setdefault(v, {v}):
++        if union(u, v):
+             mst_edges.add(edge)
+-            group_by_node[u].update(group_by_node[v])
+-            for node in group_by_node[v]:
+-                group_by_node[node].update(group_by_node[u])
+ 
+     return mst_edges
+ 
+*** End Patch
+```

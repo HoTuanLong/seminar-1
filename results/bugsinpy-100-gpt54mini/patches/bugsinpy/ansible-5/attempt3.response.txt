@@ -1,0 +1,13 @@
+```diff
+--- a/lib/ansible/module_utils/common/validation.py
++++ b/lib/ansible/module_utils/common/validation.py
+@@ -177,7 +177,7 @@ def check_required_arguments(argument_spec, module_parameters):
+     if argument_spec is None:
+         return missing
+ 
+-    for (k, v) in argument_spec.items():
++    for (k, v) in sorted(argument_spec.items()):
+         required = v.get('required', False)
+         if required and k not in module_parameters:
+             missing.append(k)
+```
