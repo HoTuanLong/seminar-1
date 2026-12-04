@@ -1,0 +1,133 @@
+item_id,dataset,task_id,run,strategies,machine_label,anthropic-claude-opus-5-5-high,gemini-gemini-3.1-pro-preview-high,openai-gpt-5.5-medium,consensus,route
+bugsinpy-100-gpt54mini-reasoning/ansible-1/attempt2.patch,bugsinpy,ansible-1,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+bugsinpy-100-gpt54mini-reasoning/ansible-2/attempt1.patch,bugsinpy,ansible-2,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/ansible-4/attempt1.patch,bugsinpy,ansible-4,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/ansible-5/attempt1.patch,bugsinpy,ansible-5,bugsinpy-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/fastapi-10/attempt2.patch,bugsinpy,fastapi-10,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/fastapi-12/attempt1.patch,bugsinpy,fastapi-12,bugsinpy-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/fastapi-13/attempt1.patch,bugsinpy,fastapi-13,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/fastapi-9/attempt1.patch,bugsinpy,fastapi-9,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+bugsinpy-100-gpt54mini-reasoning/keras-39/attempt1.patch,bugsinpy,keras-39,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/keras-44/attempt1.patch,bugsinpy,keras-44,bugsinpy-100-gpt54mini-reasoning,direct+feedback,INCORRECT,overfitting,overfitting,overfitting,overfitting,auto
+bugsinpy-100-gpt54mini-reasoning/keras-6/attempt1.patch,bugsinpy,keras-6,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/keras-7/attempt1.patch,bugsinpy,keras-7,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,correct,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/pandas-102/attempt3.patch,bugsinpy,pandas-102,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/pandas-106/attempt1.patch,bugsinpy,pandas-106,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,overfitting,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/pandas-107/attempt1.patch,bugsinpy,pandas-107,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/pandas-114/attempt1.patch,bugsinpy,pandas-114,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/pandas-134/attempt1.patch,bugsinpy,pandas-134,bugsinpy-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/pandas-151/attempt2.patch,bugsinpy,pandas-151,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/pandas-46/attempt1.patch,bugsinpy,pandas-46,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,overfitting,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/pandas-59/attempt1.patch,bugsinpy,pandas-59,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/pandas-65/attempt2.patch,bugsinpy,pandas-65,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+bugsinpy-100-gpt54mini-reasoning/pandas-72/attempt2.patch,bugsinpy,pandas-72,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+bugsinpy-100-gpt54mini-reasoning/pandas-86/attempt1.patch,bugsinpy,pandas-86,bugsinpy-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/pandas-97/attempt1.patch,bugsinpy,pandas-97,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+bugsinpy-100-gpt54mini-reasoning/scrapy-15/attempt1.patch,bugsinpy,scrapy-15,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/scrapy-17/attempt1.patch,bugsinpy,scrapy-17,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/scrapy-18/attempt1.patch,bugsinpy,scrapy-18,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/scrapy-23/attempt1.patch,bugsinpy,scrapy-23,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,overfitting,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/scrapy-35/attempt1.patch,bugsinpy,scrapy-35,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/scrapy-7/attempt2.patch,bugsinpy,scrapy-7,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,correct,overfitting,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/scrapy-9/attempt1.patch,bugsinpy,scrapy-9,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,overfitting,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/thefuck-2/attempt1.patch,bugsinpy,thefuck-2,bugsinpy-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/thefuck-20/attempt1.patch,bugsinpy,thefuck-20,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,overfitting,correct,correct,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/thefuck-21/attempt1.patch,bugsinpy,thefuck-21,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+bugsinpy-100-gpt54mini-reasoning/thefuck-30/attempt1.patch,bugsinpy,thefuck-30,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/tornado-1/attempt1.patch,bugsinpy,tornado-1,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,overfitting,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/tornado-10/attempt1.patch,bugsinpy,tornado-10,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+bugsinpy-100-gpt54mini-reasoning/tornado-6/attempt1.patch,bugsinpy,tornado-6,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,correct,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/tornado-9/attempt1.patch,bugsinpy,tornado-9,bugsinpy-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/tqdm-7/attempt1.patch,bugsinpy,tqdm-7,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,overfitting,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/tqdm-8/attempt1.patch,bugsinpy,tqdm-8,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/youtube-dl-16/attempt2.patch,bugsinpy,youtube-dl-16,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,correct,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/youtube-dl-21/attempt1.patch,bugsinpy,youtube-dl-21,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/youtube-dl-29/attempt1.patch,bugsinpy,youtube-dl-29,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/youtube-dl-30/attempt1.patch,bugsinpy,youtube-dl-30,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,overfitting,overfitting,overfitting,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/youtube-dl-33/attempt2.patch,bugsinpy,youtube-dl-33,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+bugsinpy-100-gpt54mini-reasoning/youtube-dl-36/attempt1.patch,bugsinpy,youtube-dl-36,bugsinpy-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+bugsinpy-100-gpt54mini-reasoning/youtube-dl-4/attempt3.patch,bugsinpy,youtube-dl-4,bugsinpy-100-gpt54mini-reasoning,feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+bugsinpy-100-gpt54mini-reasoning/youtube-dl-6/attempt2.patch,bugsinpy,youtube-dl-6,bugsinpy-100-gpt54mini-reasoning,feedback,INCORRECT,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/Chart-9/attempt1.patch,defects4j,Chart-9,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Cli-10/attempt1.patch,defects4j,Cli-10,defects4j-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Cli-26/attempt1.patch,defects4j,Cli-26,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Cli-28/attempt1.patch,defects4j,Cli-28,defects4j-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Closure-125/attempt1.patch,defects4j,Closure-125,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+defects4j-100-gpt54mini-reasoning/Closure-126/attempt1.patch,defects4j,Closure-126,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Closure-13/attempt1.patch,defects4j,Closure-13,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto + human audit (random sample)
+defects4j-100-gpt54mini-reasoning/Closure-25/attempt2.patch,defects4j,Closure-25,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+defects4j-100-gpt54mini-reasoning/Closure-31/attempt3.patch,defects4j,Closure-31,defects4j-100-gpt54mini-reasoning,feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Closure-66/attempt1.patch,defects4j,Closure-66,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,correct,overfitting,overfitting,majority 2/3
+defects4j-100-gpt54mini-reasoning/Codec-3/attempt2.patch,defects4j,Codec-3,defects4j-100-gpt54mini-reasoning,feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Collections-21/attempt1.patch,defects4j,Collections-21,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Collections-9/attempt3.patch,defects4j,Collections-9,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/Compress-23/attempt1.patch,defects4j,Compress-23,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/Csv-6/attempt1.patch,defects4j,Csv-6,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Gson-13/attempt1.patch,defects4j,Gson-13,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/JacksonCore-13/attempt1.patch,defects4j,JacksonCore-13,defects4j-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/JacksonCore-16/attempt1.patch,defects4j,JacksonCore-16,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/JacksonCore-21/attempt1.patch,defects4j,JacksonCore-21,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,correct,overfitting,overfitting,majority 2/3
+defects4j-100-gpt54mini-reasoning/JacksonCore-5/attempt1.patch,defects4j,JacksonCore-5,defects4j-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/JacksonCore-7/attempt2.patch,defects4j,JacksonCore-7,defects4j-100-gpt54mini-reasoning,feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Jsoup-44/attempt1.patch,defects4j,Jsoup-44,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+defects4j-100-gpt54mini-reasoning/Jsoup-47/attempt2.patch,defects4j,Jsoup-47,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Jsoup-55/attempt1.patch,defects4j,Jsoup-55,defects4j-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Jsoup-61/attempt2.patch,defects4j,Jsoup-61,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/JxPath-12/attempt3.patch,defects4j,JxPath-12,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto + human audit (random sample)
+defects4j-100-gpt54mini-reasoning/JxPath-5/attempt1.patch,defects4j,JxPath-5,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,correct,overfitting,overfitting,majority 2/3
+defects4j-100-gpt54mini-reasoning/Lang-1/attempt3.patch,defects4j,Lang-1,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,correct,overfitting,overfitting,majority 2/3
+defects4j-100-gpt54mini-reasoning/Lang-20/attempt1.patch,defects4j,Lang-20,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+defects4j-100-gpt54mini-reasoning/Lang-37/attempt2.patch,defects4j,Lang-37,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/Lang-40/attempt1.patch,defects4j,Lang-40,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Lang-5/attempt1.patch,defects4j,Lang-5,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto + human audit (random sample)
+defects4j-100-gpt54mini-reasoning/Lang-62/attempt1.patch,defects4j,Lang-62,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+defects4j-100-gpt54mini-reasoning/Math-100/attempt2.patch,defects4j,Math-100,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/Math-30/attempt1.patch,defects4j,Math-30,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Math-34/attempt1.patch,defects4j,Math-34,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+defects4j-100-gpt54mini-reasoning/Math-48/attempt3.patch,defects4j,Math-48,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/Math-60/attempt1.patch,defects4j,Math-60,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+defects4j-100-gpt54mini-reasoning/Math-67/attempt2.patch,defects4j,Math-67,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Math-70/attempt1.patch,defects4j,Math-70,defects4j-100-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+defects4j-100-gpt54mini-reasoning/Math-71/attempt1.patch,defects4j,Math-71,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+defects4j-100-gpt54mini-reasoning/Math-84/attempt1.patch,defects4j,Math-84,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,overfitting,correct,majority 2/3
+defects4j-100-gpt54mini-reasoning/Mockito-36/attempt2.patch,defects4j,Mockito-36,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/Time-14/attempt1.patch,defects4j,Time-14,defects4j-100-gpt54mini-reasoning,direct+feedback,UNVERIFIED,overfitting,overfitting,overfitting,overfitting,auto
+defects4j-100-gpt54mini-reasoning/Time-4/attempt3.patch,defects4j,Time-4,defects4j-100-gpt54mini-reasoning,feedback,UNVERIFIED,overfitting,correct,overfitting,overfitting,majority 2/3
+quixbugs-all-gpt54mini-reasoning/bitcount/attempt1.patch,quixbugs,bitcount,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/breadth_first_search/attempt1.patch,quixbugs,breadth_first_search,quixbugs-all-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/bucketsort/attempt1.patch,quixbugs,bucketsort,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/depth_first_search/attempt1.patch,quixbugs,depth_first_search,quixbugs-all-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+quixbugs-all-gpt54mini-reasoning/detect_cycle/attempt1.patch,quixbugs,detect_cycle,quixbugs-all-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/find_first_in_sorted/attempt1.patch,quixbugs,find_first_in_sorted,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/find_in_sorted/attempt1.patch,quixbugs,find_in_sorted,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/flatten/attempt1.patch,quixbugs,flatten,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/gcd/attempt1.patch,quixbugs,gcd,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/get_factors/attempt1.patch,quixbugs,get_factors,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/hanoi/attempt1.patch,quixbugs,hanoi,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/is_valid_parenthesization/attempt1.patch,quixbugs,is_valid_parenthesization,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/kheapsort/attempt1.patch,quixbugs,kheapsort,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/knapsack/attempt1.patch,quixbugs,knapsack,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/kth/attempt1.patch,quixbugs,kth,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/lcs_length/attempt1.patch,quixbugs,lcs_length,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/levenshtein/attempt1.patch,quixbugs,levenshtein,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/lis/attempt1.patch,quixbugs,lis,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/longest_common_subsequence/attempt1.patch,quixbugs,longest_common_subsequence,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/max_sublist_sum/attempt2.patch,quixbugs,max_sublist_sum,quixbugs-all-gpt54mini-reasoning,feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/mergesort/attempt1.patch,quixbugs,mergesort,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/minimum_spanning_tree/attempt1.patch,quixbugs,minimum_spanning_tree,quixbugs-all-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/next_palindrome/attempt1.patch,quixbugs,next_palindrome,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/next_permutation/attempt2.patch,quixbugs,next_permutation,quixbugs-all-gpt54mini-reasoning,feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/pascal/attempt1.patch,quixbugs,pascal,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/possible_change/attempt1.patch,quixbugs,possible_change,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/powerset/attempt2.patch,quixbugs,powerset,quixbugs-all-gpt54mini-reasoning,feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/quicksort/attempt1.patch,quixbugs,quicksort,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/reverse_linked_list/attempt1.patch,quixbugs,reverse_linked_list,quixbugs-all-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+quixbugs-all-gpt54mini-reasoning/rpn_eval/attempt1.patch,quixbugs,rpn_eval,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/shortest_path_length/attempt1.patch,quixbugs,shortest_path_length,quixbugs-all-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto + human audit (random sample)
+quixbugs-all-gpt54mini-reasoning/shortest_path_lengths/attempt1.patch,quixbugs,shortest_path_lengths,quixbugs-all-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/shortest_paths/attempt1.patch,quixbugs,shortest_paths,quixbugs-all-gpt54mini-reasoning,direct+feedback,UNVERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/shunting_yard/attempt1.patch,quixbugs,shunting_yard,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/sieve/attempt1.patch,quixbugs,sieve,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/sqrt/attempt1.patch,quixbugs,sqrt,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/subsequences/attempt1.patch,quixbugs,subsequences,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
+quixbugs-all-gpt54mini-reasoning/to_base/attempt1.patch,quixbugs,to_base,quixbugs-all-gpt54mini-reasoning,direct+feedback,VERIFIED,correct,correct,correct,correct,auto
